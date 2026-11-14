@@ -1,0 +1,376 @@
+{
+  "schema": "a2x-swift-async-real-app-acceptance-v1",
+  "candidate": "v37",
+  "pid": 6157,
+  "scope": "Validated the exact typed native AsyncStream<Optional<Array<T>>>.Iterator.next(isolation:) outer-none return boundary at the A2X native-to-guest continuation, including the v35 XcodeCloudKit WorkspaceReporter failure path. Does not establish complete bidirectional Swift Optional support or acceptable project-tab performance.",
+  "outcome": {
+    "boundary_conversion_observed": true,
+    "converted_results": 3,
+    "unchanged_zero_payloads": 3,
+    "original_fault_resume": "0x13b90b870",
+    "original_fault_pc": "0x13b90b9d0",
+    "process_exit_status": 0,
+    "normal_exit": true,
+    "process_exit_provenance": {
+      "observer": "parent agent /root",
+      "exec_session_id": 23980,
+      "observation": "Parent reported its existing v37 process-wait result returned exit 0 after the real Xcode run. This subagent did not control or wait the process independently."
+    },
+    "fatal_log_records": [],
+    "window_disappearance_is_not_exit_evidence": true,
+    "tab_performance_accepted": false,
+    "overall_xcode_repair_complete": false
+  },
+  "real_application_feedback": {
+    "provenance": "Parent /root relayed the user screenshot and correction in this run.",
+    "navigation_menu": "User reports navigation menu is not slow.",
+    "project_tabs": "General / Signing & Capabilities / Build Settings and related project tabs are unresponsive for more than ten seconds when switching.",
+    "not_measured_here": "This sample was not synchronized to the exact reported tab click. No measured tab latency or pass claim is derived from it."
+  },
+  "evidence": {
+    "runtime_log": {
+      "path": "$WORKSPACE/work/scene-abi-runtime-v37.log",
+      "sha256": "b2b56049dd94d946bca47ff4268a673bd4dc22e73ea8eb596947fd9242d84df9",
+      "lines": 897
+    },
+    "previous_rootcause": {
+      "path": "$WORKSPACE/work/swift-async-v35-rootcause.json",
+      "sha256": "6f5fda34eaeba0780375def0b60b24e4a94fa50940c6bc3118470b301de82ac7"
+    },
+    "build_manifest": {
+      "path": "$WORKSPACE/work/v37-build/build-manifest.json",
+      "sha256": "46880920b1341b375e5193915764fe60c1334f15c81cabdd8da8091d9726e2e6"
+    },
+    "original_arm_slice_check": {
+      "path": "$WORKSPACE/work/v37-build/arm-slice-check.json",
+      "sha256": "6008f234beafba3d62c98442632e8d26203feb74862bbf670fc048d552ece15d",
+      "digests": {
+        "$XCODE_APP/Contents/MacOS/Xcode": "32db5f6c6e1e785740e5b234a6d628107adc9570d78399c9548fc33e9e30ca74",
+        "$WORKSPACE/candidate/Xcode-abi-runtime-v37": "32db5f6c6e1e785740e5b234a6d628107adc9570d78399c9548fc33e9e30ca74"
+      },
+      "identical": true
+    },
+    "regression_record": {
+      "path": "$WORKSPACE/work/v37-build/verified-regressions.json",
+      "sha256": "a4540dade30b702df4dd617efd78b2b0b7fb08caa0318536795f146cebf66882"
+    },
+    "runtime_host": {
+      "path": "$WORKSPACE/work/v37-build/a2xhost-mac-repaired-diagnostic",
+      "sha256": "cfb7cc2bd40eae85ff420b7d5999fa8083bc65ad8d4d5a4772f4006c89a47adc"
+    },
+    "runtime_extension": {
+      "path": "$WORKSPACE/work/v37-build/liba2x-long-double.dylib",
+      "sha256": "3451445de13f56eaec3a9d318ed305324fa41412dd91de7b5deae885b4b59a20"
+    },
+    "sample": {
+      "path": "$WORKSPACE/work/v37-cache-full.sample.txt",
+      "sha256": "276e6f2d2986ff33e1173015eb3839934198df9d8180ba6436f8333269126443"
+    },
+    "exact_native_symbol": "$sScS8IteratorV4next9isolationxSgScA_pSgYi_tYaF"
+  },
+  "matched_histories": [
+    {
+      "previous_iteration": {
+        "prepare": {
+          "line": 750,
+          "event": "prepare",
+          "seq": "0x3",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea0ceb3d60",
+          "parent": "0x7fea0ceb3c30",
+          "resume": "0x13b90b870",
+          "result": "0x7fea0ceb3ce8",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x40b15153",
+          "text": "A2X ASYNC prepare seq=0x3 native=0x7ff817a75ca0 child=0x7fea0ceb3d60 parent=0x7fea0ceb3c30 resume=0x13b90b870 result=0x7fea0ceb3ce8 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x40b15153"
+        },
+        "enter": {
+          "line": 880,
+          "event": "enter",
+          "seq": "0x3",
+          "resume": "0x13b90b870",
+          "child": "0x7fea0ceb3d60",
+          "expected_parent": "0x7fea0ceb3c30",
+          "prefix_parent": "0x7fea0ceb3c30",
+          "prefix_resume": "0x13b90b870",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea0ceb3ce8",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x0",
+          "guest": "0x0",
+          "action": "unchanged",
+          "text": "A2X ASYNC enter seq=0x3 resume=0x13b90b870 child=0x7fea0ceb3d60 expected_parent=0x7fea0ceb3c30 prefix_parent=0x7fea0ceb3c30 prefix_resume=0x13b90b870 context_ok=0x1 prefix_match=0x1 result=0x7fea0ceb3ce8 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x0 guest=0x0 action=unchanged"
+        }
+      },
+      "terminating_iteration": {
+        "prepare": {
+          "line": 888,
+          "event": "prepare",
+          "seq": "0x6",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea0ceb3d60",
+          "parent": "0x7fea0ceb3c30",
+          "resume": "0x13b90b870",
+          "result": "0x7fea0ceb3ce8",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x0",
+          "text": "A2X ASYNC prepare seq=0x6 native=0x7ff817a75ca0 child=0x7fea0ceb3d60 parent=0x7fea0ceb3c30 resume=0x13b90b870 result=0x7fea0ceb3ce8 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x0"
+        },
+        "enter": {
+          "line": 895,
+          "event": "enter",
+          "seq": "0x6",
+          "resume": "0x13b90b870",
+          "child": "0x7fea0ceb3d60",
+          "expected_parent": "0x7fea0ceb3c30",
+          "prefix_parent": "0x7fea0ceb3c30",
+          "prefix_resume": "0x13b90b870",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea0ceb3ce8",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x2",
+          "guest": "0x1",
+          "action": "native-to-guest",
+          "text": "A2X ASYNC enter seq=0x6 resume=0x13b90b870 child=0x7fea0ceb3d60 expected_parent=0x7fea0ceb3c30 prefix_parent=0x7fea0ceb3c30 prefix_resume=0x13b90b870 context_ok=0x1 prefix_match=0x1 result=0x7fea0ceb3ce8 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x2 guest=0x1 action=native-to-guest"
+        }
+      },
+      "same_addresses_reused_after_previous_consumption": true,
+      "matches_v35_fault_resume": true
+    },
+    {
+      "previous_iteration": {
+        "prepare": {
+          "line": 748,
+          "event": "prepare",
+          "seq": "0x1",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea2f74ca10",
+          "parent": "0x7fea2f74c8c0",
+          "resume": "0x13b8b6294",
+          "result": "0x7fea2f74c938",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x4ff70010",
+          "text": "A2X ASYNC prepare seq=0x1 native=0x7ff817a75ca0 child=0x7fea2f74ca10 parent=0x7fea2f74c8c0 resume=0x13b8b6294 result=0x7fea2f74c938 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x4ff70010"
+        },
+        "enter": {
+          "line": 882,
+          "event": "enter",
+          "seq": "0x1",
+          "resume": "0x13b8b6294",
+          "child": "0x7fea2f74ca10",
+          "expected_parent": "0x7fea2f74c8c0",
+          "prefix_parent": "0x7fea2f74c8c0",
+          "prefix_resume": "0x13b8b6294",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea2f74c938",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x0",
+          "guest": "0x0",
+          "action": "unchanged",
+          "text": "A2X ASYNC enter seq=0x1 resume=0x13b8b6294 child=0x7fea2f74ca10 expected_parent=0x7fea2f74c8c0 prefix_parent=0x7fea2f74c8c0 prefix_resume=0x13b8b6294 context_ok=0x1 prefix_match=0x1 result=0x7fea2f74c938 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x0 guest=0x0 action=unchanged"
+        }
+      },
+      "terminating_iteration": {
+        "prepare": {
+          "line": 885,
+          "event": "prepare",
+          "seq": "0x5",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea2f74ca10",
+          "parent": "0x7fea2f74c8c0",
+          "resume": "0x13b8b6294",
+          "result": "0x7fea2f74c938",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x0",
+          "text": "A2X ASYNC prepare seq=0x5 native=0x7ff817a75ca0 child=0x7fea2f74ca10 parent=0x7fea2f74c8c0 resume=0x13b8b6294 result=0x7fea2f74c938 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x0"
+        },
+        "enter": {
+          "line": 896,
+          "event": "enter",
+          "seq": "0x5",
+          "resume": "0x13b8b6294",
+          "child": "0x7fea2f74ca10",
+          "expected_parent": "0x7fea2f74c8c0",
+          "prefix_parent": "0x7fea2f74c8c0",
+          "prefix_resume": "0x13b8b6294",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea2f74c938",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x2",
+          "guest": "0x1",
+          "action": "native-to-guest",
+          "text": "A2X ASYNC enter seq=0x5 resume=0x13b8b6294 child=0x7fea2f74ca10 expected_parent=0x7fea2f74c8c0 prefix_parent=0x7fea2f74c8c0 prefix_resume=0x13b8b6294 context_ok=0x1 prefix_match=0x1 result=0x7fea2f74c938 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x2 guest=0x1 action=native-to-guest"
+        }
+      },
+      "same_addresses_reused_after_previous_consumption": true,
+      "matches_v35_fault_resume": false
+    },
+    {
+      "previous_iteration": {
+        "prepare": {
+          "line": 749,
+          "event": "prepare",
+          "seq": "0x2",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea09c9ac20",
+          "parent": "0x7fea09c9aac0",
+          "resume": "0x13b460e00",
+          "result": "0x7fea09c9ab30",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x7ff831952a13",
+          "text": "A2X ASYNC prepare seq=0x2 native=0x7ff817a75ca0 child=0x7fea09c9ac20 parent=0x7fea09c9aac0 resume=0x13b460e00 result=0x7fea09c9ab30 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x7ff831952a13"
+        },
+        "enter": {
+          "line": 881,
+          "event": "enter",
+          "seq": "0x2",
+          "resume": "0x13b460e00",
+          "child": "0x7fea09c9ac20",
+          "expected_parent": "0x7fea09c9aac0",
+          "prefix_parent": "0x7fea09c9aac0",
+          "prefix_resume": "0x13b460e00",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea09c9ab30",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x0",
+          "guest": "0x0",
+          "action": "unchanged",
+          "text": "A2X ASYNC enter seq=0x2 resume=0x13b460e00 child=0x7fea09c9ac20 expected_parent=0x7fea09c9aac0 prefix_parent=0x7fea09c9aac0 prefix_resume=0x13b460e00 context_ok=0x1 prefix_match=0x1 result=0x7fea09c9ab30 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x0 guest=0x0 action=unchanged"
+        }
+      },
+      "terminating_iteration": {
+        "prepare": {
+          "line": 884,
+          "event": "prepare",
+          "seq": "0x4",
+          "native": "0x7ff817a75ca0",
+          "child": "0x7fea09c9ac20",
+          "parent": "0x7fea09c9aac0",
+          "resume": "0x13b460e00",
+          "result": "0x7fea09c9ab30",
+          "iterator": "0x7fea5bb17b08",
+          "element": "0x7fea1a3d5c20",
+          "leaf": "0x7fea1a3d5bb8",
+          "element_optionals": "0x1",
+          "before": "0x0",
+          "text": "A2X ASYNC prepare seq=0x4 native=0x7ff817a75ca0 child=0x7fea09c9ac20 parent=0x7fea09c9aac0 resume=0x13b460e00 result=0x7fea09c9ab30 iterator=0x7fea5bb17b08 element=0x7fea1a3d5c20 leaf=0x7fea1a3d5bb8 element_optionals=0x1 before=0x0"
+        },
+        "enter": {
+          "line": 897,
+          "event": "enter",
+          "seq": "0x4",
+          "resume": "0x13b460e00",
+          "child": "0x7fea09c9ac20",
+          "expected_parent": "0x7fea09c9aac0",
+          "prefix_parent": "0x7fea09c9aac0",
+          "prefix_resume": "0x13b460e00",
+          "context_ok": "0x1",
+          "prefix_match": "0x1",
+          "result": "0x7fea09c9ab30",
+          "element": "0x7fea1a3d5c20",
+          "element_optionals": "0x1",
+          "result_ok": "0x1",
+          "raw": "0x2",
+          "guest": "0x1",
+          "action": "native-to-guest",
+          "text": "A2X ASYNC enter seq=0x4 resume=0x13b460e00 child=0x7fea09c9ac20 expected_parent=0x7fea09c9aac0 prefix_parent=0x7fea09c9aac0 prefix_resume=0x13b460e00 context_ok=0x1 prefix_match=0x1 result=0x7fea09c9ab30 element=0x7fea1a3d5c20 element_optionals=0x1 result_ok=0x1 raw=0x2 guest=0x1 action=native-to-guest"
+        }
+      },
+      "same_addresses_reused_after_previous_consumption": true,
+      "matches_v35_fault_resume": false
+    }
+  ],
+  "sample_analysis": {
+    "start": "2026-11-13 23:42:27.752 -0800",
+    "seconds_after_launch": 190.038,
+    "main_thread": {
+      "samples": 42,
+      "ca_transaction_flush_layout_and_drawing": 37,
+      "nswindow_layout_if_needed": 19,
+      "plan_add_inclusive": 6,
+      "classify_variadic_mach_region": 4,
+      "other_mach_read": 1,
+      "mapcls_hot_pc": 6,
+      "hot_phase": "Run-loop observer flushes QuartzCore transaction and AppKit window layout/drawing. Not the earlier keyboard notification traversal.",
+      "plan_add_fraction": "6/42 = 14.3%; classify/Mach subset 4/42 = 9.5%."
+    },
+    "sdk_loading_thread": {
+      "samples": 42,
+      "plan_add_inclusive": 14,
+      "classify_variadic_mach_region": 9,
+      "other_mach_read": 4,
+      "plan_add_fraction": "14/42 = 33.3%; classify/Mach subset 9/42 = 21.4%."
+    },
+    "classification_evidence": {
+      "plan_add_ranges": [
+        "0x233b32..0x233c97",
+        "0x2348d5..0x234aff"
+      ],
+      "classify_stack": [
+        "host+0x2348fc",
+        "host+0x252e77",
+        "host+0x271d2",
+        "mach_vm_region"
+      ],
+      "binary_evidence": {
+        "path": "$WORKSPACE/work/objc-plan-cache-r27-evidence.json",
+        "sha256": "52cdb3cfce7a7902ae466ba52e042c67f8fea03a3fc36ad1bfd510ddceabbdc6"
+      }
+    },
+    "limitations": [
+      "Short sampled snapshot; counts are sampled stacks rather than exact elapsed-time accounting.",
+      "Nested inclusive counts overlap and must not be summed.",
+      "Deep NSView layout nesting alone does not prove a cycle or object corruption.",
+      "Plan-cache rebuilding is measured additional overhead, not established as the sole source of project-tab delay."
+    ]
+  },
+  "plan_cache_evidence": {
+    "observations": [
+      {
+        "line": 747,
+        "text": "[a2x-plan-cache] seq=1 occupied=4096 full8_windows=4096 max_cluster=4096 stable=1 state=stable"
+      },
+      {
+        "line": 883,
+        "text": "[a2x-plan-cache] seq=4 occupied=4096 full8_windows=4096 max_cluster=4096 stable=1 state=stable"
+      }
+    ],
+    "full_4096_slot_table_observed": true,
+    "interpretation": "Both stable snapshots show every 8-slot probe window full. With the verified miss/add/free path, new unrepresented method plans are repeatedly allocated, parsed, classified and discarded; capacity candidates require separate validation."
+  },
+  "remaining": [
+    "Synchronize sampling with actual project tab switches and measure responsiveness.",
+    "Validate any optional cache capacity change with normal-method regressions and actual Xcode behavior.",
+    "Keep unrelated CoreSimulator/SourceKit service errors separate from the confirmed async representation defect."
+  ]
+}

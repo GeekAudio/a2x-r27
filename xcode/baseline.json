@@ -1,0 +1,13 @@
+{
+  "runtime": "r27 51e82230",
+  "original_unsigned_runtime_sha256": "60f1dc11f7ddf110f2d5c8463f9d49408b502c08fd9742068c97b50c7ad6c635",
+  "source_inputs": {
+    "interp/a64i.h": "3286c464fd29fafa14767fdd52f0cfbb67565b8f14faf22879b1fc8159c57bdb",
+    "interp/a64_rt.c": "ab3fb476883b904cfaab5446b6a580d351c9e3c4fbea8db83fa60634d90ef016",
+    "interp/host.c": "77a707a7a78c0fc8b029c9e82c11f07b7a3633775edee1ea1a2024fd2de15ba1"
+  },
+  "locally_tested_v43_host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+  "base_devkit_included": false,
+  "built_hosts_included": false,
+  "apple_code_included": false
+}

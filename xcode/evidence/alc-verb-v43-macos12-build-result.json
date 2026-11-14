@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "$XCODE_APP/Contents/Developer/usr/bin/xcodebuild",
+    "-project",
+    "$WORKSPACE/work/build-validation/AppleALC/AppleALC.xcodeproj",
+    "-target",
+    "alc-verb",
+    "-configuration",
+    "Debug",
+    "-arch",
+    "x86_64",
+    "-sdk",
+    "macosx",
+    "SYMROOT=$WORKSPACE/work/build-validation/applealc-v43/products",
+    "OBJROOT=$WORKSPACE/work/build-validation/applealc-v43/objects",
+    "CODE_SIGNING_ALLOWED=NO",
+    "MACOSX_DEPLOYMENT_TARGET=12.0",
+    "build"
+  ],
+  "pid": 40174,
+  "exit": 0,
+  "seconds": 149.5250527858734,
+  "log_sha256": "f3a8ef711b94359aa1a373798bf53a76ba686c0c40ff4907d008c54515531f8f",
+  "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+  "test_routing_only": true,
+  "project_source_unchanged": true
+}

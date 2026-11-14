@@ -1,0 +1,189 @@
+{
+  "finding": "Header registration changes first4K RX to RW to R. v38 executes unchanged trampoline bytes on the final nonexecutable page. v39 moves every continuation stub beyond first4K and declares its code section; header protection remains R.",
+  "results": [
+    {
+      "label": "v38-cache32",
+      "pid": 29560,
+      "exit": 139,
+      "timeout": false,
+      "seconds": 0.15972185134887695,
+      "runtime_sha256": "88b74b8c9b5940e93eb58dcda014506babb03916dad2e23e4ad1c1bd681d9bf6",
+      "log": "$WORKSPACE/work/build-validation/swb-service-v38-cache32-header-observer.log",
+      "log_sha256": "8eac87b59aee3073d3a376459e14524e95837b22652ff26e05f2995dc84be2ab"
+    },
+    {
+      "label": "v39-header-code",
+      "pid": 29561,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 0.75242018699646,
+      "runtime_sha256": "2bfe105c07361a988b83729c85aaef0ca7d4807738663ad61f10c5fc0d760918",
+      "log": "$WORKSPACE/work/build-validation/swb-service-v39-header-code-header-observer.log",
+      "log_sha256": "662e60789c905aa15e0df2cac1586002c84dd6d1dd9e172868a4ada89669ba6d"
+    }
+  ],
+  "logs": {
+    "v38-cache32": {
+      "sha256": "8eac87b59aee3073d3a376459e14524e95837b22652ff26e05f2995dc84be2ab",
+      "events": [
+        {
+          "pid": 29560,
+          "task": 515,
+          "header": "0x400000000",
+          "page": "0x400000000",
+          "address": "0x400000000",
+          "size": "0x1000",
+          "set_maximum": 0,
+          "new_protection": 19,
+          "result": 0,
+          "errno_before": 22,
+          "errno_after": 22,
+          "before": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x2ba000",
+            "covers_page": 1,
+            "protection": 5,
+            "max_protection": 5
+          },
+          "after": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 3,
+            "max_protection": 7
+          },
+          "header_read_result": 0,
+          "header_read_size": 32,
+          "ncmds": 25,
+          "sizeofcmds": 3040,
+          "ea0_read_result": 0,
+          "ea0_read_size": 11,
+          "page_ea0_bytes": "554889e54157e94ba60000"
+        },
+        {
+          "pid": 29560,
+          "task": 515,
+          "header": "0x400000000",
+          "page": "0x400000000",
+          "address": "0x400000000",
+          "size": "0x1000",
+          "set_maximum": 0,
+          "new_protection": 1,
+          "result": 0,
+          "errno_before": 22,
+          "errno_after": 22,
+          "before": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 3,
+            "max_protection": 7
+          },
+          "after": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 1,
+            "max_protection": 7
+          },
+          "header_read_result": 0,
+          "header_read_size": 32,
+          "ncmds": 26,
+          "sizeofcmds": 3192,
+          "ea0_read_result": 0,
+          "ea0_read_size": 11,
+          "page_ea0_bytes": "554889e54157e94ba60000"
+        }
+      ]
+    },
+    "v39-header-code": {
+      "sha256": "662e60789c905aa15e0df2cac1586002c84dd6d1dd9e172868a4ada89669ba6d",
+      "events": [
+        {
+          "pid": 29561,
+          "task": 515,
+          "header": "0x400000000",
+          "page": "0x400000000",
+          "address": "0x400000000",
+          "size": "0x1000",
+          "set_maximum": 0,
+          "new_protection": 19,
+          "result": 0,
+          "errno_before": 22,
+          "errno_after": 22,
+          "before": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x2ba000",
+            "covers_page": 1,
+            "protection": 5,
+            "max_protection": 5
+          },
+          "after": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 3,
+            "max_protection": 7
+          },
+          "header_read_result": 0,
+          "header_read_size": 32,
+          "ncmds": 25,
+          "sizeofcmds": 3128,
+          "ea0_read_result": 0,
+          "ea0_read_size": 11,
+          "page_ea0_bytes": "0000000000000000000000"
+        },
+        {
+          "pid": 29561,
+          "task": 515,
+          "header": "0x400000000",
+          "page": "0x400000000",
+          "address": "0x400000000",
+          "size": "0x1000",
+          "set_maximum": 0,
+          "new_protection": 1,
+          "result": 0,
+          "errno_before": 22,
+          "errno_after": 22,
+          "before": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 3,
+            "max_protection": 7
+          },
+          "after": {
+            "result": 0,
+            "address": "0x400000000",
+            "size": "0x1000",
+            "covers_page": 1,
+            "protection": 1,
+            "max_protection": 7
+          },
+          "header_read_result": 0,
+          "header_read_size": 32,
+          "ncmds": 26,
+          "sizeofcmds": 3280,
+          "ea0_read_result": 0,
+          "ea0_read_size": 11,
+          "page_ea0_bytes": "0000000000000000000000"
+        }
+      ]
+    }
+  },
+  "regressions": {
+    "ordinary_cases_pass": 27,
+    "expected_unsupported_refusals_pass": 2,
+    "file": "work/v39-header-code-regressions.json",
+    "path_cases_pass": 9,
+    "path_file": "work/rpath-caller-v39-header-code-results.json"
+  },
+  "limits": "Standalone service EOF exit0 is loader acceptance only; full build still reports missing required specs. No system activation."
+}

@@ -1,0 +1,34 @@
+{
+  "log": "work/build-validation/alc-verb-v42-bundle-observer2.log",
+  "sha256": "ebfc32f341bb04729a3350267fe5c44899464ae64b01e712a16f51a9f75311d2",
+  "events": [
+    {
+      "line": 623,
+      "path": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBCore.framework/Versions/A/SWBCore",
+      "observed_framework_match": 71,
+      "original_owner": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework",
+      "expected_owner": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBCore.framework",
+      "original_core_spec_exists": false,
+      "actual_core_spec_exists": true
+    },
+    {
+      "line": 626,
+      "path": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBCore.framework/Versions/A/SWBCore",
+      "observed_framework_match": 71,
+      "original_owner": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework",
+      "expected_owner": "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBCore.framework",
+      "original_core_spec_exists": false,
+      "actual_core_spec_exists": true
+    }
+  ],
+  "source": "devkit-interpreter/candidate/interp/host.c bundle_dir_of first strstr match",
+  "pinned_binary_calls": [
+    "0x10879 strstr within h_bundleForClass",
+    "0x10b5a strstr within h_bundleWithIdentifier"
+  ],
+  "candidate": "v43-bundle-owner",
+  "system_or_guest_files_changed": false,
+  "actual_build_acceptance": "v43 reached CreateBuildOperation and successful clang/ld tool-info processes; missing core/external/native specs resolved. Full compilation pending project deployment target adjustment.",
+  "build_evidence": "work/build-validation/alc-verb-v43-build-result.json",
+  "native_path_test": "work/bundle-owner-path-test.log"
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "Xcode opening, navigation, settings-tab interaction and normal quit only",
+  "pid": 10651,
+  "session": 71138,
+  "exit": 0,
+  "user_feedback_sequence": [
+    "还是十几秒",
+    "好一些",
+    "基本上是好了。你看看日志",
+    "推出了"
+  ],
+  "log": {
+    "path": "work/scene-abi-runtime-v38.log",
+    "sha256": "23237fee5cd5bcd04ae784e57795f819dbdbd798956b6afdf3141ec04dba623e"
+  },
+  "original_crash_path_fixed_in_prior_run": "work/swift-async-v37-acceptance.json",
+  "remaining_services": {
+    "CoreSimulator": "Repeated connection refused Code61; simdiskimaged unavailable",
+    "SourceKit": "CloseIndex connection invalid once",
+    "ExternalViewService": "UpsellButton service warmup failed",
+    "duplicate_classes": {
+      "total": 112,
+      "same_address": 86,
+      "different_address": 26,
+      "note": "Different framework/plugin copies; not all harmless and not repaired"
+    },
+    "scope": "No simulator/build/indexing acceptance claimed; no Apple system/framework files changed"
+  },
+  "system_runtime_installed": false,
+  "raw2_conversion_observed_this_run": false
+}

@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "stdout": "TLV cold/hot threads=8 calls=2048 register/vector/address/value checks=86008 failures=0\n",
+  "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+  "fixture_sha256": "56d4fc37a406c7a5b827a3af5c431dd1cec1effcf188a523ed5cfde490ae4521"
+}

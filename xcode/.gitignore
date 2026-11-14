@@ -1,0 +1,9 @@
+candidate/
+backup/
+build*/
+__pycache__/
+*.pyc
+*.o
+*.dylib
+*.log
+*.xcresult/

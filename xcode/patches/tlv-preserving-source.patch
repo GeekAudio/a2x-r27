@@ -1,0 +1,20 @@
+--- a/interp/a64_rt.c
++++ b/interp/a64_rt.c
+@@ -488,6 +488,17 @@
+                 memcpy(xs2, s.x, 31 * sizeof(unsigned long));
+                 xs2[31] = s.sp;
+                 unsigned long tgt = s.pc;
++                /* Darwin TLV preserves live argument registers. The runtime's
++                   own C helper must not enter the unnamed Swift ABI fallback. */
++                extern void *__arm2x86_tlv_get(unsigned long *);
++                if (tgt == (unsigned long)(uintptr_t)&__arm2x86_tlv_get) {
++                    s.x[0] = (unsigned long)(uintptr_t)__arm2x86_tlv_get(
++                        (unsigned long *)(uintptr_t)s.x[0]);
++                    ncalls++;
++                    s.pc = s.x[30];
++                    if (s.pc == A64_RET_SENTINEL) goto done;
++                    continue; /* Retain argw along with all other guest state. */
++                }
+                 /* ⛔ A VARIADIC CALLEE NEEDS ITS ARGUMENTS MOVED, not just handed over: arm64 put them on
+                       the stack and x86 reads them from registers (vararg.c). The host names the symbol at
+                       this address; without a name nothing is re-marshalled. */

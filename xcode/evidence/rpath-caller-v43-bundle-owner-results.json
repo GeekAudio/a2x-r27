@@ -1,0 +1,509 @@
+[
+  {
+    "variant": "native",
+    "case": "main",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "main"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-main.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "loader",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "loader",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-loader.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "tail-loader",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "tail-loader",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-tail-loader.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "tail-rpath",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "tail-rpath",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-tail-rpath.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "rpath",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "rpath",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-rpath.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "executable",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "executable",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-executable.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "repeat",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "repeat",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-repeat.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "noload",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "noload",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/private/answer.dylib"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-noload.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "native",
+    "case": "threads",
+    "command": [
+      "$WORKSPACE/work/fixture/rpath-caller-native/bin/entry",
+      "threads",
+      "$WORKSPACE/work/fixture/rpath-caller-native/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller-native/b/caller-b.dylib",
+      "202"
+    ],
+    "host_sha256": null,
+    "extension_sha256": null,
+    "fixture_sha256": "7fc1c472a6b5133906dbd4732cba069ad545ccfe6935ef196b875f8568fa5f0a",
+    "caller_a_sha256": "c06869fdad60c132535940b1579e81dd206ebe6a5693cbc454e0ab2c92f7af45",
+    "caller_b_sha256": "ba50eaeb290cf39b7ae650017ad1ba7eb3b6f58641f0cdf13e9035c643a1e2db",
+    "log": "work/rpath-caller-v43-bundle-owner-native-threads.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "case": "main",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "main"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-main.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "loader",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "loader",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-loader.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "tail-loader",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "tail-loader",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-tail-loader.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "baseline",
+    "case": "tail-rpath",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "tail-rpath",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-tail-rpath.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "rpath",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "rpath",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-rpath.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "executable",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "executable",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-executable.log",
+    "exit": 5,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "repeat",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "repeat",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-repeat.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "noload",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "noload",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller/a/private/answer.dylib"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-noload.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "baseline",
+    "case": "threads",
+    "command": [
+      "$WORKSPACE/backup/a2xhost-mac",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "threads",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller/b/caller-b.dylib",
+      "202"
+    ],
+    "host_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "extension_sha256": null,
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-baseline-threads.log",
+    "exit": 1,
+    "passed": false
+  },
+  {
+    "variant": "candidate",
+    "case": "main",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "main"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-main.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "loader",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "loader",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-loader.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "tail-loader",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "tail-loader",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-tail-loader.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "tail-rpath",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "tail-rpath",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-tail-rpath.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "rpath",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "rpath",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-rpath.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "executable",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "executable",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "900"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-executable.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "repeat",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "repeat",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-repeat.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "noload",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "noload",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller/a/private/answer.dylib"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-noload.log",
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "variant": "candidate",
+    "case": "threads",
+    "command": [
+      "$WORKSPACE/candidate/v43-bundle-owner/a2xhost-mac-repaired-diagnostic",
+      "$WORKSPACE/work/fixture/rpath-caller/bin/entry",
+      "threads",
+      "$WORKSPACE/work/fixture/rpath-caller/a/caller-a.dylib",
+      "101",
+      "$WORKSPACE/work/fixture/rpath-caller/b/caller-b.dylib",
+      "202"
+    ],
+    "host_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+    "extension_sha256": "cc2288f6491481f356b11eff961bfbdc6509627eb7ffbc39192c0f074e4d0eca",
+    "fixture_sha256": "d72032e009277e32c6835be7e0e91d036843b9657db063e320dcd4bf1117830b",
+    "caller_a_sha256": "afc24f92a82fe5547bb7b97384a8cbdeae2374b0dfaf805f175be4bcf2527380",
+    "caller_b_sha256": "ea817f74b7ae192fc30ff5225e4b19a31ae1204ee32db9d8fbb4a1f87597c655",
+    "log": "work/rpath-caller-v43-bundle-owner-candidate-threads.log",
+    "exit": 0,
+    "passed": true
+  }
+]

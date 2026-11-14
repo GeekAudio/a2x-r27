@@ -1,0 +1,9 @@
+{
+  "alc_verb": "passed; real Clang compile and ld link, xcodebuild exit 0",
+  "full_applealc": "in_progress",
+  "swift_application": "not_started",
+  "v43_gui": "not_tested",
+  "system_installation": false,
+  "observed_build_progress": "ResourceConverter compiled and linked, resource conversion script running.",
+  "warning": "This snapshot does not claim full AppleALC, SwiftUI, simulator or indexing acceptance."
+}

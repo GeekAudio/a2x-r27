@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "9e273312304650bdee464ce3650976c0576e1106f51d250aeb6f7328d3bb155a",
+  "checks": [
+    {
+      "test": "bundle-owner",
+      "exit": 0,
+      "stdout": "bundle owner path checks=22 PASS\n"
+    },
+    {
+      "test": "tlv",
+      "exit": 0,
+      "stdout": "TLV cold/hot threads=8 calls=2048 register/vector/address/value checks=86008 failures=0\n"
+    }
+  ]
+}

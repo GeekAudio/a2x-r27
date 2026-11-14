@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "candidate": "v39-header-code",
+      "exit": 1,
+      "stdout": "TLV cold/hot threads=8 calls=2048 register/vector/address/value checks=86008 failures=6144\n",
+      "log": "$WORKSPACE/work/tlv-registers-v39-header-code.log",
+      "host_sha256": "2bfe105c07361a988b83729c85aaef0ca7d4807738663ad61f10c5fc0d760918"
+    },
+    {
+      "candidate": "v42-tlv",
+      "exit": 0,
+      "stdout": "TLV cold/hot threads=8 calls=2048 register/vector/address/value checks=86008 failures=0\n",
+      "log": "$WORKSPACE/work/tlv-registers-v42-tlv.log",
+      "host_sha256": "55239945e47fd57fc89ad03d6511d02cc9f1922237fbbeea897869b3a7379bd0"
+    }
+  ],
+  "fixture_sha256": "56d4fc37a406c7a5b827a3af5c431dd1cec1effcf188a523ed5cfde490ae4521",
+  "expected_baseline_exit": 1,
+  "expected_candidate_exit": 0,
+  "normal_values_only": true
+}

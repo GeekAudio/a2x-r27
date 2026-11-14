@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "label": "native-control",
+      "exit": 0,
+      "stdout": "spawn=0 errno=33 exit=7 bytes=15 checks=PASS\n",
+      "routed": 0,
+      "pass": true
+    },
+    {
+      "label": "native-injected-pass",
+      "exit": 0,
+      "stdout": "spawn=0 errno=33 exit=7 bytes=15 checks=PASS\n",
+      "routed": 0,
+      "pass": true
+    },
+    {
+      "label": "candidate-native-pass",
+      "exit": 0,
+      "stdout": "spawn=0 errno=33 exit=7 bytes=15 checks=PASS\n",
+      "routed": 0,
+      "pass": true
+    },
+    {
+      "label": "candidate-arm-route",
+      "exit": 0,
+      "stdout": "spawn=0 errno=33 exit=7 bytes=15 checks=PASS\n",
+      "routed": 1,
+      "pass": true
+    }
+  ],
+  "files": {
+    "$WORKSPACE/work/build-validation/candidate-spawn-runner.dylib": "41cf80ef32f3d95414411d021cc4639fadae4a7beff9f18ede57b043c5c6fbf5",
+    "$WORKSPACE/work/build-validation/candidate-spawn-runner.c": "997dda8daa469d54f1774ce7b602536a0625b0b8a6c5f2b31220229a2083a244",
+    "$WORKSPACE/work/build-validation/candidate-spawn-fixture-arm64": "391858040d3cdb327db532225f4c50e0879416f32128b7946115d60766b917e2",
+    "$WORKSPACE/work/build-validation/candidate-spawn-fixture-x86": "cc63d8f0537b561f746c2ec8aceaf70eae178c2ab76cc209ad0613f6e2019944"
+  },
+  "installed": false,
+  "scope": "workspace routing experiment only; launchd and cleaned env not covered; security attributes unchanged"
+}

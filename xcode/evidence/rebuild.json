@@ -1,0 +1,12 @@
+{
+  "builder_exit": 0,
+  "original_candidate_sha256": "848adcf654949e4a1c44e0450fcd92a95fb1949a4653a5f654099ea3ae9a2696",
+  "rebuild_sha256": "9e273312304650bdee464ce3650976c0576e1106f51d250aeb6f7328d3bb155a",
+  "patch_code_bytes_equal": true,
+  "runtime_text_range_equal": true,
+  "compared_ranges": [
+    "0x1000..0x2a80",
+    "0x2a80..0x2ba000"
+  ],
+  "note": "Absolute extension paths and signatures differ. Compared the generated code and existing text, not complete artifact identity. Author-supplied header and entitlements are excluded."
+}

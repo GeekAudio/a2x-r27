@@ -1,0 +1,27 @@
+{
+  "destination": "GeekAudio/a2x-r27",
+  "visibility_checked": "private",
+  "publication_scope": "new xcode/ subtree only",
+  "excluded": [
+    "private base devkit",
+    "original a64i.h",
+    "runtime entitlements",
+    "original and generated runtime binaries",
+    "Apple/NVIDIA binaries",
+    "compiler and SDK",
+    "raw diagnostic logs",
+    "uncommitted Finder work"
+  ],
+  "source_diff_dry_runs": {
+    "tlv-preserving-source.patch": 0,
+    "bundle-owner-source.patch": 0
+  },
+  "upstream_public_style_scan": {
+    "exit": 1,
+    "findings": [
+      "Intentional Codex assistance disclosure in README",
+      "Unchanged original emoji in TLV patch context"
+    ],
+    "interpretation": "Neither finding is personal data or a secret. Retained accurate provenance and exact patch context for this private maintainer review; public-release style compliance is not claimed."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "artifact": "alc-verb",
+  "architecture": "x86_64",
+  "sha256": "3b806499acca9bd0cbe41b270ad8b65bf30dcfa7c064b827936b816c7575ce66",
+  "build_exit": 0,
+  "executed": false,
+  "reason": "Compile/link validation only; no hardware audio commands or kext loading."
+}
