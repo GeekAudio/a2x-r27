@@ -1,0 +1,9 @@
+FATAL: SIGSEGV
+a2x-stop: build a2x r27 51e82230 source-baseline macos 26B123 pid 73861
+a2x-stop: program $WORKSPACE/finder-malloc-r27/handoff-regression/taskgroup-arm64
+a2x-stop: signal SIGSEGV fault 0x2
+a2x-stop: guest pc taskgroup-arm64+0x37e0 lr taskgroup-arm64+0xfc8
+a2x-stop: frame 0 native libobjc.A.dylib+0x8119 objc_release+0x19
+a2x-stop: frame 1 native 0x7fb216604100
+a2x-stop: frame 2 guest 0xdead5a2cbeef
+a2x-stop: end

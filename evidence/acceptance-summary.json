@@ -1,0 +1,17 @@
+{
+  "expected_negative_signatures_verified": true,
+  "rebuild_runtime_sections_identical": true,
+  "finder_pid": 71940,
+  "diagnostic_insertion": false,
+  "alternate_libcxx": false,
+  "directory_open": "passed",
+  "rename_content_preserved": true,
+  "time_machine_cancel": "owner confirmed normal; CUA observed original window restored",
+  "safari_show_in_finder": "CUA observed Downloads with requested item selected",
+  "system_finder_preexisting_route_sha256": "71948a3a8c4c83edc7a88501fdfb568c0ee972963f2aacef6b0f8a71a6e5adf1",
+  "original_guest_sha256": "e7449ccdb76778275fefba432a893f7cfd3257b13ce723d2f3a987a84e7ba85a",
+  "apple_file_hashes_unchanged": true,
+  "security_settings_changed": false,
+  "long_duration_soak_tested": false,
+  "reboot_tested": false
+}

@@ -1,0 +1,18 @@
+A2X ARM64 ObjC metadata boundary installed
+METAOBS enter target=7ff8137aaa30 name=swift_getTypeByMangledNameInContext2 named-resolve=1 canonical=1 lr=100002278 x0=1000029d2 x1=26
+METAOBS type=(offset: Swift.Int, node: Swift.Optional<__C.A2XMetadataNode>) kind=301 words=2,7ff8534277c8,7ff8500df750,0
+METAOBS result target=7ff8137aaa30 before=7ff853427848 after=7ff8534279c0
+METAOBS enter target=7ff8137aaa30 name=swift_getTypeByMangledNameInContext2 named-resolve=1 canonical=1 lr=100002278 x0=100002aaa x1=2e
+METAOBS type=Swift.TaskGroup<(offset: Swift.Int, node: Swift.Optional<__C.A2XMetadataNode>)>.Iterator kind=200 words=7ff817ab6e50,7ff853427848,800000000,0
+METAOBS descriptor=d100000090ffffffd07effff34f8feff50e9ffff0200000003000000c445d53bc08cffff010000000100000080000000d100000090ffffffa07effff94f8feff
+METAOBS result target=7ff8137aaa30 before=7ff853427a38 after=7ff853427a38
+FATAL: SIGSEGV
+a2x-stop: build a2x r27 51e82230 macos 26B123 pid 69342
+a2x-stop: program $WORKSPACE/finder-malloc-r27/source-tests/swift-async-metadata/taskgroup-arm64-iterator
+a2x-stop: signal SIGSEGV fault 0x2
+a2x-stop: guest pc taskgroup-arm64-iterator+0x289c lr taskgroup-arm64-iterator+0xdfc
+a2x-stop: frame 0 native libobjc.A.dylib+0x5d62 objc_retain+0x22
+a2x-stop: frame 1 native a2xhost-mac-finder-embedded-identity+0x258e44
+a2x-stop: frame 2 native 0x7fb3507103f0
+a2x-stop: frame 3 guest 0xdead5a2cbeef
+a2x-stop: end

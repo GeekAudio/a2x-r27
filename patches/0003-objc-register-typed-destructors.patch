@@ -1,0 +1,43 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -2420,14 +2420,30 @@
+       An oracle on a genuine macOS 27 Mac confirmed both halves: a normally compiled class's C++ ivar IS
+       constructed, and a class built this bridge's way misses it, with .cxx_construct demonstrably installed.
+    ⭐ So the chain is run here instead, from a +allocWithZone: of our own (a2x_alloc_with_zone below).
+-   ⛔ AND THE TWO SELECTORS ARE DELIBERATELY NOT REGISTERED AS METHODS. objc4 propagates hasCxxCtor from
++   The constructor selector is deliberately not registered as a method. objc4 propagates hasCxxCtor from
+       the superclass, so a translated class under a NATIVE class that has C++ structors DOES get its
+       .cxx_construct called by the runtime — measured, "HAZARD REAL" — and with it in the method list every
+       such ivar would be constructed TWICE. Keeping it out of the list leaves exactly one caller: ours. */
++/* Register the prepared destructor IMP and mark our allocated x86_64
++ * class as needing destruction. The constructor remains managed separately.
++ * objc4 on 26B123 caches FAST_CACHE_HAS_CXX_DTOR in bit 2 at byte 30;
++ * class_addMethod alone does not set it on an allocated class pair.
++ * Only A2X-created class records are written here, before registration. */
++static void a2x_enable_cxx_destructor(Class cls) {
++    unsigned count=0;
++    Method *methods=class_copyMethodList(cls,&count);
++    int needed=0;
++    for (unsigned i=0;i<count;i++)
++        if (!strcmp(sel_getName(method_getName(methods[i])),".cxx_destruct")) needed=1;
++    free(methods);
++    Class parent=class_getSuperclass(cls);
++    if (needed || (parent && (__atomic_load_n((uint16_t *)((char *)parent+30),__ATOMIC_RELAXED)&4)))
++        __atomic_fetch_or((uint16_t *)((char *)cls+30),4,__ATOMIC_RELAXED);
++}
++
+ static int a2x_is_cxx_structor(const char *sel, int *is_ctor) {
+     if (!sel || sel[0] != '.') return 0;
+     if (!strcmp(sel, ".cxx_construct")) { *is_ctor = 1; return 1; }
+-    if (!strcmp(sel, ".cxx_destruct"))  { *is_ctor = 0; return 1; }
+     return 0;
+ }
+ 
+@@ -3307,6 +3323,7 @@
+                   if (nro & 1) nro = *(unsigned long *)(nro & ~1ul);   /* class_rw_ext_t: ro is its first field */
+                   if (nro) { make_writable((void *)nro, 4); *(uint32_t *)nro |= 0x80u; }
+                   else fprintf(a2x_errf(), "objc_bridge: %s - cannot set RO_IS_ARC (ro=%#lx)\n", class_getName(ns), nro); } }
++            a2x_enable_cxx_destructor(ns);
+             objc_registerClassPair(ns);
+             /* ⭐ the Swift tail: flags, instanceAddressPoint, instance/class sizes, the context DESCRIPTOR at +0x40 and
+                the ivar destroyer. Copied verbatim from the guest class, which already holds the right values; objc

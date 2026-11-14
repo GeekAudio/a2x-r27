@@ -1,0 +1,116 @@
+[
+  {
+    "test": "native-taskgroup",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "baseline-taskgroup",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-destructors",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-node",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-function-lifetime",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-function-return",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-destructor-lifetime",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-metadata-layout",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-node",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-1",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-2",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-3",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-4",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-5",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-6",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-7",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-8",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-9",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-10",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  }
+]

@@ -1,0 +1,11 @@
+Assertion failed: (constructed==2*(i+1) && destroyed==constructed), function main, file destructor-lifetime.mm, line 34.
+FATAL: SIGABRT
+a2x-stop: build a2x r27 51e82230 source-baseline macos 26B123 pid 73862
+a2x-stop: program $WORKSPACE/finder-malloc-r27/handoff-regression/destructor-lifetime
+a2x-stop: signal SIGABRT fault 0x7ff8136447f6
+a2x-stop: guest pc destructor-lifetime+0xae8 lr destructor-lifetime+0xab4
+a2x-stop: frame 0 native libsystem_kernel.dylib+0x77f6 __pthread_kill+0xa
+a2x-stop: frame 1 native libsystem_c.dylib+0x813f8 abort+0x7e
+a2x-stop: frame 2 native libsystem_c.dylib+0x8061b err+0x0
+a2x-stop: frame 3 guest 0xdead5a2cbeef
+a2x-stop: end

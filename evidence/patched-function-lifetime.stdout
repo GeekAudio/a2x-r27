@@ -1,0 +1,1 @@
+PASS: 200 real ARM calls; inline/heap function moves and captured ownership destroyed correctly

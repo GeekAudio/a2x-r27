@@ -1,0 +1,27 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -1515,6 +1515,13 @@
+     memset(ret, 0, rsz);
+     a2x_sret_via_x8 = 0;   /* ⭐ 10-21 · only a callee that writes through x8 sets this (see the note above) */
+     uint64_t caller_x8 = RX(8);
++    /* A non-trivial indirect result must be constructed in the caller's
++       storage. Copying its bytes relocates internal small-object pointers. */
++    if (rt->type == FFI_TYPE_STRUCT && rt->size > 16) {
++        int result_isd = -1;
++        if (!hfa4(rt, &result_isd)) ret = (unsigned char *)caller_x8;
++    }
++
+     /* ⛔ the integer-only path returned long before here (see the simple path above), so every send that
+        reaches this line needs libffi to place its arguments: a float, a struct, an HFA, a va_list, more
+        than eight arguments, or a memory return. */
+@@ -1526,7 +1533,9 @@
+     else if (nh >= 1 && nh <= 4) {
+         unsigned char *leaf[4]; size_t off = 0; int k = 0; hfa_leaves(rt, ret, &off, leaf, &k);
+         for (int j = 0; j < nh; j++) { memset(RV(j), 0, 16); memcpy(RV(j), leaf[j], isd ? 8 : 4); }
+-    } else if (rt->type == FFI_TYPE_STRUCT && rt->size > 16) memcpy((void *)RX(8), ret, rt->size);
++    } else if (rt->type == FFI_TYPE_STRUCT && rt->size > 16) {
++        if (ret != (unsigned char *)caller_x8) memcpy((void *)caller_x8, ret, rt->size);
++    }
+     else if (rt->type == FFI_TYPE_STRUCT && a2x_sret_via_x8) {
+         /* ⭐ 10-21 · the callee returned this through x8, so the arm64 caller reads its own buffer, not x0/x1.
+            x0/x1 are set as well: they are call-clobbered, so a caller that ignores them is unharmed, and at -O0

@@ -1,0 +1,9 @@
+{
+  "interp/objc_bridge.c": "9f5520218e51a4329a10b24464c80c8b43b6e788aac1d5df15376a6deb0562d6",
+  "interp/mkrftable.py": "2f6aa113932c4641e605cf9ccb2a6243d82abb6e8296137088d82fe82d16552e",
+  "interp/swift_objc_metadata.c": null,
+  "xlat2.py": "ba68fd1c7145a05414e05c857795616d752511fb93e9089809a5ccf0308c681f",
+  "interp/mkhost-mac3.sh": "1b9fe77e19d3b447bac434fd4200b074ee470d89415986552da4081733310b82",
+  "interp/mkhost-mac.sh": "39121c0784e9afaef669df7589f9c67284fd36493014d05e3e3a7fe22aa9cab8",
+  "interp/mkhost.sh": "779348a2996249435e2623021350fdbe979125582c77959562c543ea0eb5bff6"
+}

@@ -1,0 +1,69 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -71,6 +71,30 @@
+          size == count * base. {double; float} is SSE on x86 yet NOT an HFA on arm64, which the element list cannot say,
+          so each union's HFA answer is recorded here and hfa() reads it first. Not an HFA: <= 16 bytes rides x registers,
+          larger goes by reference — the existing struct paths, unchanged. */
++/* Objective-C encodings describe C++ object layout, not C++ call ABI.
++ * libc++ std::function is non-trivial for calls on both Darwin ABIs: the
++ * caller constructs the parameter and passes its address. Treating its
++ * encoding as a C aggregate makes libffi copy a live C++ object (including
++ * a small callable's self pointer). The caller retains destruction duties.
++ *
++ * Restrict this rule to the verified libc++ __value_func encoding. Layout
++ * alone cannot establish the call ABI of an arbitrary C++ class. Keep
++ * parse_type unchanged for return values and aggregate members.
++ */
++static const char *parse_argument(const char *t, ffi_type **out) {
++    const char *start = skipq(t);
++    const char *end = parse_type(t, out);
++    if (*out && (*out)->type == FFI_TYPE_STRUCT &&
++        !strncmp(start, "{function<", sizeof("{function<") - 1)) {
++        const char *body = start + 1;
++        while (body < end && *body != '=') body++;
++        if ((size_t)(end - body) >= sizeof("={__value_func<") - 1 &&
++            !memcmp(body, "={__value_func<", sizeof("={__value_func<") - 1))
++            *out = &ffi_type_pointer;
++    }
++    return end;
++}
++
+ struct uinfo { struct uinfo *next; ffi_type *t; int nh, isd; };
+ static struct uinfo *gU;   /* append-only, prepended under gTm; read lock-free (a node is complete before it is linked) */
+ static struct uinfo *ufind(ffi_type *t) {
+@@ -962,7 +986,7 @@
+     t = parse_type(t, &p->rt); while (*t >= '0' && *t <= '9') t++;
+     while (*t) {
+         if (p->na == 24) { free(p->types); free(p); return 0; }   /* refused here, reported by the uncached path */
+-        p->aenc[p->na] = skipq(t); t = parse_type(t, &p->at[p->na]);
++        p->aenc[p->na] = skipq(t); t = parse_argument(t, &p->at[p->na]);
+         while (*t >= '0' && *t <= '9') t++; p->na++;
+     }
+     if (p->na < 2 || ffi_prep_cif(&p->cif, FFI_DEFAULT_ABI, (unsigned)p->na, p->rt, p->at) != FFI_OK) {
+@@ -1325,7 +1349,7 @@
+     }
+     /* the encoding is "<ret><frame>@0:8<arg>16..." — offsets are interleaved digits; skip them */
+     const char *t = types; t = parse_type(t, &rt); while (*t >= '0' && *t <= '9') t++;
+-    while (*t) { if (na == A2X_MAXARG) die2("too many arguments for the bridge", sel_getName(sel)); aenc_l[na] = skipq(t); t = parse_type(t, &at_l[na]);
++    while (*t) { if (na == A2X_MAXARG) die2("too many arguments for the bridge", sel_getName(sel)); aenc_l[na] = skipq(t); t = parse_argument(t, &at_l[na]);
+                  while (*t >= '0' && *t <= '9') t++; na++; }
+     if (na < 2) die2("encoding has no self/_cmd", types);
+     sig = types;
+@@ -2352,7 +2376,7 @@
+         if (c->na == A2X_MAXARG) die2("too many arguments for the bridge", selname);
+         c->aenc[c->na] = skipq(t);
+         a2x_lane_used = 0;
+-        t = parse_type(t, &c->at[c->na]);
++        t = parse_argument(t, &c->at[c->na]);
+         int haveoff = (*t >= '0' && *t <= '9');
+         unsigned long off = 0;
+         while (*t >= '0' && *t <= '9') off = off * 10 + (unsigned long)(*t++ - '0');
+@@ -3544,7 +3568,7 @@
+     while (*t >= '0' && *t <= '9') ++t;
+     while (*t) {
+         if (p->na == A2X_MAXARG) die2("native IMP argument count", types);
+-        p->aenc[p->na] = skipq(t); t = parse_type(t, &p->at[p->na++]);
++        p->aenc[p->na] = skipq(t); t = parse_argument(t, &p->at[p->na++]);
+         while (*t >= '0' && *t <= '9') ++t;
+     }
+     if (p->na < 2 || ffi_prep_cif(&p->cif, FFI_DEFAULT_ABI, p->na, p->rt, p->at) != FFI_OK)

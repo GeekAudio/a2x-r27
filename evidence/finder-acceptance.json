@@ -1,0 +1,8 @@
+{
+  "directory": "$WORKSPACE/finder-malloc-r27/r27-source-build/finder-source-regression-swgu465p",
+  "before_sha256": "041a769871c089b048630fe35ab1ecb7f417c70a13d8290443bbedec1ac4f83a",
+  "after_sha256": "041a769871c089b048630fe35ab1ecb7f417c70a13d8290443bbedec1ac4f83a",
+  "rename_verified": true,
+  "finder_pid": 71940,
+  "time_machine_cancel": "user confirmed normal; CUA observed original window restored"
+}

@@ -1,0 +1,16 @@
+{
+  "baseline_source_id": "51e82230",
+  "patched": true,
+  "host_sha256": "f883ce9724c0b2726ec4a4848466c2f4f3384e0db9bf49ccd1ff303f42354ed2",
+  "clang": "Apple clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833)\nTarget: x86_64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: $WORKSPACE/finder-malloc-r27/build-tools/swift-6.4.2-expanded/swift-6.4.2-RELEASE-osx-package.pkg/Payload/usr/bin\n",
+  "llc": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build.\n  Default target: \n  Host CPU: alderlake\n\n  ",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk",
+  "system_install_performed": false,
+  "patches": {
+    "0001-objc-nontrivial-function-arguments.patch": "04748d89792b12b23c7076af774528f6368869a75c3206748c7960c2d8e5dd3d",
+    "0002-objc-indirect-result-storage.patch": "e9a8fb2ad58cbdee259db77dca2e4b94e884e83c95529be1c440bf02a651514a",
+    "0003-objc-register-typed-destructors.patch": "80cb8c37a1b9120d1d1a7c9de7b90c27304d92170645f183110f84640e9027b2",
+    "0004-node-query-aggregate-argument.patch": "c4ad64f7e9cd6520597af7aa59f36b1731b06e37067dadb81ac259516c287dff",
+    "0005-swift-guest-metadata-and-nominal-containers.patch": "e3a03bee3a71426f5fac14bc7a13888ee69e7893c6996b69489e8eb8f0bc65ed"
+  }
+}

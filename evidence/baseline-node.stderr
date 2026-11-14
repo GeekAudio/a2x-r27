@@ -1,0 +1,13 @@
+Assertion failed: (q.word[i]==UINT64_C(0x1234567800000000)+i), function NodeCreateNewNodeQuery, file node-query.c, line 9.
+FATAL: SIGABRT
+a2x-stop: build a2x r27 51e82230 source-baseline macos 26B123 pid 73864
+a2x-stop: program $WORKSPACE/finder-malloc-r27/handoff-regression/node-query
+a2x-stop: signal SIGABRT fault 0x7ff8136447f6
+a2x-stop: guest pc node-query+0x680 lr node-query+0x61c
+a2x-stop: frame 0 native libsystem_kernel.dylib+0x77f6 __pthread_kill+0xa
+a2x-stop: frame 1 native libsystem_c.dylib+0x813f8 abort+0x7e
+a2x-stop: frame 2 native libsystem_c.dylib+0x8061b err+0x0
+a2x-stop: frame 3 native node-native.dylib+0x4f1 NodeCreateNewNodeQuery.cold.1+0x21
+a2x-stop: frame 4 native node-native.dylib+0x4c3
+a2x-stop: frame 5 guest 0xdead5a2cbeef
+a2x-stop: end

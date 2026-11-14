@@ -1,0 +1,28 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -3630,3 +3630,15 @@
+     if (method) a2x_record_native_imp(imp, method_getName(method), method_getTypeEncoding(method));
+     RX(0) = (unsigned long)imp;
+ }
++
++/* DesktopServicesPriv's sixth argument is a 32-byte by-value C aggregate:
++ * ARM64 supplies its address in x5; x86_64 supplies its bytes on the stack. */
++void __arm2x86_abi_NodeCreateNewNodeQuery(void) {
++    typedef struct { uint64_t word[4]; } query_argument;
++    typedef uint64_t (*native_fn)(uint64_t,uint64_t,uint32_t,uint64_t,uint64_t,query_argument);
++    static native_fn f;
++    if (!f) f=(native_fn)a2x_need("NodeCreateNewNodeQuery");
++    query_argument value=*(const query_argument *)(uintptr_t)A2X_RX(5);
++    A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),(uint32_t)A2X_RX(2),A2X_RX(3),A2X_RX(4),value);
++    A2X_RX(1)=0;
++}
+--- a/src/interpreter/candidate/interp/mkrftable.py
++++ b/src/interpreter/candidate/interp/mkrftable.py
+@@ -40,6 +40,7 @@
+ #    own address is what a64_is_rf_callee keys on, so a distinct function per N is how N survives the call.
+ # ⛔ _swift_* is NOT a rename of _objc_*: a native Swift object has its own refcount word and must go to
+ #    swift_retain/swift_release. Measured 10-27: Maps imports both families, x1 through x28.
++pairs['_NodeCreateNewNodeQuery'] = '__arm2x86_abi_NodeCreateNewNodeQuery'
+ pairs['_class_getMethodImplementation'] = '__arm2x86_rf_class_getMethodImplementation'
+ pairs['_method_getImplementation'] = '__arm2x86_rf_method_getImplementation'
+ pairs['_imp_implementationWithBlock'] = '__arm2x86_rf_imp_implementationWithBlock'
