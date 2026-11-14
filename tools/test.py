@@ -5,6 +5,7 @@ p=argparse.ArgumentParser()
 for name in ['host','clang','swiftc','sdk','ld-dir','output']:
     p.add_argument('--'+name,type=pathlib.Path,required=True)
 p.add_argument('--baseline-host',type=pathlib.Path)
+p.add_argument('--previous-host',type=pathlib.Path,help='five-patch v4 host: semantic query negative control')
 p.add_argument('--repeat',type=int,default=10)
 a=p.parse_args(); out=a.output.resolve()
 if out.exists(): p.error('output must not exist')
@@ -29,6 +30,9 @@ compile(cc+['-arch','arm64','-O1','-DA2X_DIRECT_SWIFT_METADATA',tests/'swift-opt
     '-L'+str(a.sdk/'usr/lib/swift'),'-lswiftCore','-lobjc','-o',out/'metadata-layout'])
 compile(cc+['-arch','x86_64','-O2','-dynamiclib','-DNATIVE_CALLEE',tests/'node-query.c','-o',out/'node-native.dylib'])
 compile(cc+['-arch','arm64','-O1',tests/'node-query.c','-Wl,-undefined,dynamic_lookup','-o',out/'node-query'])
+compile(cc+['-arch','x86_64','-O2','-dynamiclib','-DNATIVE_CALLEE',tests/'semantic-query.c','-o',out/'semantic-native.dylib'])
+compile(cc+['-arch','arm64','-O1',tests/'semantic-query.c','-Wl,-undefined,dynamic_lookup','-o',out/'semantic-query'])
+compile(cc+['-arch','x86_64','-O1',tests/'semantic-query.c',out/'semantic-native.dylib','-o',out/'semantic-query-native'])
 swift=tests/'swift-async'
 for arch in ['x86_64','arm64']:
     obj=out/('ProbeNode.'+arch+'.o')
@@ -53,16 +57,24 @@ def run(label,guest,host=None,expected=0,extra=None,signature=None):
     (out/'results.json').write_text(json.dumps(results,indent=2)+'\n')
     if not ok: raise RuntimeError('regression failed: '+label)
 run('native-taskgroup',out/'taskgroup-x86_64')
+run('native-semantic',out/'semantic-query-native')
+semantic_env={'DYLD_INSERT_LIBRARIES':str(out/'semantic-native.dylib')}
+if a.previous_host:
+    run('previous-semantic',out/'semantic-query',a.previous_host,expected=1,
+        extra=semantic_env,signature=b'q.word[i]==(d ? token+10+i : 0)')
 if a.baseline_host:
     run('baseline-taskgroup',out/'taskgroup-arm64',a.baseline_host,expected=1,signature=b'signal SIGSEGV fault 0x2')
     run('baseline-destructors',out/'destructor-lifetime',a.baseline_host,expected=1,signature=b'destroyed==constructed')
     run('baseline-node',out/'node-query',a.baseline_host,expected=1,
         extra={'DYLD_INSERT_LIBRARIES':str(out/'node-native.dylib')},signature=b'q.word[i]==UINT64_C')
+    run('baseline-semantic',out/'semantic-query',a.baseline_host,expected=1,
+        extra=semantic_env,signature=b'q.word[i]==(d ? token+10+i : 0)')
 for name in ['function-lifetime','function-return','destructor-lifetime','metadata-layout']:
     run('patched-'+name,out/name,a.host)
 run('patched-node',out/'node-query',a.host,extra={'DYLD_INSERT_LIBRARIES':str(out/'node-native.dylib')})
+run('patched-semantic',out/'semantic-query',a.host,extra=semantic_env)
 for i in range(a.repeat): run('patched-taskgroup-'+str(i+1),out/'taskgroup-arm64',a.host)
 (out/'manifest.json').write_text(json.dumps({'host_sha256':hashlib.sha256(a.host.read_bytes()).hexdigest(),
     'swift_async_checks':a.repeat*600,'runs':len(results),'all_passed':True,
-    'generated_guests':{v.name:hashlib.sha256(v.read_bytes()).hexdigest() for v in out.iterdir() if v.is_file() and (v.name.startswith('taskgroup-') or v.name in ['function-lifetime','function-return','destructor-lifetime','metadata-layout','node-query'])}},indent=2)+'\n')
+    'generated_guests':{v.name:hashlib.sha256(v.read_bytes()).hexdigest() for v in out.iterdir() if v.is_file() and (v.name.startswith('taskgroup-') or v.name in ['function-lifetime','function-return','destructor-lifetime','metadata-layout','node-query','semantic-query','semantic-query-native'])}},indent=2)+'\n')
 print(json.dumps({'runs':len(results),'all_passed':True,'async_checks':a.repeat*600}))

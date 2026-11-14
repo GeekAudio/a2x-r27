@@ -1,6 +1,6 @@
 # A2X r27 Finder fixes — private maintainer review
 
-Five focused source patches for the private devkit interpreter whose ordered
+Six focused source patches for the private devkit interpreter whose ordered
 source identity is **r27 51e82230**, tested on **macOS 27.2, 26B123, Intel**.
 They fix observed ABI/lifetime failures while running the original Apple arm64e
 Finder guest. No Apple executable or framework is included or changed by this
@@ -10,11 +10,13 @@ package. The devkit, compiler, SDK, entitlements and generated hosts are exclude
 assistance. The owner performed the Time Machine Cancel test. This is a private
 review handoff, not an assertion of maintainer acceptance or a public PR.
 
-**Open regression, 2026-11-13:** Finder search subsequently crashed twice in
-`NodeCreateSemanticNodeQuery`, a separate entry point from patch 0004. The
-five-patch candidate below is not yet validated for search. Investigation and
-a standalone reproduction are in progress. Earlier acceptance results below
-cover only the explicitly listed operations.
+**Search status, 2026-11-13:** patch 0006 fixes the separately reproduced
+`NodeCreateSemanticNodeQuery` argument failure. Original Finder stays alive
+when searching; the owner confirmed the original search no longer crashes.
+**Search result retrieval remains unvalidated:** this machine's stock r27
+`mds` service repeatedly exits 139 and native `mdfind` also returns no matches.
+This package does not repair or replace `mds`, rebuild an index, or claim that
+search functionality is fully restored. See [search evidence](evidence/search-status.md).
 
 ## Patch series
 
@@ -25,6 +27,7 @@ cover only the explicitly listed operations.
 | 0003 | Register the already prepared typed `.cxx_destruct` IMP and the A2X-allocated class's destructor flag. This restores weak-slot cleanup and superclass/subclass destruction. Constructors remain handled by the existing A2X path. |
 | 0004 | Marshal `NodeCreateNewNodeQuery`'s sixth, 32-byte aggregate argument through a typed wrapper instead of forwarding its ARM64 address as x86 registers. |
 | 0005 | Give imported ObjC references ARM64 extra-inhabitant witnesses and consistently rebuild Optional, tuple and supported native nominal-container metadata. This closes the remaining TaskGroup iterator crash. |
+| 0006 | Marshal the separate `NodeCreateSemanticNodeQuery` entry point's sixth, 24-byte `NodeClientContext` from the ARM64 indirect argument onto the native x86_64 stack, preserving its pointer-width third argument. |
 
 The standalone launcher packaging helper separately preserves the existing
 Finder Info.plist dictionary and A2X route identity. This corrects our experimental
@@ -90,6 +93,7 @@ file hashes differ with the executable/signing identity.
 python3 tools/test.py \
   --host /path/to/fresh-build/a2xhost-mac \
   --baseline-host /path/to/baseline-build/a2xhost-mac \
+  --previous-host /path/to/five-patch-v4/a2xhost-mac \
   --clang /path/to/native-tools/clang \
   --swiftc /path/to/official-swift-6.4.2/usr/bin/swiftc \
   --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk \
@@ -97,10 +101,21 @@ python3 tools/test.py \
   --output /path/to/fresh-test-output --repeat 10
 ```
 
-The suite builds its own guests and one native mock callee. It runs native Swift
+The suite builds its own guests and two native mock callees. It runs native Swift
 as a control, requires the specific baseline failures, and checks the repaired
 host. The mock tests only the Node query ABI; actual Time Machine behavior is a
 separate Finder acceptance check. Output and exit codes are saved individually.
+
+`--previous-host` is optional and specifically verifies that the five-patch v4
+candidate still fails the new semantic-query regression. The semantic mock
+also has a native x86 control and checks zero/nonzero 24-byte aggregates; it
+does not execute callbacks or link Apple's private query framework.
+
+Six-patch v5 rerun: **23 expected outcomes passed**, including the native
+semantic control, specific failures on both baseline and v4, 200 repaired
+semantic calls, and the previous suite with 6,000 Swift async checks. Results
+and guest hashes are in `evidence/search-v5/`. The observations below are the
+earlier five-patch acceptance and are retained as historical evidence.
 
 Observed results: 19 expected outcomes passed, including 6,000 Swift async
 checks across 10 processes; 200 C++ function calls; 300 function/pair returns;

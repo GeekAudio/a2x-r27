@@ -1,0 +1,30 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -3659,3 +3659,17 @@
+     A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),(uint32_t)A2X_RX(2),A2X_RX(3),A2X_RX(4),value);
+     A2X_RX(1)=0;
+ }
++
++/* NodeCreateSemanticNodeQuery passes a 24-byte NodeClientContext by value.
++ * ARM64 supplies its address in x5; x86_64 reads the bytes on its stack.
++ * Unlike NodeCreateNewNodeQuery, its third argument is a full-width pointer.
++ * Layout verified from the original arm64e caller and x86 callee on 26B123. */
++void __arm2x86_abi_NodeCreateSemanticNodeQuery(void) {
++    typedef struct { uint64_t word[3]; } node_client_context;
++    typedef uint64_t (*native_fn)(uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,node_client_context);
++    native_fn f=(native_fn)a2x_need("NodeCreateSemanticNodeQuery");
++    node_client_context value;
++    memcpy(&value,(const void *)(uintptr_t)A2X_RX(5),sizeof(value));
++    A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),A2X_RX(2),A2X_RX(3),A2X_RX(4),value);
++    A2X_RX(1)=0;
++}
+--- a/src/interpreter/candidate/interp/mkrftable.py
++++ b/src/interpreter/candidate/interp/mkrftable.py
+@@ -41,6 +41,7 @@
+ # ⛔ _swift_* is NOT a rename of _objc_*: a native Swift object has its own refcount word and must go to
+ #    swift_retain/swift_release. Measured 10-27: Maps imports both families, x1 through x28.
+ pairs['_NodeCreateNewNodeQuery'] = '__arm2x86_abi_NodeCreateNewNodeQuery'
++pairs['_NodeCreateSemanticNodeQuery'] = '__arm2x86_abi_NodeCreateSemanticNodeQuery'
+ pairs['_class_getMethodImplementation'] = '__arm2x86_rf_class_getMethodImplementation'
+ pairs['_method_getImplementation'] = '__arm2x86_rf_method_getImplementation'
+ pairs['_imp_implementationWithBlock'] = '__arm2x86_rf_imp_implementationWithBlock'
