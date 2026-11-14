@@ -4,19 +4,28 @@ Experimental A2X repairs and evidence for unmodified Xcode 27.2 (27B52), tested 
 
 Developed with Codex AI assistance. The owner performed the earlier Xcode window interaction and normal-quit checks. This is a private review package, not an upstream release or a completed system deployment.
 
+## Paused checkpoint: v45
+
+Paused at the owner's request on 2026-11-14. See [`pause-state.json`](pause-state.json) for exact evidence, open findings and the resume sequence. No further repair or runtime testing is scheduled. The latest candidate is **not installed**. Neither official Apple sample completed a full build, and no resulting application launch was accepted. Earlier v43 AppleALC/GUI successes below remain historical evidence only.
+
 ## What to review first
 
 1. `patches/tlv-preserving-source.patch`: the runtime-owned TLV helper must retain the ARM TLV register convention before generic ABI selection.
 2. `patches/bundle-owner-source.patch`: nested frameworks must resolve resources through their innermost owning bundle.
 3. `work/header-code-layout.py`: experimental binary-patch code must stay outside the mutable Mach-O header page. This repairs the layout of our previous candidate; it is not evidence of the same layout defect in an unmodified upstream source build.
-4. `long-double-bridge.c`, its `work/*.inc` helpers and `patch-runtime-r27.py`: the cumulative experimental implementation, including the earlier ObjC, Swift and loader repairs.
+4. `patches/foundation-collections-source.patch`: pass the four legacy Foundation map/hash constructor callback records using the real native aggregate ABI, wrapping only function fields.
+5. `long-double-bridge.c`, its `work/*.inc` helpers and `patch-runtime-r27.py`: the cumulative experimental implementation, including the earlier ObjC, Swift and loader repairs.
 
-Only the two files under `patches/` are ready source-equivalent diffs in this package. The cumulative binary-patch implementation is provided for review and reproduction; it is **not** a completed source port of every repair. Do not apply hard-coded offsets to another runtime version.
+The three files under `patches/` are source-equivalent diffs for maintainer review. The new `foundation-collections-source.patch` passed a dry-run against the pinned source, but a complete rebuilt source runtime has not been validated. The cumulative binary-patch implementation is provided for review and reproduction; it is **not** a completed source port of every repair. Do not apply hard-coded offsets to another runtime version.
 
 ## Current acceptance
 
 | Scope | Observed result |
 |---|---|
+| v45 Foundation collections | 88 focused checks passed, matching the native control. Previous v44 ARM control failed at the incorrectly marshalled callback address. |
+| v45 regressions | 28 normal cases and two expected unsupported-half refusals passed; native Optional checks passed. |
+| Official Food Truck | Build exit 74: package manifest compilation reached linking, then x86_64/arm64 PackageDescription mismatch. No complete app. |
+| Official DocumentBasedApp | Build exit 65: SwiftBuild generated a null import call while creating the build description. No complete app. |
 | Earlier v38 Xcode GUI | Owner confirmed tab interaction improved and normal quit; real exit status 0. |
 | v43 ABI fixtures | 27 ordinary cases passed plus two expected unsupported-half rejections; 111 native Optional checks passed. |
 | v43 dynamic library paths | All 9 cases passed, including caller-relative and threaded loads. |
@@ -31,6 +40,12 @@ Only the two files under `patches/` are ready source-equivalent diffs in this pa
 The AppleALC checkout is official commit `ff01db21749271916d44605503499ceaa61d94b2`. The original minimum macOS 10.5 setting is rejected by Xcode 27, so the test uses the ordinary command-line project setting `MACOSX_DEPLOYMENT_TARGET=12.0` and `CODE_SIGNING_ALLOWED=NO`. No source workaround was applied. The resulting alc-verb was not executed against audio hardware and no kext was loaded. Full-build artifacts and their hashes are recorded in `evidence/applealc-v43-full-artifacts.json`; the binaries remain local.
 
 ## Root-cause evidence
+
+### Foundation callback-record aggregates
+
+In the actual Food Truck preparation crash, an ARM caller passed pointers to 48-byte key and 24-byte value callback records. The generic native door placed integer arguments and copied guest stack words where x86_64 Foundation expected by-value records. Its value-retain callback became guest stack word 4, exactly matching the native fault PC. v45 copies the original records, converts function fields with the existing callback adapter and invokes the original Foundation constructor through its exact native C type. The not-a-key marker, NULL/native callbacks, capacity, zone argument and ownership remain intact. The fixture covers 6 map and 4 hash configurations, including WithZone with a NULL zone; it does not invoke description callbacks or test a non-NULL custom zone.
+
+`--foundation-collections` enables the repair. Bounded optional collection tracing uses `A2X_COLLECTION_TRACE=1`. See `evidence/foundation-collections-root-cause.json`.
 
 ### Runtime-owned TLV calls
 
@@ -62,12 +77,12 @@ python3 build-candidate.py \
   --a64-header-dir /path/to/liberator-devkit/src/interpreter/candidate/interp \
   --entitlements /path/to/existing/runtime-entitlements.plist \
   --compiler /path/to/clang --sdk /path/to/MacOSX.sdk \
-  --candidate-label review-v43 --diagnostic \
+  --candidate-label review-v45 --diagnostic \
   --trace-assertions --cache-bridge-dispatch --caller-relative-dlopen \
   --realized-class-names --objc-destructors --trace-fatal-registers \
   --swift-async-optionals --receiver-block-probe --trace-plan-cache \
   --plan-cache-slots 32768 --separate-header-code --trace-native-abort \
-  --preserve-tlv-registers --bundle-owner-paths
+  --preserve-tlv-registers --bundle-owner-paths --foundation-collections
 ```
 
 This produces workspace files only. The published builder differs from the tested development builder only in explicit private-input/tool paths and their validation; `long-double-bridge.c` includes the externally supplied header by name. Local reproduction results are recorded separately.
@@ -76,13 +91,13 @@ Run the supplied focused tests after rebuilding:
 
 ```sh
 python3 test-focused.py \
-  --candidate candidate/review-v43/a2xhost-mac-repaired-diagnostic \
+  --candidate candidate/review-v45/a2xhost-mac-repaired-diagnostic \
   --compiler /path/to/clang --sdk /path/to/MacOSX.sdk
 ```
 
-The focused script rebuilds and runs the TLV fixture and the nested-bundle path tests. The larger 29-case suite's result record is included as historical validation evidence; this package does not contain every fixture from that suite.
+The existing focused script rebuilds and runs the TLV fixture and the nested-bundle path tests. For the new Foundation fixture, build `work/fixture/foundation-collections.m` with `-arch arm64 -O1 -framework Foundation`, then launch it through the candidate with `A2X_GUEST` and `CFProcessPath` set to the fixture path. Build a separate `-arch x86_64` copy as the native control. Exact observed outputs and tested hashes are in `evidence/foundation-collections-v45-results.json` and `evidence/foundation-collections-baseline-results.json`. The larger 29-case suite's result record is included as historical validation evidence; this package does not contain every fixture from that suite. The new 30-case v45 result is also included. The portable v45 packaging was statically checked but not rebuilt or rerun after the pause request; published reproduction records from v43 remain labeled as historical.
 
-To check the two source diffs, run `patch --dry-run -p1 -d /path/to/devkit/src/interpreter/candidate < patches/NAME.patch` against the hashes in `baseline.json`. Apply them to a separate source copy for integration. They are not an instruction to patch Apple programs.
+To check the three source diffs, run `patch --dry-run -p1 -d /path/to/devkit/src/interpreter/candidate < patches/NAME.patch` against the hashes in `baseline.json`. Apply them to a separate source copy for integration. They are not an instruction to patch Apple programs.
 
 ## Build-process test routing
 
@@ -90,7 +105,7 @@ The live kernel dispatcher continues to select the installed original runtime. F
 
 The first full-project attempt was canceled after the normal resource script had exited 0: full process tracing generated more than 24 MB of child-process output, and the build-service sample was occupied encoding output records. The completed full-project run retained only the candidate-boundary receipts. The canceled run is not counted as a pass.
 
-This routing harness is test infrastructure, not the system repair or a transparent replacement for every launch path. launchd/XPC and processes with a cleaned environment are outside that coverage. No production installer is included.
+The original v43 routing harness is test infrastructure, not the system repair or a transparent replacement for every launch path. Its environment-only mode does not cover cleaned environments. For the official v45 tests, a separate workspace test copy links the router directly and covers both posix_spawn and execve; actual paths confirmed the same candidate for xcodebuild, swift-driver, swift-frontend, Clang and ld. No stripped environment keys were restored and spawn/security attributes were preserved. This still does not establish launchd/XPC coverage. See `test-tools/README.txt` and `evidence/process-test-manifest.json`. No production installer is included.
 
 ## Evidence and privacy
 

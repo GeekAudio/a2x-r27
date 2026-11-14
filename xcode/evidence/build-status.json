@@ -1,7 +1,7 @@
 {
   "alc_verb": "passed",
   "full_applealc": "passed; xcodebuild exit 0, 464.34 seconds with candidate-boundary-only observer",
-  "swift_application": "not_tested",
+  "swift_application": "Two official Apple samples attempted; neither complete build passed; no app launch acceptance.",
   "v43_gui": "owner confirmed project source display and Cmd-Q; actual exit 0",
   "system_installation": false,
   "build_products": [
@@ -14,5 +14,9 @@
   "tracked_project_source_unchanged": true,
   "GUI_Build_button_tested": false,
   "simulator_and_indexing_accepted": false,
-  "instrumentation_note": "Earlier full-process-observer run was canceled after its resource script exited 0; >24 MB of diagnostic output overloaded the build-log path. The completed rerun uses candidate-boundary-only receipts. No Xcode behavior change or suppressed application error."
+  "instrumentation_note": "Earlier full-process-observer run was canceled after its resource script exited 0; >24 MB of diagnostic output overloaded the build-log path. The completed rerun uses candidate-boundary-only receipts. No Xcode behavior change or suppressed application error.",
+  "task_status": "paused_by_owner",
+  "foundation_collections": "v45: 88 focused checks passed; 30 regression cases passed including two expected refusals.",
+  "new_candidate_system_installation": false,
+  "official_build_evidence": "official-build-test-summary.json"
 }

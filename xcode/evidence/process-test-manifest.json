@@ -1,0 +1,16 @@
+{
+  "purpose": "Workspace-only process routing for real full-build validation; not an installed runtime fix",
+  "runtime_source": "$WORKSPACE/candidate/v45-foundation-collections/a2xhost-mac-repaired-diagnostic",
+  "host": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+  "dependency": "$WORKSPACE/candidate/v45-process-test/candidate-process-runner.dylib",
+  "original_code_unchanged_before_resign": true,
+  "load_command_end": "0xce0",
+  "existing_bridge": "candidate/v45-foundation-collections/liba2x-long-double.dylib",
+  "no_environment_injection": true,
+  "spawn_attributes_and_sandbox_preserved": true,
+  "sha256": {
+    "candidate/v45-foundation-collections/a2xhost-mac-repaired-diagnostic": "86036ef6da86558f17db06540d6f3801bfcc6c8980eb4aff015af1626ece8299",
+    "candidate/v45-process-test/a2xhost-mac-repaired-diagnostic": "aa4ade6e56dd4fa480ed955079bf3af2bbe812c3791c03fe2e7274a176fec52f",
+    "candidate/v45-process-test/candidate-process-runner.dylib": "76e2d20325320f9482578ab9d1b5942e69378068751ffc4f6d84a063bd1fbe4f"
+  }
+}

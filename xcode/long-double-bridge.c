@@ -18,6 +18,7 @@
 #include "work/fatal-registers-helper.inc"
 #if A2X_NATIVE_ABORT_DIAGNOSTIC
 #include "work/native-abort-diagnostic.inc"
+#include "work/foundation-collections-trace.inc"
 #endif
 #if A2X_PLAN_CACHE_DIAGNOSTIC
 #include "work/plan-cache-diagnostic.inc"
@@ -622,6 +623,7 @@ static void preserve_send_encoding(word base,unsigned char *frame,ffi_cif *cif) 
     for(unsigned i=0;i<cif->nargs;i++) enc[i]=owned->text+offsets[i];
     *(const char **)(frame-0x8e8)=owned->text;
 }
+#include "work/foundation-collections-bridge.inc"
 static int dynamic_method_api(const char *name) {
     if(!name) return 0;
     if(*name=='_') name++;
@@ -652,6 +654,9 @@ static IMP typed_dynamic_imp(word base,word guest,const char *types,SEL sel) {
  * The returned old IMP is translated back using the existing ownership check. */
 __attribute__((visibility("default")))
 int a2x_dynamic_sig_door(const char *name,word target,word *xs,unsigned char *vs,word sp,word base) {
+#if A2X_FOUNDATION_COLLECTIONS
+    if(a2x_foundation_collection_call(base,name,target,xs)) return 1;
+#endif
     int api=dynamic_method_api(name);
     if(!api) return ((int (*)(const char *,word,word *,unsigned char *,word))(base + A2X_TRAMPOLINE(0xfe0)))(name,target,xs,vs,sp);
     IMP old=NULL;
@@ -1003,7 +1008,7 @@ word a2x_ld_dispatch(word base, word op, void *a, void *b, void *c, void *d) {
     if(op==23) {a2x_async_boundary_enter((word)a,b);return 0;}
     if(op==25) return a2x_bundle_owner_length(a,(word)b);
 #if A2X_NATIVE_ABORT_DIAGNOSTIC
-    if(op==24) return a2x_native_abort_diagnostic(base,(word)a,b,c,(word)d);
+    if(op==24) {nsc_trace(base,(word)a,b,(word)d);return a2x_native_abort_diagnostic(base,(word)a,b,c,(word)d);}
 #endif
     if(op==16) {
         if(a2x_diagnostics.class_name_trace) {
@@ -1024,6 +1029,9 @@ word a2x_ld_dispatch(word base, word op, void *a, void *b, void *c, void *d) {
         return 0;
     }
     if(op==15) {
+#if A2X_FOUNDATION_COLLECTIONS
+        if(a2x_foundation_collection_api(a)) return 1;
+#endif
         if(dynamic_method_api(a)) return 1;
         return ((int (*)(const char *))(base + A2X_TRAMPOLINE(0xee0)))(a);
     }

@@ -34,6 +34,7 @@ parser.add_argument('--separate-header-code', action='store_true', help='keep tr
 parser.add_argument('--trace-native-abort', action='store_true', help='observe guest state at the existing native abort boundary')
 parser.add_argument('--preserve-tlv-registers', action='store_true', help='use the register-preserving ARM TLV convention for the runtime-owned thunk')
 parser.add_argument('--bundle-owner-paths', action='store_true', help='resolve the innermost owning bundle of nested guest framework paths')
+parser.add_argument('--foundation-collections', action='store_true', help='marshal Foundation legacy callback records using their actual C aggregate ABI')
 parser.add_argument('--input-runtime', type=Path, required=True, help='Author-supplied original r27 unsigned host')
 parser.add_argument('--a64-header-dir', type=Path, required=True, help='Author-supplied directory containing original a64i.h')
 parser.add_argument('--entitlements', type=Path, required=True, help='Author-supplied existing runtime entitlements; not distributed')
@@ -131,6 +132,7 @@ with tempfile.TemporaryDirectory(prefix='a2x-build-', dir=candidate) as temporar
         f'-DA2X_PLAN_CACHE_DIAGNOSTIC={int(args.trace_plan_cache)}',
         f'-DA2X_TRAMPOLINE_SHIFT={0x1800 if args.separate_header_code else 0}',
         f'-DA2X_NATIVE_ABORT_DIAGNOSTIC={int(args.trace_native_abort)}',
+        f'-DA2X_FOUNDATION_COLLECTIONS={int(args.foundation_collections)}',
         *plan_definitions,
         '-I', str(args.a64_header_dir.resolve()), '-fno-omit-frame-pointer', '-dynamiclib', '-lffi', '-lobjc', root / 'long-double-bridge.c',
         f'-Wl,-install_name,{load_library}', '-o', library)
@@ -156,6 +158,8 @@ with tempfile.TemporaryDirectory(prefix='a2x-build-', dir=candidate) as temporar
 files = [root / 'build-candidate.py', root / 'long-double-bridge.c', root / 'patch-runtime-r27.py',
          root / 'work/rpath-caller-bridge.inc',
          root / 'work/bundle-owner-path.inc',
+         root / 'work/foundation-collections-bridge.inc',
+         root / 'work/foundation-collections-trace.inc',
          root / 'work/fatal-registers-helper.inc',
          root / 'work/swift-async-boundary.inc',
          root / 'work/swift-async-optional-result.inc',
@@ -183,6 +187,7 @@ manifest = {
     'installed': False,
     'supported_input_runtime_sha256': '60f1dc11f7ddf110f2d5c8463f9d49408b502c08fd9742068c97b50c7ad6c635',
     'options': options,
+    'foundation_collections': args.foundation_collections,
     'library_load_path': str(load_library),
     'files': {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in files},
 }

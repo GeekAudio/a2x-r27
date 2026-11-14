@@ -1,0 +1,48 @@
+{
+  "failure": "Original xcodebuild segfault while preparing official Food Truck sample, before Swift compilation.",
+  "baseline_candidate": "v43-bundle-owner",
+  "trace_candidate": "v44-collection-trace",
+  "trace_pid": 89786,
+  "source_evidence": [
+    "interp/sig_table.h marks all four legacy Foundation collection constructors as unsupported aggregate arguments",
+    "interp/native_door.ll forwards x0..x7 as integers followed by blind guest stack words",
+    "SDK NSMapTableKeyCallBacks=48 bytes, NSMapTableValueCallBacks=24 bytes; NSHashTableCallBacks=40 bytes"
+  ],
+  "actual_map_call": {
+    "guest_lr": "0x10036bc98",
+    "key_record_pointer": "0x180e2b9a0",
+    "value_record_pointer": "0x180e2b980",
+    "capacity": 32,
+    "guest_keys": [
+      "0x10036be94",
+      "0x10036bec4",
+      "0",
+      "0x10036bf24",
+      "0x10036bf2c",
+      "0xffffffffffffffff"
+    ],
+    "guest_values": [
+      "0",
+      "0x7ff814ac510f",
+      "0"
+    ],
+    "guest_stack_word4": "0x7ff7bfea6eb0",
+    "native_fault_rip": "0x7ff7bfea6eb0",
+    "causal_layout": "Generic native stack begins x6,x7,sp[0]...sp[15]. Native key struct occupies six words, so value.retain receives sp[4], the observed fault address."
+  },
+  "correction": "Copy caller records, wrap only callback fields through the existing r27 callback adapter, pass actual native by-value aggregate types and original capacity/zone to original constructors. Preserve NULL, native callbacks, notAKeyMarker, and Foundation ownership.",
+  "live_files_modified": false,
+  "candidate_tests_pending": false,
+  "sources": [
+    "https://developer.apple.com/documentation/foundation/legacy-map-table-implementation"
+  ],
+  "trace_log_sha256": "e6183fac036876973f0cb75a22d22d0262698608730cd354ec902143c8653cf8",
+  "validation": {
+    "candidate": "v45-foundation-collections",
+    "host_sha256": "86036ef6da86558f17db06540d6f3801bfcc6c8980eb4aff015af1626ece8299",
+    "native_and_fixed_arm": "88 checks; 14 retains, 14 releases, 18 hash, 8 equality; exit 0",
+    "old_arm_control": "v44 original native callbacks exit139 with stack word4 as fault PC",
+    "regressions": "30 passed; 28 normal exit0, 2 expected unsupported-half refusals; native Swift optional values pass",
+    "official_sample": "xcodebuild progressed past Foundation fault; manifest compiler child used old live runtime and aborted; full build not yet passed"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Static packaging review only",
+  "runtime_tests_rerun_after_pause": false,
+  "source_patch_previously_dry_run": true,
+  "portable_builder": "Preserved prior explicit input/header/entitlement validation; added exact v45 feature flag and helper dependencies.",
+  "portable_bridge": "Matches tested source except external a64i.h include path.",
+  "test_router": "Local candidate root literal parameterized; not rebuilt after pause.",
+  "private_base_included": false,
+  "binary_or_raw_personal_logs_included": false,
+  "historical_records": [
+    "rebuild.json",
+    "focused-test-results.json",
+    "publication-audit.json"
+  ],
+  "note": "Historical v43 reproduction evidence must not be read as a v45 portable rebuild result."
+}

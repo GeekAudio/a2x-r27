@@ -1,0 +1,157 @@
+{
+  "task": "Compile official Apple sample programs using Xcode 27.2 through workspace A2X candidates",
+  "full_build_passed": false,
+  "application_launch_tested": false,
+  "reason_no_launch": "Neither official sample produced an accepted complete app bundle.",
+  "source_unchanged": {
+    "FoodTruck": true,
+    "DocumentBasedApp": true,
+    "document_source_differences": []
+  },
+  "builds": {
+    "FoodTruck": {
+      "pid": 94449,
+      "argv": [
+        "$XCODE_APP/Contents/Developer/usr/bin/xcodebuild",
+        "-project",
+        "$WORKSPACE/work/build-validation/sample-food-truck/Food Truck.xcodeproj",
+        "-scheme",
+        "Food Truck",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=x86_64",
+        "-sdk",
+        "macosx",
+        "-jobs",
+        "2",
+        "-derivedDataPath",
+        "$WORKSPACE/work/build-validation/foodtruck-v45-process-test",
+        "-resultBundlePath",
+        "$WORKSPACE/work/build-validation/foodtruck-v45-linked-route.xcresult",
+        "CODE_SIGNING_ALLOWED=NO",
+        "build"
+      ],
+      "host": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+      "log": "$WORKSPACE/work/build-validation/foodtruck-v45-linked-route.log",
+      "start": 1794651028.030277,
+      "exit": 74,
+      "seconds": 181.77546882629395,
+      "timed_out": false,
+      "log_sha256": "81064113215de317c130d3e146ab0f85350e588a777a9c5abede341f5b8a7844",
+      "host_sha256": "aa4ade6e56dd4fa480ed955079bf3af2bbe812c3791c03fe2e7274a176fec52f",
+      "test_routing_only": true,
+      "system_runtime_installed": false,
+      "observer_mode": "candidate-boundaries-only",
+      "router_mode": "linked-workspace-test-dependency"
+    },
+    "DocumentBasedApp": {
+      "pid": 96580,
+      "argv": [
+        "$XCODE_APP/Contents/Developer/usr/bin/xcodebuild",
+        "-project",
+        "$WORKSPACE/work/build-validation/apple-document-based-app/DocumentBasedApp.xcodeproj",
+        "-scheme",
+        "DocumentBasedApp",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=x86_64",
+        "-sdk",
+        "macosx",
+        "-jobs",
+        "2",
+        "-derivedDataPath",
+        "$WORKSPACE/work/build-validation/documentapp-v45-process-test",
+        "-resultBundlePath",
+        "$WORKSPACE/work/build-validation/documentapp-v45-official.xcresult",
+        "CODE_SIGNING_ALLOWED=NO",
+        "MACOSX_DEPLOYMENT_TARGET=12.0",
+        "build"
+      ],
+      "host": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+      "log": "$WORKSPACE/work/build-validation/documentapp-v45-official.log",
+      "start": 1794651344.5283,
+      "exit": 65,
+      "seconds": 54.449530839920044,
+      "timed_out": false,
+      "log_sha256": "f05a6bd562a04cf5cfe249a8b80fd40f00329cba28ce015a1f61fbf3d0cb820a",
+      "host_sha256": "aa4ade6e56dd4fa480ed955079bf3af2bbe812c3791c03fe2e7274a176fec52f",
+      "test_routing_only": true,
+      "system_runtime_installed": false,
+      "observer_mode": "candidate-boundaries-only",
+      "router_mode": "linked-workspace-test-dependency"
+    }
+  },
+  "findings": {
+    "FoodTruck": {
+      "observed": "Swift frontend finished compiling Package.swift; clang/ld invoked, link failed because libPackageDescription.dylib has only arm64 but manifest target is x86_64.",
+      "api_file": "$XCODE_APP/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI/libPackageDescription.dylib",
+      "api_sha256": "f7fb5c18faf7823505f2269f0a7d5ab93a709cde5943db38b56156ef36ded6b2",
+      "api_architecture": "$XCODE_APP/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI/libPackageDescription.dylib: Mach-O 64-bit dynamically linked shared library arm64",
+      "compiler_default_target": {
+        "triple": "arm64-apple-macosx27.2.0",
+        "unversionedTriple": "arm64-apple-macosx",
+        "moduleTriple": "arm64-apple-macos",
+        "platform": "macosx",
+        "arch": "arm64",
+        "pointerWidthInBits": 64,
+        "pointerWidthInBytes": 8,
+        "swiftRuntimeCompatibilityVersion": "6.4",
+        "compatibilityLibraries": [],
+        "openbsdBTCFIEnabled": false,
+        "librariesRequireRPath": false
+      },
+      "unresolved": "Why the SwiftPM framework requests x86_64 despite the Swift compiler default being arm64 has not yet been traced; no architecture-report override applied."
+    },
+    "DocumentBasedApp": {
+      "observed": "SWBBuildService PID96693 SIGSEGV at guest SWBMacro+0x2bbf0, a br x16 stub; x16=0 and snapshot pc=0.",
+      "import_got": "SWBMacro+0x39810",
+      "symbol": "_$s8TSCBasic12AbsolutePathV10validatingACSS_tKcfC",
+      "named_library": "libSwiftDriver (weak import)",
+      "provider": "libSwiftToolsSupport.dylib exports same symbol at0x3083c; libSwiftDriver reexports that dylib.",
+      "mapping_log": "libSwiftDriver is mapped; libSwiftToolsSupport is absent from the mapping log.",
+      "source_evidence": "r27 bundle_relative searches importer and main executable rpaths, not the intermediate dependency load chain. libSwiftDriver own executable-relative rpath is relative to SWBBuildService, not toolchain/bin. SWBMacro supplies the toolchain lib rpath that must propagate.",
+      "root_cause_status": "Dependency-chain runpath inheritance is strongly indicated; no new loader patch or passing focused reproduction yet.",
+      "binary_sha256": {
+        "$XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/Frameworks/SWBMacro.framework/Versions/A/SWBMacro": "82199310caa75f854174a3dc58e23dc51cfd605effa82a93432aabc33050b09b",
+        "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libSwiftDriver.dylib": "918effd3512d3fcd1b94b78daa9cab8ac5306a75c85b043df1d915d09d83070f",
+        "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libSwiftToolsSupport.dylib": "ac54f2bba48932d0c092b70649a5dc55f792a91b4b9b0f2d0da74c0a8a839528"
+      }
+    }
+  },
+  "completed_repair": {
+    "component": "A2X Foundation legacy collection constructor aggregate ABI",
+    "candidate": "v45-foundation-collections",
+    "focused_checks": 88,
+    "focused_exit": 0,
+    "regression_cases": 30,
+    "all_regressions_passed": true,
+    "expected_refusal_cases": 2,
+    "production_installed": false,
+    "new_source_published": false
+  },
+  "test_router": "Candidate-only linked dependency preserves candidate across posix_spawn and execve; no system dispatcher replacement, spawn attributes or sandbox bypass.",
+  "protected_baselines": {
+    "/usr/libexec/a2x/a2xhost-mac.unsigned": {
+      "sha256": "60f1dc11f7ddf110f2d5c8463f9d49408b502c08fd9742068c97b50c7ad6c635",
+      "expected_sha256": "60f1dc11f7ddf110f2d5c8463f9d49408b502c08fd9742068c97b50c7ad6c635",
+      "unchanged": true
+    },
+    "/usr/libexec/a2x/a2xhost-mac": {
+      "sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+      "expected_sha256": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+      "unchanged": true
+    },
+    "$XCODE_APP/Contents/MacOS/Xcode": {
+      "arm_slice_sha256": "32db5f6c6e1e785740e5b234a6d628107adc9570d78399c9548fc33e9e30ca74",
+      "unchanged": true
+    }
+  },
+  "system_or_xcode_modification_by_this_test": false,
+  "outstanding": [
+    "A2X inherited dependency runpaths / reexport symbol availability",
+    "SwiftPM manifest architecture selection",
+    "Complete official app build and actual launch/edit/save/quit verification"
+  ]
+}

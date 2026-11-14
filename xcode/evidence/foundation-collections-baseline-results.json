@@ -1,0 +1,16 @@
+[
+  {
+    "label": "native",
+    "exit": 0,
+    "stdout": "Foundation collections checks=88 retains=14 releases=14 hash=18 equal=8 PASS\n",
+    "log": "$WORKSPACE/work/foundation-collections-native.log",
+    "host_sha256": null
+  },
+  {
+    "label": "v44-native-callback-control",
+    "exit": 139,
+    "stdout": "",
+    "log": "$WORKSPACE/work/foundation-collections-v44-native-callback-control.log",
+    "host_sha256": "e286a1f7b402c25ece5ad978cba0a1cd677f1d24c44cd08f83078d1ddfaa54f2"
+  }
+]

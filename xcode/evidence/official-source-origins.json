@@ -1,0 +1,14 @@
+{
+  "FoodTruck": {
+    "url": "https://github.com/apple/sample-food-truck",
+    "commit": "3954a769e99f3cc53297d94f2b960ceb2665b3d6",
+    "tracked_source_unchanged": true
+  },
+  "DocumentBasedApp": {
+    "url": "https://developer.apple.com/documentation/appkit/developing-a-document-based-app",
+    "download": "https://docs-assets.developer.apple.com/published/493c3c9bab1a/DevelopingADocumentBasedApp.zip",
+    "archive_sha256": "04d0acd1abdb27e7e9b24f1f6a7ae28dbabe11b5bc69392ecccaaacce03be26c",
+    "source_files_unchanged": true
+  },
+  "sample_sources_or_archives_included": false
+}

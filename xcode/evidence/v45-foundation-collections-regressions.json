@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "fixture": "entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-00-entry.log"
+    },
+    {
+      "fixture": "objc-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-01-objc-entry.log"
+    },
+    {
+      "fixture": "cxx-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-02-cxx-entry.log"
+    },
+    {
+      "fixture": "frame-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-03-frame-entry.log"
+    },
+    {
+      "fixture": "va-list-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-04-va-list-entry.log"
+    },
+    {
+      "fixture": "many-images",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/many-images"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-05-many-images.log"
+    },
+    {
+      "fixture": "bundle-entry",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/FatPlugin.bundle"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-06-bundle-entry.log"
+    },
+    {
+      "fixture": "native-fat-entry",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/pure-fat.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-07-native-fat-entry.log"
+    },
+    {
+      "fixture": "long-double-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-08-long-double-entry.log"
+    },
+    {
+      "fixture": "ld-roundtrip-v4",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/ld-native.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-09-ld-roundtrip-v4.log"
+    },
+    {
+      "fixture": "ld-roundtrip-v4",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/ld-native.dylib",
+        "threads"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-10-ld-roundtrip-v4.log"
+    },
+    {
+      "fixture": "objc-exception-expanded",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-11-objc-exception-expanded.log"
+    },
+    {
+      "fixture": "cxx-exception-entry",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-12-cxx-exception-entry.log"
+    },
+    {
+      "fixture": "union-roundtrip-v2",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/union-native.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-13-union-roundtrip-v2.log"
+    },
+    {
+      "fixture": "empty-cxx-roundtrip",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/empty-cxx-native.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-14-empty-cxx-roundtrip.log"
+    },
+    {
+      "fixture": "packed-ivars",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-15-packed-ivars.log"
+    },
+    {
+      "fixture": "category-properties-v2",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-16-category-properties-v2.log"
+    },
+    {
+      "fixture": "variadic-method-v2",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-17-variadic-method-v2.log"
+    },
+    {
+      "fixture": "variadic-instance-method",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-18-variadic-instance-method.log"
+    },
+    {
+      "fixture": "appkit-layout",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-19-appkit-layout.log"
+    },
+    {
+      "fixture": "variadic-nserror-threads",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-20-variadic-nserror-threads.log"
+    },
+    {
+      "fixture": "va-cache-entry",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/va-cache-native.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-21-va-cache-entry.log"
+    },
+    {
+      "fixture": "category-protocols",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-22-category-protocols.log"
+    },
+    {
+      "fixture": "cxx-destructor-lifecycle-arm64",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-23-cxx-destructor-lifecycle-arm64.log"
+    },
+    {
+      "fixture": "cxx-destructor-inheritance-arm64",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-24-cxx-destructor-inheritance-arm64.log"
+    },
+    {
+      "fixture": "dynamic-imp-entry-v2",
+      "args": [
+        "$WORKSPACE/work/fixture/lib/dynamic-imp-native.dylib"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-25-dynamic-imp-entry-v2.log"
+    },
+    {
+      "fixture": "half-floating-unsupported",
+      "args": [],
+      "exit": 139,
+      "expected_refusal": true,
+      "passed": true,
+      "log": "work/v45-foundation-collections-26-half-floating-unsupported.log"
+    },
+    {
+      "fixture": "half-small-unsupported",
+      "args": [],
+      "exit": 139,
+      "expected_refusal": true,
+      "passed": true,
+      "log": "work/v45-foundation-collections-27-half-small-unsupported.log"
+    },
+    {
+      "fixture": "foundation-collections-arm64",
+      "args": [],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-28-foundation-collections-arm64.log"
+    },
+    {
+      "fixture": "plan-cache-many-entry-arm64",
+      "args": [
+        "$WORKSPACE/work/fixture/plan-cache-many-native.dylib",
+        "8192",
+        "2"
+      ],
+      "exit": 0,
+      "expected_refusal": false,
+      "passed": true,
+      "log": "work/v45-foundation-collections-29-plan-cache-many-entry-arm64.log"
+    }
+  ],
+  "native_checks": [
+    {
+      "fixture": "Swift Optional<Array> normal values",
+      "exit": 0,
+      "log": "work/v45-foundation-collections-swift-optional-native-values.log"
+    }
+  ],
+  "codesign": [
+    {
+      "file": "candidate/v45-foundation-collections/a2xhost-mac-repaired-diagnostic",
+      "exit": 0
+    },
+    {
+      "file": "candidate/v45-foundation-collections/liba2x-long-double.dylib",
+      "exit": 0
+    }
+  ],
+  "installed": false
+}

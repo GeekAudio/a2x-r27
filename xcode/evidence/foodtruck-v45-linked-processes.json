@@ -1,0 +1,38 @@
+[
+  {
+    "pid": 94449,
+    "ppid": 94447,
+    "elapsed": "01:05",
+    "cpu_time": "0:45.14",
+    "cpu": "0.0",
+    "actual": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+    "test_env": {
+      "A2X_GUEST": "$XCODE_APP/Contents/Developer/usr/bin/xcodebuild",
+      "CFProcessPath": "$XCODE_APP/Contents/Developer/usr/bin/xcodebuild"
+    }
+  },
+  {
+    "pid": 94643,
+    "ppid": 94449,
+    "elapsed": "00:21",
+    "cpu_time": "0:01.84",
+    "cpu": "0.0",
+    "actual": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+    "test_env": {
+      "A2X_GUEST": "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver",
+      "CFProcessPath": "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    }
+  },
+  {
+    "pid": 94645,
+    "ppid": 94643,
+    "elapsed": "00:19",
+    "cpu_time": "0:19.33",
+    "cpu": "100.9",
+    "actual": "$WORKSPACE/candidate/v45-process-test/a2xhost-mac-repaired-diagnostic",
+    "test_env": {
+      "A2X_GUEST": "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+      "CFProcessPath": "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  }
+]

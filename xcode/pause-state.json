@@ -1,0 +1,47 @@
+{
+  "status": "paused",
+  "requested_by": "repository owner",
+  "date": "2026-11-14",
+  "scope": "Xcode/A2X repair and official application build validation",
+  "resume_only_on_user_request": true,
+  "checkpoint_parent_commit": "7dbe673338616a5041dd2630ee57fe1107c4f8cc",
+  "latest_repair_candidate": "v45-foundation-collections",
+  "candidate_installed": false,
+  "full_official_application_build_passed": false,
+  "app_launch_verified": false,
+  "completed": [
+    "Foundation legacy map/hash callback-record aggregate ABI correction",
+    "88 native/translated fixture checks; balanced callbacks; caller records unchanged",
+    "30 existing regression cases passed: 28 normal exits, 2 expected unsupported-half refusals",
+    "Official FoodTruck and DocumentBasedApp actual xcodebuild attempts with candidate process paths recorded",
+    "Xcode ARM slice and installed runtime baseline hashes unchanged"
+  ],
+  "open_findings": [
+    {
+      "topic": "SwiftBuild dependency chain",
+      "observed": "SWBMacro+0x2bbf0 branches through x16=0; GOT+0x39810 imports TSCBasic.AbsolutePath.init(validating:) weakly from libSwiftDriver. The actual provider is libSwiftToolsSupport, reexported by libSwiftDriver and absent from the mapping log.",
+      "hypothesis": "The loader omits ancestor LC_RPATH context while scanning second-level dependencies.",
+      "not_yet_done": "Focused native/translated dependency-chain reproduction and a root-cause loader correction."
+    },
+    {
+      "topic": "SwiftPM manifest target",
+      "observed": "FoodTruck Package.swift compiled, then failed to link an x86_64 manifest against arm64-only libPackageDescription. The same compiler defaults to arm64 in -print-target-info.",
+      "not_yet_done": "Trace the SwiftPM/framework architecture-selection path; do not fake architecture outputs or patch Apple frameworks."
+    }
+  ],
+  "resume_sequence": [
+    "Read evidence/official-build-test-summary.json and foundation-collections-root-cause.json.",
+    "Confirm current file hashes and candidate baselines before further experiments.",
+    "Reproduce inherited runpath behavior using ordinary fixture libraries, then repair the A2X loader with correct dependency-chain ordering.",
+    "Trace SwiftPM manifest target selection independently.",
+    "Rerun untouched official projects; accept only complete build plus real app launch, interaction and normal exit."
+  ],
+  "constraints": [
+    "Keep changes within explicitly authorized A2X components/workspace.",
+    "Do not alter Xcode behavior, Apple files, system caches, EFI or security settings.",
+    "Do not upload the private devkit, Apple/NVIDIA binaries, private headers, entitlements or raw personal logs.",
+    "Finder/root and xcode patch series remain separate and not jointly validated."
+  ],
+  "evidence": "evidence/official-build-test-summary.json",
+  "publication": "Source, bounded sanitized evidence and this pause record only. No new build or runtime test was started for publication."
+}

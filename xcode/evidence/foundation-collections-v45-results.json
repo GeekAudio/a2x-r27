@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "stdout": "Foundation collections checks=88 retains=14 releases=14 hash=18 equal=8 PASS\n",
+  "host_sha256": "86036ef6da86558f17db06540d6f3801bfcc6c8980eb4aff015af1626ece8299",
+  "fixture_sha256": "bd745470d7471822e4900e36623926e0b8fbb6e8ea54a9be01ebbd4f735232d8"
+}

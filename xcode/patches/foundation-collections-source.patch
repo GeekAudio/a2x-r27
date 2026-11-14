@@ -1,0 +1,58 @@
+--- a/interp/sig_door.c
++++ b/interp/sig_door.c
+@@ -207,8 +207,47 @@
+       target address and skips the door when it is 0. The only side effect, naming an untypeable callee, is
+       once per symbol already, so running it here (once per target) changes nothing. With the trace on the
+       answer is always 1, so every refusal still prints. */
++/* Public Foundation C callback records are by-value aggregates. ARM64
++ * supplies pointers to caller copies; x86_64 SysV places their bytes on the
++ * stack. Native Foundation copies the records; preserve its ownership rules.
++ */
++struct a2x_map_keys {unsigned long hash,equal,retain,release,describe,not_a_key;};
++struct a2x_map_values {unsigned long retain,release,describe;};
++struct a2x_hash_callbacks {unsigned long hash,equal,retain,release,describe;};
++_Static_assert(sizeof(struct a2x_map_keys)==48,"NSMapTableKeyCallBacks layout");
++_Static_assert(sizeof(struct a2x_map_values)==24,"NSMapTableValueCallBacks layout");
++_Static_assert(sizeof(struct a2x_hash_callbacks)==40,"NSHashTableCallBacks layout");
++static int a2x_foundation_collection_api(const char *name) {
++    if(!name)return 0;if(*name=='_')name++;
++    return !strcmp(name,"NSCreateMapTable")?1:!strcmp(name,"NSCreateMapTableWithZone")?2:
++           !strcmp(name,"NSCreateHashTable")?3:!strcmp(name,"NSCreateHashTableWithZone")?4:0;
++}
++static int a2x_foundation_collection_call(const char *name,unsigned long target,unsigned long *xs) {
++    int api=a2x_foundation_collection_api(name);if(!api)return 0;
++    unsigned long (*callback)(unsigned long)=__arm2x86_cbarg;
++    if(api<=2) {
++        struct a2x_map_keys keys;struct a2x_map_values values;
++        memcpy(&keys,(void*)xs[0],sizeof keys);memcpy(&values,(void*)xs[1],sizeof values);
++        keys.hash=callback(keys.hash);keys.equal=callback(keys.equal);
++        keys.retain=callback(keys.retain);keys.release=callback(keys.release);keys.describe=callback(keys.describe);
++        values.retain=callback(values.retain);values.release=callback(values.release);values.describe=callback(values.describe);
++        /* not_a_key is data, never a callback. Native callback addresses and
++         * NULL remain unchanged; caller-owned records are not modified. */
++        xs[0]=api==1?((unsigned long(*)(struct a2x_map_keys,struct a2x_map_values,unsigned long))target)(keys,values,xs[2]):
++                      ((unsigned long(*)(struct a2x_map_keys,struct a2x_map_values,unsigned long,void*))target)(keys,values,xs[2],(void*)xs[3]);
++    } else {
++        struct a2x_hash_callbacks keys;memcpy(&keys,(void*)xs[0],sizeof keys);
++        keys.hash=callback(keys.hash);keys.equal=callback(keys.equal);keys.retain=callback(keys.retain);
++        keys.release=callback(keys.release);keys.describe=callback(keys.describe);
++        xs[0]=api==3?((unsigned long(*)(struct a2x_hash_callbacks,unsigned long))target)(keys,xs[1]):
++                      ((unsigned long(*)(struct a2x_hash_callbacks,unsigned long,void*))target)(keys,xs[1],(void*)xs[2]);
++    }
++    return 1;
++}
++
+ int __arm2x86_sig_applies(const char *name) {
+     if (!name) return 0;
++    if (a2x_foundation_collection_api(name)) return 1;
+     if (sig_trace()) return 1;
+     int mode = sig_mode();
+     if (!mode) return 0;
+@@ -231,6 +270,7 @@
+ int __arm2x86_sig_door(const char *name, unsigned long tgt, unsigned long *xs, unsigned char *vs,
+                        unsigned long asp) {
+     if (!name || !tgt) return 0;
++    if (a2x_foundation_collection_call(name,tgt,xs)) return 1;
+     int mode = sig_mode();
+     if (!mode) return 0;
+     sig_check_sorted();

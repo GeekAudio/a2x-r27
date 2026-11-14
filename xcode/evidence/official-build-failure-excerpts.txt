@@ -1,0 +1,32 @@
+foodtruck-v45-linked-route (selected original lines, paths sanitized)
+error: link command failed with exit code 1 (use -v to see invocation)
+ld: warning: ignoring file '$XCODE_APP/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI/libPackageDescription.dylib': found architecture 'arm64', required architecture 'x86_64'
+Undefined symbols for architecture x86_64:
+ld: symbol(s) not found for architecture x86_64
+
+documentapp-v45-official (selected original lines, paths sanitized)
+a2x-regs: begin
+a2x-regs: x00=f00000000000009e x01=00000001fb13ff50 x02=f00000000000009e x03=00000001fb13ff50
+a2x-regs: x04=0000000000000005 x05=00000001003e4804 x06=00000002a8536540 x07=000000019dffe150
+a2x-regs: x08=000000000000002f x09=0000000000000000 x10=00000001fae9c480 x11=00007ff610210240
+a2x-regs: x12=000000019c738b60 x13=0000000000000010 x14=0000000000000000 x15=0000000000000000
+a2x-regs: x16=0000000000000000 x17=0000000000000000 x18=0000000000000000 x19=00000001fb13ff50
+a2x-regs: x20=f00000000000009e x21=0000000000000000 x22=00000001fb1400a0 x23=f00000000000008a
+a2x-regs: x24=0000000000000001 x25=00000001faea0970 x26=00000001fae34320 x27=0000000000000101
+a2x-regs: x28=0000000000000000 x29=000000019dffdee0 x30=0000000100f28660 sp=000000019dffde90
+a2x-regs: pc=0000000000000000 nzcv=0000000060000000 fpcr=0000000000000000 fpsr=0000000000000000
+a2x-regs: end
+a2x-stop: build a2x r27 51e82230 macos 26B123 pid 96693
+a2x-stop: program $XCODE_APP/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService
+a2x-stop: signal SIGSEGV fault 0x0
+a2x-stop: guest pc SWBMacro+0x2bbf0 lr SWBMacro+0xc660
+a2x-stop: frame 0 guest SWBMacro+0xc2f4
+a2x-stop: frame 1 guest SWBMacro+0xda4c
+a2x-stop: frame 2 guest SWBMacro+0x1200c
+a2x-stop: frame 3 guest SWBMacro+0x11140
+a2x-stop: frame 4 guest SWBCore+0x264168
+a2x-stop: frame 5 guest SWBCore+0x2437a8
+a2x-stop: frame 6 guest SWBCore+0x233ed4
+a2x-stop: frame 7 guest SWBCore+0x233994
+a2x-stop: end
+** BUILD FAILED **

@@ -1,0 +1,29 @@
+{
+  "pid": 92446,
+  "exit": -6,
+  "seconds": 3.0849978923797607,
+  "timed_out": false,
+  "argv": [
+    "$XCODE_APP/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-v",
+    "-c",
+    "$WORKSPACE/work/build-validation/sample-food-truck/FoodTruckKit/Package.swift",
+    "-target",
+    "x86_64-apple-macos14.0",
+    "-sdk",
+    "$XCODE_APP/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "-I",
+    "$XCODE_APP/Contents/Developer/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI",
+    "-swift-version",
+    "5",
+    "-package-description-version",
+    "5.7.0",
+    "-module-name",
+    "main",
+    "-o",
+    "$WORKSPACE/work/build-validation/swift-manifest-v45-observe.o"
+  ],
+  "host": "$WORKSPACE/candidate/v45-foundation-collections/a2xhost-mac-repaired-diagnostic",
+  "host_sha256": "86036ef6da86558f17db06540d6f3801bfcc6c8980eb4aff015af1626ece8299",
+  "log_sha256": "553575a68ecfd6f247044b984999e34f702ffdb7e4830fb38b8433f9bc897f5d"
+}
