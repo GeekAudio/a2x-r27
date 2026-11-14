@@ -1,0 +1,52 @@
+{
+  "xcodebuild_exit": 0,
+  "build_succeeded": true,
+  "artifacts": [
+    {
+      "path": "alc-verb",
+      "bytes": 19536,
+      "architecture": "x86_64",
+      "macho_filetype": 2,
+      "sha256": "3fe73b6a9ca0c2291315dacd1f51360e33b52cf9f2c68c354cfabc432c210b93"
+    },
+    {
+      "path": "ResourceConverter",
+      "bytes": 133264,
+      "architecture": "x86_64",
+      "macho_filetype": 2,
+      "sha256": "f8f6ab3237e0bdb2a0f975a46be7a19bce768f636b1a60b3f3027a72dc3e951c"
+    },
+    {
+      "path": "AppleALC.kext/Contents/MacOS/AppleALC",
+      "bytes": 1996504,
+      "architecture": "x86_64",
+      "macho_filetype": 11,
+      "sha256": "80fc343f690293893efb27590abf7b4f9b858e29e41323ff38c391d45d978ab0"
+    },
+    {
+      "path": "AppleALCU.kext/Contents/MacOS/AppleALCU",
+      "bytes": 91672,
+      "architecture": "x86_64",
+      "macho_filetype": 11,
+      "sha256": "2b5b8505eec53e1301e8c926796741afc7ec3e5b25da0a0345fbd9c2923a7942"
+    }
+  ],
+  "archives": [
+    {
+      "file": "AppleALC-1.9.9-DEBUG.zip",
+      "sha256": "0b4def8e8569dc5998ac7094e2ba795d8f751bff86d6f3e9d3bbd995feb13a42",
+      "entries": 11,
+      "crc_check": "pass"
+    }
+  ],
+  "tracked_project_status": "",
+  "project_build_setting_overrides": [
+    "MACOSX_DEPLOYMENT_TARGET=12.0",
+    "CODE_SIGNING_ALLOWED=NO"
+  ],
+  "kexts_installed_or_loaded": false,
+  "hardware_audio_tool_executed": false,
+  "ResourceConverter_executed": "By the unchanged normal project resource-generation build phase",
+  "original_Xcode_ARM_slice_unchanged": true,
+  "scope": "Command-line Xcode build of full AppleALC and its dependencies; GUI opened same project and displayed a source file, then exited 0; no GUI Build-button or simulator claim."
+}

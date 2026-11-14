@@ -23,11 +23,12 @@ Only the two files under `patches/` are ready source-equivalent diffs in this pa
 | TLV fixture | Previous v39: 6,144 register failures. v42 and v43: 86,008 checks, 2,048 cold/hot calls across 8 threads, zero failures. |
 | Swift compiler | Original Swift frontend `--version` exited 0 after the TLV fix. This is not a Swift application build. |
 | AppleALC alc-verb | Original project target compiled and linked with Xcode's Clang and ld; exit 0, x86_64 artifact recorded. |
-| Full AppleALC | Still running when this package was first prepared; see the build-status evidence for the final recorded state. |
-| v43 GUI / simulator / indexing | Not accepted yet. Earlier GUI acceptance belongs to v38, not v43. CoreSimulator service errors remain. |
+| Full AppleALC | Complete build and packaging passed, xcodebuild exit 0 in 464.34 seconds. AppleALC.kext, AppleALCU.kext, alc-verb and ResourceConverter are x86_64; archive CRC passed; tracked source unchanged. |
+| v43 GUI | Owner confirmed the AppleALC source editor displayed a file and normal Cmd-Q; actual process exit 0. The GUI Build button was not tested. |
+| Simulator / indexing | Not accepted. CoreSimulator service errors remain. |
 | Live installation | None for these Xcode candidates. Apple application code, frameworks, EFI and security settings were not modified. |
 
-The AppleALC checkout is official commit `ff01db21749271916d44605503499ceaa61d94b2`. The original minimum macOS 10.5 setting is rejected by Xcode 27, so the test uses the ordinary command-line project setting `MACOSX_DEPLOYMENT_TARGET=12.0` and `CODE_SIGNING_ALLOWED=NO`. No source workaround was applied. The resulting alc-verb was not executed against audio hardware and no kext was loaded.
+The AppleALC checkout is official commit `ff01db21749271916d44605503499ceaa61d94b2`. The original minimum macOS 10.5 setting is rejected by Xcode 27, so the test uses the ordinary command-line project setting `MACOSX_DEPLOYMENT_TARGET=12.0` and `CODE_SIGNING_ALLOWED=NO`. No source workaround was applied. The resulting alc-verb was not executed against audio hardware and no kext was loaded. Full-build artifacts and their hashes are recorded in `evidence/applealc-v43-full-artifacts.json`; the binaries remain local.
 
 ## Root-cause evidence
 
@@ -86,6 +87,8 @@ To check the two source diffs, run `patch --dry-run -p1 -d /path/to/devkit/src/i
 ## Build-process test routing
 
 The live kernel dispatcher continues to select the installed original runtime. For the alc-verb experiment, a workspace-only posix_spawn interposer selected the candidate for ordinary ARM64 macOS build tools, preserving argv, file actions and attributes and supplying fresh dispatcher environment paths. The log confirmed the candidate for SWBBuildService, Clang and ld and recorded zero wait statuses. Native processes were passed through. Four normal routing controls passed.
+
+The first full-project attempt was canceled after the normal resource script had exited 0: full process tracing generated more than 24 MB of child-process output, and the build-service sample was occupied encoding output records. The completed full-project run retained only the candidate-boundary receipts. The canceled run is not counted as a pass.
 
 This routing harness is test infrastructure, not the system repair or a transparent replacement for every launch path. launchd/XPC and processes with a cleaned environment are outside that coverage. No production installer is included.
 

@@ -1,0 +1,18 @@
+{
+  "pid": 32083,
+  "log": "$WORKSPACE/work/scene-abi-runtime-v43.log",
+  "start": 1794649005.453633,
+  "user_observed_open": true,
+  "user_feedback": [
+    "cpu比较慢 要等待一下",
+    "xcode打开了",
+    "源文件可显示，已正常退出"
+  ],
+  "functional_scope": "Original Xcode opening the AppleALC project, displaying a source file, and normal Cmd-Q quit; no GUI Build-button acceptance claimed.",
+  "original_guest_unchanged": true,
+  "candidate": "v43-bundle-owner",
+  "exit": 0,
+  "log_sha256": "b071151e36b0e0e0ac5be52b325c84a347fe94c43651fba30945a4523771ecde",
+  "gui_control": "user observed; automation could not bind the off-bundle candidate process",
+  "system_runtime_installed": false
+}

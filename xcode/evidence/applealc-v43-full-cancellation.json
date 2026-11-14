@@ -1,0 +1,10 @@
+{
+  "reason": "Observer emitted >24 MB of child-process records. Original resource script exited 0; service sample is dominated by encoding output records. Test run canceled to remove the full process observer.",
+  "script_pid": 43112,
+  "script_wait_status": 0,
+  "parent_pid": 42311,
+  "service_pid": 42474,
+  "sigint_sent": true,
+  "sigterm_requested": true,
+  "not_a_completed_build": true
+}

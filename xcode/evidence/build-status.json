@@ -1,9 +1,18 @@
 {
-  "alc_verb": "passed; real Clang compile and ld link, xcodebuild exit 0",
-  "full_applealc": "in_progress",
-  "swift_application": "not_started",
-  "v43_gui": "not_tested",
+  "alc_verb": "passed",
+  "full_applealc": "passed; xcodebuild exit 0, 464.34 seconds with candidate-boundary-only observer",
+  "swift_application": "not_tested",
+  "v43_gui": "owner confirmed project source display and Cmd-Q; actual exit 0",
   "system_installation": false,
-  "observed_build_progress": "ResourceConverter compiled and linked, resource conversion script running.",
-  "warning": "This snapshot does not claim full AppleALC, SwiftUI, simulator or indexing acceptance."
+  "build_products": [
+    "AppleALC.kext",
+    "AppleALCU.kext",
+    "alc-verb",
+    "ResourceConverter",
+    "AppleALC-1.9.9-DEBUG.zip"
+  ],
+  "tracked_project_source_unchanged": true,
+  "GUI_Build_button_tested": false,
+  "simulator_and_indexing_accepted": false,
+  "instrumentation_note": "Earlier full-process-observer run was canceled after its resource script exited 0; >24 MB of diagnostic output overloaded the build-log path. The completed rerun uses candidate-boundary-only receipts. No Xcode behavior change or suppressed application error."
 }
