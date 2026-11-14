@@ -10,6 +10,12 @@ package. The devkit, compiler, SDK, entitlements and generated hosts are exclude
 assistance. The owner performed the Time Machine Cancel test. This is a private
 review handoff, not an assertion of maintainer acceptance or a public PR.
 
+**Open regression, 2026-11-13:** Finder search subsequently crashed twice in
+`NodeCreateSemanticNodeQuery`, a separate entry point from patch 0004. The
+five-patch candidate below is not yet validated for search. Investigation and
+a standalone reproduction are in progress. Earlier acceptance results below
+cover only the explicitly listed operations.
+
 ## Patch series
 
 | Patch | Failure and resulting behavior |
