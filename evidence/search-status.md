@@ -2,7 +2,17 @@
 
 Measured on macOS 27.2 / 26B123, Intel, r27 source identity 51e82230.
 
-## Latest source build: v15, November 14
+## Current checkpoint: persistent v15, investigation paused
+
+The owner requested a push and pause on November 14. v15 is now in the existing
+mds A2X route; ordinary service starts loaded it at 09:58:50 UTC and again at
+10:23:28 UTC after temporary diagnostics were removed. The two Apple ARM
+slices and all existing entitlement keys are unchanged. No system Finder,
+launch plist, index configuration or security setting was edited. Full-machine
+reboot validation is still outstanding. Native `mdfind` remains empty.
+See [the pause record](mdfind-pause.md) for the precise evidence and limitations.
+
+## Earlier acceptance: v15, November 14, 09:19–09:35 UTC
 
 All eighteen patches rebuilt from verified r27 51e82230 source. The complete
 suite passed 67 expected outcomes, including 6,000 Swift async checks. Native
@@ -55,12 +65,13 @@ launcher were retained. This v15 trial updates the mds backend; it must not be
 misread as a new deployment of the common v15 host into that separate Finder
 launcher. The existing Finder launcher retains the semantic-query search fix.
 
-The selected runtime is a one-launch diagnostic program override, **not a
-persistent installation**. A subsequent daemon launch uses the installed
-route unless the maintainer integrates and deploys these source patches.
-No Apple executable, launch plist, framework, index cache or security setting
-was edited. Original guest and system-route file hashes still match the
-previous baseline; see `search-v15/system-integrity.json`.
+During this earlier acceptance, the runtime used a one-launch diagnostic
+program override, **not a persistent installation**. A subsequent daemon launch
+would have used the older installed route. At that point, no Apple executable,
+launch plist, framework, index cache or security setting was edited. Original
+guest and system-route hashes matched the earlier baseline recorded in
+`search-v15/system-integrity.json`. The later persistent A2X route update is
+documented separately in the current checkpoint above.
 
 Native mdfind still returned zero for the existing QQ filename query during
 v15. That client-path discrepancy remains open and is not described as fixed

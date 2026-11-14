@@ -1,0 +1,96 @@
+{
+  "status": "paused_by_owner_native_mdfind_unfixed",
+  "checkpoint_date_utc": "2026-11-14",
+  "os_version": "macOS 27.2 / 26B123",
+  "source_identity": "r27 51e82230",
+  "runtime": "v15 production host; existing eighteen-patch series unchanged",
+  "packaging": {
+    "target": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+    "old_route_sha256": "0bb81d8a508b63df72d3c38471b94066b042b9effc661c50f177b898fd9be88d",
+    "new_route_sha256": "a3b4a6e11e7ce6342b89d94e5d1fcf4950a8315b8c33d7b306a11e9ba74d11c9",
+    "source_host_sha256": "22de5cbc8bc15d0454b7f8b2efe4bb6d1d7168e6979fb7ee2b6ad34624fa6f59",
+    "all_host_file_backed_sections_match_tested_host": true,
+    "entitlements_unchanged": true,
+    "entitlement_keys": 19,
+    "apple_arm_slices_preserved": {
+      "0x80000002": "a80d774c201199835775afd9f6a0481cdbad58c422bccaf1d8ad0729ebfbc2e1",
+      "0x8000000c": "e6859bf13bdf3e3b1757e681e0a6cffd4215e6c10bc8405b862caefdb710be92"
+    },
+    "designated_requirement_preserved": true,
+    "all_architecture_signature_verification_passed": true,
+    "original_mode": 33261,
+    "original_flags": 524288
+  },
+  "deployment": {
+    "utc": "2026-11-14T09:55:19.037051+00:00",
+    "new_sha256": "a3b4a6e11e7ce6342b89d94e5d1fcf4950a8315b8c33d7b306a11e9ba74d11c9",
+    "owner_mode_flags_preserved": true,
+    "atomic_replacement": true,
+    "apple_arm_slices_unchanged": true,
+    "launch_plist_modified": false,
+    "finder_modified": false,
+    "security_settings_modified": false
+  },
+  "preserved_file_attributes": {
+    "owner_uid": 0,
+    "group_gid": 0,
+    "mode_octal": "0755",
+    "flags_decimal": 524288,
+    "restricted_preserved": true
+  },
+  "ordinary_service_starts": [
+    {
+      "utc": "2026-11-14T09:58:50Z",
+      "pid": 90159
+    },
+    {
+      "utc": "2026-11-14T10:23:28Z",
+      "pid": 99010,
+      "diagnostic_session_ended": true
+    }
+  ],
+  "final_service_state": {
+    "program": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+    "original_program_and_arguments": true,
+    "diagnostic_program_override_present": false,
+    "a2x_guest_environment_override_present": false,
+    "machine_reboot_tested": false
+  },
+  "first_persistent_run_ports": {
+    "pid": 90159,
+    "interval_seconds": 60,
+    "samples": [
+      {
+        "utc": "2026-11-14T09:59:16.645468+00:00",
+        "ports": 171,
+        "task_id_tokens": 0,
+        "enumeration_warning_lines": 0
+      },
+      {
+        "utc": "2026-11-14T10:00:16.753571+00:00",
+        "ports": 302,
+        "task_id_tokens": 0,
+        "enumeration_warning_lines": 18
+      },
+      {
+        "utc": "2026-11-14T10:01:16.935284+00:00",
+        "ports": 324,
+        "task_id_tokens": 0,
+        "enumeration_warning_lines": 0
+      }
+    ],
+    "long_stability_acceptance": false,
+    "limitation": "Three startup samples only; observation stopped for bounded query diagnostics."
+  },
+  "packaging_tool_verification": {
+    "offline_repackage_passed": true,
+    "reproduced_route_sha256": "a3b4a6e11e7ce6342b89d94e5d1fcf4950a8315b8c33d7b306a11e9ba74d11c9",
+    "full_runtime_regressions_rerun_for_packaging_only": false
+  },
+  "native_mdfind_fixed": false,
+  "finder_gui_retested_in_this_checkpoint": false,
+  "new_runtime_patch_accepted": false,
+  "index_reset_performed": false,
+  "base_devkit_or_binaries_uploaded": false,
+  "rollback_copy_retained_locally": true
+}

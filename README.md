@@ -28,10 +28,19 @@ than continuously increasing (last sample 306). See
 [callback evidence](evidence/callback-boundaries.md). Earlier v9-v13 port
 failures are retained as historical evidence, not presented as passing runs.
 
-This is a bounded maintainer-review acceptance, not an all-day/reboot soak.
-The mds candidate was selected for one launch, not persistently installed.
-The separate native mdfind query still returned zero; that discrepancy remains
-open and is not described as solved by the successful Finder UI test.
+**Paused at the owner's request, 2026-11-14:** v15 is now packaged in the existing
+mds A2X route and normal daemon restarts load it without a workspace program
+override. Only the A2X x86_64 slice changed; both Apple ARM slices, existing
+entitlements, file protection flags and Finder files were preserved. A complete
+machine reboot has not been tested. The separate native `mdfind` query still
+returns zero and remains **unfixed**. Temporary diagnostic builds were removed
+from the active service before this checkpoint. See the
+[pause record and resumption boundary](evidence/mdfind-pause.md) and
+[offline route packaging instructions](docs/mds-route-packaging.md).
+
+The prior 67-outcome regression and 15-minute port acceptance apply to the
+unchanged v15 code. They do not establish a fix for empty native queries or a
+new all-day/reboot soak. No nineteenth runtime patch is accepted in this update.
 
 The repository contains only patches, test/build sources, input hashes and
 sanitized evidence. **Do not upload the base devkit.** The maintainer supplies
