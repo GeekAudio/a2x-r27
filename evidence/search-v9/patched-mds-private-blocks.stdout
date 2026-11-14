@@ -1,0 +1,2 @@
+MDS private ABI: calls=340 recoverable_faults=0
+PASS: 15 private entry points, two timer blocks, stack argument, pointer returns, 340 lifetimes

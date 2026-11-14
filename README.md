@@ -1,22 +1,27 @@
 # A2X r27 Finder fixes — private maintainer review
 
-Six focused source patches for the private devkit interpreter whose ordered
+Ten focused source patches for the private devkit interpreter whose ordered
 source identity is **r27 51e82230**, tested on **macOS 27.2, 26B123, Intel**.
 They fix observed ABI/lifetime failures while running the original Apple arm64e
-Finder guest. No Apple executable or framework is included or changed by this
+Finder and Spotlight mds guests. No Apple executable or framework is included or changed by this
 package. The devkit, compiler, SDK, entitlements and generated hosts are excluded.
 
 **Provenance:** these changes, tests and notes were developed with Codex AI
 assistance. The owner performed the Time Machine Cancel test. This is a private
 review handoff, not an assertion of maintainer acceptance or a public PR.
 
-**Search status, 2026-11-13:** patch 0006 fixes the separately reproduced
-`NodeCreateSemanticNodeQuery` argument failure. Original Finder stays alive
-when searching; the owner confirmed the original search no longer crashes.
-**Search result retrieval remains unvalidated:** this machine's stock r27
-`mds` service repeatedly exits 139 and native `mdfind` also returns no matches.
-This package does not repair or replace `mds`, rebuild an index, or claim that
-search functionality is fully restored. See [search evidence](evidence/search-status.md).
+**Current review status, 2026-11-14:** the owner confirmed Finder search is
+working after the ten-patch v9 build. Accessibility inspection independently
+observed the owner's `qq` search in Downloads with two actual file results.
+The full source suite passed **40 expected outcomes**, including 6,000 Swift
+async checks and specific failing controls for the new callback boundaries.
+
+**Known critical open issue:** mds identity-token ports still grow: 1,640 at
+08:10:59 UTC, 124,286 one minute later, and 131,991 at 08:13:01. This is a
+maintainer-review candidate, **not a stable release**. Native CLI queries also
+still returned zero in this trial. No index reset, Apple Finder/system-file
+change or security-setting change was made. See [current acceptance](evidence/search-status.md)
+and [callback evidence](evidence/callback-boundaries.md).
 
 ## Patch series
 
@@ -28,6 +33,10 @@ search functionality is fully restored. See [search evidence](evidence/search-st
 | 0004 | Marshal `NodeCreateNewNodeQuery`'s sixth, 32-byte aggregate argument through a typed wrapper instead of forwarding its ARM64 address as x86 registers. |
 | 0005 | Give imported ObjC references ARM64 extra-inhabitant witnesses and consistently rebuild Optional, tuple and supported native nominal-container metadata. This closes the remaining TaskGroup iterator crash. |
 | 0006 | Marshal the separate `NodeCreateSemanticNodeQuery` entry point's sixth, 24-byte `NodeClientContext` from the ARM64 indirect argument onto the native x86_64 stack, preserving its pointer-width third argument. |
+| 0007 | Give `SIPathFilterCreate` its typed 32-byte result callback. Translate native hidden-result/context/path arguments to ARM64 x8/x0/x1 while preserving context retain/release and native callback passthrough. |
+| 0008 | Carry declared C block parameter indices into the generated signature table and prepare their invoke/copy/dispose callbacks before native calls. |
+| 0009 | Read sealed-code literals through their current alias, selecting each page separately while preserving real store destinations. |
+| 0010 | Add measured block declarations for 15 private Spotlight queue/timer imports, including both timer callbacks, the seventh stack argument and pointer results. |
 
 The standalone launcher packaging helper separately preserves the existing
 Finder Info.plist dictionary and A2X route identity. This corrects our experimental
@@ -94,6 +103,10 @@ python3 tools/test.py \
   --host /path/to/fresh-build/a2xhost-mac \
   --baseline-host /path/to/baseline-build/a2xhost-mac \
   --previous-host /path/to/five-patch-v4/a2xhost-mac \
+  --previous-search-host /path/to/six-patch-v5/a2xhost-mac \
+  --previous-boundary-host /path/to/seven-patch-v6/a2xhost-mac \
+  --previous-private-host /path/to/nine-patch-v7/a2xhost-mac \
+  --source /path/to/fresh-build/source/src/interpreter/candidate \
   --clang /path/to/native-tools/clang \
   --swiftc /path/to/official-swift-6.4.2/usr/bin/swiftc \
   --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk \
@@ -101,15 +114,30 @@ python3 tools/test.py \
   --output /path/to/fresh-test-output --repeat 10
 ```
 
-The suite builds its own guests and two native mock callees. It runs native Swift
+The suite builds its own guests and three native mock callees. It runs native Swift
 as a control, requires the specific baseline failures, and checks the repaired
-host. The mock tests only the Node query ABI; actual Time Machine behavior is a
+host. These mocks isolate the query and path-filter ABIs; actual Time Machine behavior is a
 separate Finder acceptance check. Output and exit codes are saved individually.
 
 `--previous-host` is optional and specifically verifies that the five-patch v4
 candidate still fails the new semantic-query regression. The semantic mock
 also has a native x86 control and checks zero/nonzero 24-byte aggregates; it
 does not execute callbacks or link Apple's private query framework.
+
+`--previous-search-host` is optional and checks the six-patch v5 negative
+control for the path-filter callback. That mock checks 200 guest callbacks,
+two contexts, all result fields, destination guards, native callback passthrough,
+and 201 retain/release lifetimes. It does not claim to test index policy.
+
+Ten-patch v9 rerun: **40 expected outcomes passed**, including public block
+and literal controls, 528 mixed-page checks, 340 private mock callback lifetimes,
+a direct real Spotlight mds_execute_block control, and all prior tests. The
+negative controls demonstrate why v7's passing old tests did not establish
+callback completeness. Results are in `evidence/search-v9/`.
+
+Seven-patch v6 rerun: **27 expected outcomes passed**, including the new native
+control, baseline/v5 callback failures, repaired callback test and 6,000 Swift
+async checks. See `evidence/search-v6/`. Live search acceptance remains open.
 
 Six-patch v5 rerun: **23 expected outcomes passed**, including the native
 semantic control, specific failures on both baseline and v4, 200 repaired

@@ -1,0 +1,12 @@
+Assertion failed: (context==&contexts[0] || context==&contexts[1]), function filter, file path-filter.c, line 47.
+FATAL: SIGABRT
+a2x-stop: build a2x r27 51e82230 finder-fixes-v5 macos 26B123 pid 91329
+a2x-stop: program <WORKSPACE>/finder-malloc-r27/search-v6-tests/path-filter
+a2x-stop: signal SIGABRT fault 0x7ff8136447f6
+a2x-stop: guest pc path-filter+0x950 lr path-filter+0x918
+a2x-stop: frame 0 native libsystem_kernel.dylib+0x77f6 __pthread_kill+0xa
+a2x-stop: frame 1 native libsystem_c.dylib+0x813f8 abort+0x7e
+a2x-stop: frame 2 native libsystem_c.dylib+0x8061b err+0x0
+a2x-stop: frame 3 guest path-filter+0x850
+a2x-stop: frame 4 guest 0xdead5a2cbeef
+a2x-stop: end

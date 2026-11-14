@@ -39,7 +39,7 @@ pybin=out/'tools'; pybin.mkdir()
 env.update(PATH=str(pybin)+os.pathsep+env.get('PATH',''),
     ARM2X86_LLVM=str(a.llvm_dir.resolve()),HOST_SDK=str(a.sdk.resolve()),
     HOST_LD_DIR=str(a.ld_dir.resolve()),HOST_MINOS='27.2',A2X_SHIP='1',
-    A2X_BUILD_ID='r27 51e82230 '+('source-baseline' if a.baseline else 'finder-fixes-v5'))
+    A2X_BUILD_ID='r27 51e82230 '+('source-baseline' if a.baseline else 'finder-fixes-v9'))
 host=out/'a2xhost-mac'
 with (out/'build.log').open('wb') as log:
     subprocess.run(['bash','mkhost-mac3.sh',str(host)],cwd=target/'interp',

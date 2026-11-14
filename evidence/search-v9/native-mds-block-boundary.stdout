@@ -1,0 +1,2 @@
+MDS block boundary: total=10 recoverable_faults=0
+PASS: real Spotlight mds_execute_block, 10 block calls without fault recovery

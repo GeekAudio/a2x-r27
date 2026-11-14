@@ -1,0 +1,2 @@
+C block boundary: total=5057 recoverable_faults=0
+PASS: C block invoke/copy/dispose reached native bridges without fault recovery

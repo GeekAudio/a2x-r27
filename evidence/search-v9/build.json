@@ -1,0 +1,21 @@
+{
+  "baseline_source_id": "51e82230",
+  "patched": true,
+  "host_sha256": "4ad5fc41198dc232a2743f640bc8d285d3f2c4acc997aee95b702df7b7736992",
+  "clang": "Apple clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833)\nTarget: x86_64-apple-darwin27.2.0\nThread model: posix\n",
+  "llc": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build.\n  Default target: \n  Host CPU: alderlake\n\n  ",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX27.2.sdk",
+  "system_install_performed": false,
+  "patches": {
+    "0001-objc-nontrivial-function-arguments.patch": "04748d89792b12b23c7076af774528f6368869a75c3206748c7960c2d8e5dd3d",
+    "0002-objc-indirect-result-storage.patch": "e9a8fb2ad58cbdee259db77dca2e4b94e884e83c95529be1c440bf02a651514a",
+    "0003-objc-register-typed-destructors.patch": "80cb8c37a1b9120d1d1a7c9de7b90c27304d92170645f183110f84640e9027b2",
+    "0004-node-query-aggregate-argument.patch": "c4ad64f7e9cd6520597af7aa59f36b1731b06e37067dadb81ac259516c287dff",
+    "0005-swift-guest-metadata-and-nominal-containers.patch": "e3a03bee3a71426f5fac14bc7a13888ee69e7893c6996b69489e8eb8f0bc65ed",
+    "0006-semantic-query-context-argument.patch": "55f4e30febace435c0a31a7d813d2e4e36eaf5f186acfca58ec9eddf88a58cc6",
+    "0007-spotlight-path-filter-callback-result.patch": "e97426193a77b05cf65e83c23ca08d5fa358720f6caa21a4d7954111a5c5d943",
+    "0008-c-block-parameter-preparation.patch": "9ab8e3e0338c0ba19db8899fc11b0b3a844cacc195b77f2293e42757d4d29a2f",
+    "0009-sealed-code-data-reads.patch": "8b65ae8aa1e3c863b355dc23e636b9f67f85dc8cc1d4392badceccd72fee455f",
+    "0010-spotlight-private-block-parameters.patch": "88be0773347b151dddb0dd7e8f8109f9cfbd22fb08768f652ba5ad39b4848a72"
+  }
+}

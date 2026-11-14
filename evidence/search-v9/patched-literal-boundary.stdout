@@ -1,0 +1,2 @@
+Literal boundary: checksum=166745789100 recoverable_faults=0
+PASS: sealed code literals read through their current data view

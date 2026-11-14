@@ -1,0 +1,32 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -3673,3 +3673,19 @@
+     A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),A2X_RX(2),A2X_RX(3),A2X_RX(4),value);
+     A2X_RX(1)=0;
+ }
++
++/* SIPathFilterCreate's last callback returns {?=QQSSSSSS} (32 bytes).
++ * Native callers pass the hidden result buffer before context/path; ARM64
++ * passes context/path in x0/x1 and the result buffer in x8. Reuse the cached
++ * typed closure machinery rather than the untyped six-register callback.
++ * Verified against MDPathFilter's encoding and SpotlightIndex on 26B123. */
++void __arm2x86_abi_SIPathFilterCreate(void) {
++    typedef unsigned long (*native_fn)(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long);
++    native_fn f=(native_fn)a2x_need("SIPathFilterCreate");
++    unsigned long filter=A2X_RX(4);
++    if (in_text(filter))
++        filter=a2x_block_door(filter,"{?=QQSSSSSS}16^v0r*8");
++    A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),__arm2x86_cb(A2X_RX(2)),
++                __arm2x86_cb(A2X_RX(3)),filter);
++    A2X_RX(1)=0;
++}
+--- a/src/interpreter/candidate/interp/mkrftable.py
++++ b/src/interpreter/candidate/interp/mkrftable.py
+@@ -42,6 +42,7 @@
+ #    swift_retain/swift_release. Measured 10-27: Maps imports both families, x1 through x28.
+ pairs['_NodeCreateNewNodeQuery'] = '__arm2x86_abi_NodeCreateNewNodeQuery'
+ pairs['_NodeCreateSemanticNodeQuery'] = '__arm2x86_abi_NodeCreateSemanticNodeQuery'
++pairs['_SIPathFilterCreate'] = '__arm2x86_abi_SIPathFilterCreate'
+ pairs['_class_getMethodImplementation'] = '__arm2x86_rf_class_getMethodImplementation'
+ pairs['_method_getImplementation'] = '__arm2x86_rf_method_getImplementation'
+ pairs['_imp_implementationWithBlock'] = '__arm2x86_rf_imp_implementationWithBlock'

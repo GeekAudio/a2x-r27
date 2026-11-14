@@ -1,0 +1,65 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -245,10 +245,14 @@
+     #    through the typed door by default; everything else keeps today's path unless ARM2X86_SIGDOOR=all.
+     #    ⛔ A float or double in a register is NOT in this set: the untyped door moves the raw low 64 bits of
+     #       vN into xmmN, so a float's bits 0..31 land exactly where x86 reads them. See NOTES.md hole 4.
+-    need = 1 if (spill or nb) else 0
++    blocks = e.get('blk', [])
++    if any(not isinstance(i, int) or i < 0 or i >= e['argc'] or e['args'][i] != 'i' or sizes[i] != 8 for i in blocks):
++        sys.exit(f'mksigtable: invalid block argument declaration for {name}')
++    block_mask = sum(1 << i for i in set(blocks) if i < 32)
++    need = 1 if (spill or nb or block_mask) else 0
+     n_need += need
+     flags = (va and 1) | (need and 2) | (4 if (e.get('fnp') or e.get('blk')) else 0)
+-    rows.append((name.encode(), name, e['args'], szs, RETC[e['ret']], (nb << 1) | ns, flags))
++    rows.append((name.encode(), name, e['args'], szs, RETC[e['ret']], (nb << 1) | ns, flags, block_mask))
+ 
+ # ⛔⛔ 10-30 · PRIVATE BOOL SPI IS NOT IN sigdb, SO IT WAS NEVER NARROWED. sigdb is clang over the public SDK
+ #    headers; os/feature_private.h and os/variant_private.h are not in it, so these imports fell to the fixed
+@@ -277,7 +281,7 @@
+ for name, kinds in PRIVATE_BOOL_SPI.items():
+     if name in have or name in sig:
+         continue
+-    rows.append((name.encode(), name, kinds, '8' * len(kinds), 'SIG_I32', (8 << 1) | 0, 2))
++    rows.append((name.encode(), name, kinds, '8' * len(kinds), 'SIG_I32', (8 << 1) | 0, 2, 0))
+     n_need += 1
+ 
+ # ⛔ a half-generated table is the failure this whole file exists to prevent
+@@ -324,12 +328,13 @@
+     '    const char *kinds;',
+     '    const char *sizes;',
+     '    unsigned char argc, ret, narrow, flags;',
++    '    unsigned int block_mask; /* declared block parameter indices */',
+     '};',
+     '',
+     'static const struct a64_sig A64_SIG[] = {',
+ ]
+-for _, name, kinds, szs, ret, narrow, flags in rows:
+-    out.append(f'    {{ "{name}", "{kinds}", "{szs}", {len(kinds)}, {ret}, {narrow}, {flags} }},')
++for _, name, kinds, szs, ret, narrow, flags, block_mask in rows:
++    out.append(f'    {{ "{name}", "{kinds}", "{szs}", {len(kinds)}, {ret}, {narrow}, {flags}, {block_mask}u }},')
+ out += ['};', f'#define A64_SIG_N {len(rows)}', '']
+ out += [
+     '',
+--- a/src/interpreter/candidate/interp/sig_door.c
++++ b/src/interpreter/candidate/interp/sig_door.c
+@@ -44,6 +44,7 @@
+ /* ⭐ an argument that is an exact guest function start is a CALLBACK: native code must receive a
+       native-callable trampoline, never an arm64 address. Identity for everything else (host.c:87). */
+ extern unsigned long __arm2x86_cbarg(unsigned long v);
++extern void *__arm2x86_blk(void *block);
+ 
+ #define SIG_MAXARGS 32
+ #define SIG_PLANS 1024                 /* power of two: the cif cache is masked, not divided */
+@@ -299,7 +300,9 @@
+             }
+             /* ⭐ a guest function start becomes a trampoline wherever it rides, including past x7 — the
+                   untyped door can only wrap x0-x7, and a comparator in the ninth argument went through raw. */
+-            if (sz == 8) v = __arm2x86_cbarg(v);
++            if (s->block_mask & (1u << i))
++                v = (unsigned long)__arm2x86_blk((void *)v);
++            else if (sz == 8) v = __arm2x86_cbarg(v);
+             val[i].u = v;
+             ni++;
+         } else if (k == 'f') {

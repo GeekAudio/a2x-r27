@@ -1,0 +1,42 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -147,6 +147,39 @@
+ abi_module = importlib.util.module_from_spec(abi_spec)
+ abi_spec.loader.exec_module(abi_module)
+ abi_module.load_private_abi(sig)
++
++# SpotlightServerKit's queue helpers are private, so public SDK sigdb omits
++# their block arguments. Verified on 26B123 against the original ARM mds
++# call sites and native providers; keep the public declaration if one appears.
++MDS_BLOCK_SIGNATURES = {
++    'mds_async': ([8,8], [1]),
++    'mds_async_with_cancel_call': ([8,8], [1]),
++    'mds_propagating_async': ([8,8], [1]),
++    'mds_propagating_async_with_cancel_call': ([8,8], [1]),
++    'mds_sync': ([8,8], [1]),
++    'mds_sync2': ([8,8], [1]),
++    'mds_after': ([8,8,8], [2]),
++    'mds_group_async_with_cancel_call': ([8,8,8], [2]),
++    'mds_qos_async': ([8,4,8], [2]),
++    'mds_qos_async_with_cancel_call': ([8,4,8], [2]),
++    'mds_qos_sync': ([8,4,8], [2]),
++    'mds_concurrent': ([8], [0]),
++    'mds_execute_block': ([8], [0]),
++}
++for name, (sizes, blocks) in MDS_BLOCK_SIGNATURES.items():
++    sig.setdefault(name, dict(argc=len(sizes), args='i'*len(sizes), sizes=sizes,
++        ret='void', cret='void', ctypes=['void *']*len(sizes), va=0,
++        fnp=[], blk=blocks))
++
++# Timer helpers return the dispatch-source pointer and capture two blocks.
++# The repeating timer's seventh argument is x6 on ARM and stack-passed on x86.
++for name, sizes, blocks in [
++    ('mds_create_oneshot_timer', [8]*6, [4,5]),
++    ('mds_create_timer', [8]*7, [5,6]),
++]:
++    sig.setdefault(name, dict(argc=len(sizes), args='i'*len(sizes), sizes=sizes,
++        ret='i64', cret='void *', ctypes=['void *']*len(sizes), va=0,
++        fnp=[], blk=blocks))
+ 
+ # ⛔ EVERY FIELD THE DOOR READS IS CHECKED BY NAME. sigdb.py could rename one and this would otherwise emit a
+ #    table of zeros: argc 0, no sizes, every entry "typed" and every argument read from the wrong place.

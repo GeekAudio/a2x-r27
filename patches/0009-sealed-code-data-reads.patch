@@ -1,0 +1,40 @@
+--- a/src/interpreter/candidate/interp/a64_priv.h
++++ b/src/interpreter/candidate/interp/a64_priv.h
+@@ -43,7 +43,7 @@
+ typedef uint16_t __attribute__((aligned(1), may_alias)) a64_u16u;
+ typedef uint32_t __attribute__((aligned(1), may_alias)) a64_u32u;
+ typedef uint64_t __attribute__((aligned(1), may_alias)) a64_u64u;
+-static inline void cpyn(void *d, const void *s, unsigned n) {
++static inline void cpyn_raw(void *d, const void *s, unsigned n) {
+     switch (n) {
+     case 1:  *(uint8_t *)d = *(const uint8_t *)s; break;
+     case 2:  *(a64_u16u *)d = *(const a64_u16u *)s; break;
+@@ -51,6 +51,28 @@
+     case 8:  *(a64_u64u *)d = *(const a64_u64u *)s; break;
+     case 16: ((a64_u64u *)d)[0] = ((const a64_u64u *)s)[0]; ((a64_u64u *)d)[1] = ((const a64_u64u *)s)[1]; break;
+     default: memcpy(d, s, n); break;
++    }
++}
++/* Guest code is sealed at its original address and kept in a readable alias.
++ * Data loads (literal pools/jump tables) must use that same view as instruction
++ * fetch. Stores retain their original destination and protection handling.
++ * Split at page boundaries: the adjacent page need not share the seal state. */
++extern unsigned char *a2x_pg_sealed;
++extern unsigned long a2x_alias_delta;
++static inline void cpyn(void *d, const void *s, unsigned n) {
++    uintptr_t a=(uintptr_t)s;
++    if (!a2x_pg_sealed || a-0x100000000UL >= 0x80000000UL) {
++        cpyn_raw(d,s,n); return;
++    }
++    while(n) {
++        unsigned chunk=4096u-(unsigned)(a&4095u);
++        if(chunk>n) chunk=n;
++        uintptr_t view=a;
++        if(a-0x100000000UL<0x80000000UL &&
++           __atomic_load_n(&a2x_pg_sealed[(a-0x100000000UL)>>12],__ATOMIC_ACQUIRE)==1)
++            view+=a2x_alias_delta;
++        cpyn_raw(d,(const void*)view,chunk);
++        d=(unsigned char*)d+chunk; a+=chunk; n-=chunk;
+     }
+ }
+ static inline uint64_t mld(uint64_t a, unsigned n) {
