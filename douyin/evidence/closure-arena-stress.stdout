@@ -1,0 +1,1 @@
+PASS: 96 MiB of closures across four writers execute and retain exact ownership beyond 64 arenas

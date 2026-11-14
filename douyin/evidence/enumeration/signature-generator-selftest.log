@@ -1,0 +1,9 @@
+  ok   NARROW_RET gone from arm2x86.py refuses          rc=1  mksigtable: arm2x86.py has no NARROW_RET dict any more — REFUSING rather than emitting a tab
+  ok   a collapsed sigdb refuses                        rc=1  mksigtable: sigdb.json holds only 50 symbols (expected ~11,347 on 10-26) — the table shape o
+  ok   a renamed sigdb field refuses                    rc=1  mksigtable: sigdb entries no longer carry ['sizes'] — sigdb.py's schema changed and the type
+  ok   an unknown argument kind refuses                 rc=1  mksigtable: unknown argument kind(s) ['q'] in sigdb — REFUSING.
+  ok   an unknown return code refuses                   rc=1  mksigtable: unknown return code(s) ['fp128'] in sigdb — REFUSING.
+  ok   an empty ARM2X86_SRC refuses (no fallthrough)    rc=1  mksigtable: could not find BOTH sigdb.json and arm2x86.py in ONE directory — ARM2X86_SRC=/va
+  ok   sigdb.json without arm2x86.py beside it refuses  rc=1  mksigtable: could not find BOTH sigdb.json and arm2x86.py in ONE directory — ARM2X86_SRC=/va
+  ok   the real tree still EMITS                        rc=0  out.h: 11300 typed signatures of 13189 sigdb symbols (1898 refused by sigdb as untypeable an
+mksigtable --selftest: 8/8 arms ok, 0 failed

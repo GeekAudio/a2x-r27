@@ -1,0 +1,9 @@
+API 2 renderer ANGLE (NVIDIA, ANGLE Metal Renderer: NVIDIA GeForce RTX 3080 (NVMTL over NVIDIA GeForce RTX 3080 (NVK GA102-A)), Version 27.2 (Build 26B123))
+read pixel 32 127 223 255 expected 32 128 223
+CV IOSurface texture result 0
+read pixel 211 29 13 255 expected 211 29 13
+API 3 renderer ANGLE (NVIDIA, ANGLE Metal Renderer: NVIDIA GeForce RTX 3080 (NVMTL over NVIDIA GeForce RTX 3080 (NVK GA102-A)), Version 27.2 (Build 26B123))
+read pixel 32 127 223 255 expected 32 128 223
+CV IOSurface texture result 0
+read pixel 211 29 13 255 expected 211 29 13
+PASS: ES2/ES3 shader rendering, EGL-backed Apple sync, IOSurface video pixels and context sharing

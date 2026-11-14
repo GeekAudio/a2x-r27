@@ -1,0 +1,91 @@
+{
+  "status": "translation_component_fixes_validated_douyin_startup_failed",
+  "source_baseline": "51e82230",
+  "fixed": {
+    "closure_ownership": {
+      "root_cause": "Allocator continued past 64 executable arenas but the fixed registry silently stopped recording them; reverse IMP lookup could not classify later closures.",
+      "implementation": "Shared append-only registry with release/acquire publication, exact slot boundaries, writable/executable alias tracking and no fixed arena count. Allocation fails if ownership cannot be recorded.",
+      "test": "Four concurrent writers allocate, prepare, execute and look up 96 MiB of real libffi closures.",
+      "evidence": "evidence/closure-arena-stress.stdout"
+    },
+    "OpenGLES": {
+      "root_cause": "No Apple OpenGLES runtime is available in this macOS environment; direct dlopen and fallback to desktop GL cannot provide an EAGL context and GLKView.",
+      "implementation": "App-local translation implementation of EAGL contexts/sharegroups/drawables, GLKView rendering/presentation/resize/MSAA/pixel snapshots, actual IOSurface-backed video textures, and Apple GL sync/multisample operations through ANGLE/Metal.",
+      "binding": "All GLES-owned imports are resolved against the same backend, without falling through to another GL driver. 896 signatures derived from Clang cover all 240 GL imports in AwemeCore and packed stack arguments in CoreVideo.",
+      "evidence": [
+        "evidence/angle-probe.stdout",
+        "evidence/gles-arm-final.stdout",
+        "evidence/gles-ui/result.json",
+        "evidence/gles-ui/real-drawable.png",
+        "evidence/gles-signatures.json"
+      ]
+    },
+    "GUI_backend_initialization": {
+      "root_cause": "NVMTL constructor applies the NVIDIA ANGLE policy when ANGLE is already loaded; UIKit loads the device earlier. GUI test therefore hit the legacy vendor-wide ANGLE block while the CLI did not.",
+      "implementation": "Only for an actual NVMTLDevice, configure disableMetalOnNvidia through EGL_ANGLE_feature_control on this EGL display. No process identity, device properties, global environment or driver files are changed. Respect NVMTL_ANGLE_METAL=0.",
+      "evidence": [
+        "evidence/gles-view-blacklist.stderr",
+        "evidence/gles-view-final.stderr",
+        "evidence/gles-ui/result.json"
+      ]
+    }
+  },
+  "limitations": [
+    "This Metal backend advertises reusable EGL events but not EGL_KHR_fence_sync. The Apple-sync bridge waits for real GPU completion with glFinish before signalling an EGL event. Semantics are backed by actual work; this path blocks and may reduce frame rate.",
+    "Regression coverage includes ES2/ES3 shader output, BGRA IOSurface texture sampling, context sharing, sync, actual GLKView pixels/presentation, resize, depth24+stencil8 with 4x MSAA and pixel-pack state preservation. Full OpenGL ES conformance and all video formats are not claimed."
+  ],
+  "real_app_acceptance": {
+    "app": "抖音 40.9.0",
+    "test": "evidence/gles-closures-repaired",
+    "observation": {
+      "pid": 39341,
+      "status": "no-confirmed-UI-timeout",
+      "stop_requested": true,
+      "elapsed_seconds": 602.0531562169999
+    },
+    "result": "No usable window; accessibility query timed out. Test process stopped after 600 seconds.",
+    "dependencies": "Previously failing OpenGLES loads are served by the real translation library. Only one weak framework load remains unavailable; zero strong framework-load failures.",
+    "unresolved_imports": 49,
+    "initialization_observation": "Two separated samples show the main thread in an app +load call through Foundation contentsOfDirectory(atPath:), CoreServices and CarbonCore _SCUniverseRetain. Concurrent app/database tasks are also present.",
+    "remaining_root_cause": "Not established. The observed stack is not proof of a CarbonCore system bug or proof that the 49 unresolved imports caused the stall. No bypass for it was added.",
+    "evidence": [
+      "evidence/gles-closures-repaired/launch.json",
+      "evidence/gles-closures-repaired/loaded-graphics-hashes.json",
+      "evidence/gles-closures-repaired/startup.sample",
+      "evidence/gles-closures-repaired/startup-later.sample",
+      "evidence/gles-closures-repaired/stderr"
+    ],
+    "artifact_note": "The final GLKView snapshot pixel-pack-state hardening was validated by the real drawable regression and final ARM integration after this full app observation. That method was not reached in the stalled app run; a second full app startup test after that hardening was not performed."
+  },
+  "scope": {
+    "deployment": "Workspace candidate only; global A2X is unchanged. No Apple system file, EFI, SIP or AMFI setting changed.",
+    "app": "$WORKSPACE/candidate/Aweme.app",
+    "patch": "$WORKSPACE/translation-gles-closures.patch",
+    "original_ipa_and_protected_hashes": "evidence/protected-files-gles-check.json"
+  },
+  "regressions": "evidence/final-regressions.json",
+  "provenance": "evidence/angle-provenance.json",
+  "sha256": {
+    "repaired-source/candidate/interp/host.c": "0b955881812f8be7ad408024ddff9fb69bb80be87e05bc8431ff7b57dae8e3bb",
+    "repaired-source/candidate/interp/objc_bridge.c": "a9da2a9e94ff8d2d0479eb2325a59220e3abb778f9eacd0da1bf9d59a514fb60",
+    "repaired-source/candidate/interp/mkhost.sh": "a464ff30f0a907c24fe7fb8a762820c198a5560735b5d2259bcbb518e2ad3251",
+    "repaired-source/candidate/sigdb.json": "9a1d25ce63c0d009cea996b7c6b293f6d084481c15ef6fe3de5c000f0117b668",
+    "repaired-source/candidate/interp/closure_arena.c": "8c3106866699857bfebb5e05f745a3681b3568ac07993bb2417cf66105f1a7b3",
+    "repaired-source/candidate/interp/closure_arena.h": "5a886b08ddbdc975750d8240e49d917b573ffe0abde286f973b763387f7d72ae",
+    "repaired-source/candidate/interp/gles_route.c": "ee602deb4f5385ef12012da6c3ac764ae24bdec0136e2823a3f761d78b130f14",
+    "repaired-source/candidate/interp/gles_route.h": "be33826c0387bfd3eac895d729848decac7069b128b7647f92834e61dc7376e6",
+    "graphics/compat/GLKView.h": "8f40fb3846af2725fcad6842434cc272401cb49189205b7b132878e34b0178ba",
+    "graphics/compat/CFRuntime-upstream.h": "7aa5445b1c38d2cd7c1f18a2f86cc8e57e7624665ec85c7d30674d7606900502",
+    "graphics/compat/EAGL.h": "2091fe3179f29c7a751bbe3ecfb91194e751a36764d719fc9d17951679f2cc99",
+    "graphics/compat/angle_api.m": "b59a2ae62102ffecf994f88cf272359819de49ac2e504ec2b4636bbeb2a6cf98",
+    "graphics/compat/GLKView.m": "be778f32737777d43c1ee5f3c2bb977d272b94b1f11982e62a58195983d9e947",
+    "graphics/compat/exports.m": "f6654bff1ed422fe8fc52a3b8d39839cad4a719890fc03448aefe4ef8f7cbddd",
+    "graphics/compat/angle_api.h": "f78dc1fd0fc70da4e9f0cd662c8634234e8ac93ca217142c653dbeb4f46adbc5",
+    "graphics/compat/video_texture.m": "566bab62dc19027582698a216c7b88347fab65c3b287023aa194ae0c6647fe2a",
+    "graphics/compat/EAGL.m": "be84070135712a1389e879361bc6a12c85145a84226b4708bdc378973ef96134",
+    "graphics/compat/apple_extensions.m": "084a4c531c4ff0a82295b908285e34e693c2ae81dba456bfe1b62290b2e5283c",
+    "candidate/a2xhost-cat-gles": "91ce4fd3da505c2de0fdec6a7fd1f3f3041bb90e9fdde5280a86e41b178caec6",
+    "candidate/Aweme.app/Contents/Frameworks/A2XGLES/libA2XGLES.dylib": "e99a11e0930ffc16bd02b5e380d589247465457b1f444d6af7e94434f0b24c0c",
+    "translation-gles-closures.patch": "5d8586a17d44947588f26b948e850b51d0b75cb8c00edb0160bcaf9897259566"
+  }
+}

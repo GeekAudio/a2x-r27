@@ -1,0 +1,33 @@
+{
+  "note": "Hashes only; binaries excluded. Enumeration executable predates the current CoreMedia test-source extension.",
+  "artifacts": {
+    "candidate/a2xhost-cat-gles": {
+      "sha256": "91ce4fd3da505c2de0fdec6a7fd1f3f3041bb90e9fdde5280a86e41b178caec6",
+      "bytes": 3592112
+    },
+    "candidate/a2xhost-cat-blocks": {
+      "sha256": "25bcd3ca07210a0badab80a552d0e76d46c5b4c5aa2c8e5cffb4368b9ec93be7",
+      "bytes": 3597312
+    },
+    "candidate/a2xhost-cat-blocks-tlv": {
+      "sha256": "7aff70810f54f76f4943c6b0527b5c06b6b16917c534b69348113cbb726148ca",
+      "bytes": 3568216
+    },
+    "tests/enumeration-x86_64": {
+      "sha256": "ca75e17c80e668b60db7e191befc7246c800786a47b3e431d54c165541a98ce5",
+      "bytes": 22520
+    },
+    "tests/enumeration-arm64": {
+      "sha256": "fe05a781a7ca4fa466d64b9e936a743ebf5d8d123bb8f015e43aee73864cda0f",
+      "bytes": 55856
+    },
+    "tests/tlv-load-x86_64": {
+      "sha256": "c71db28c97a3af16fe1b8ccd119e865736361ba78391c2a24545edf363083e13",
+      "bytes": 14088
+    },
+    "tests/tlv-load-arm64": {
+      "sha256": "357989fbb51b9b3ef9eb078d5ae8a9b9fce19fea434232b58021f45fe9ce7674",
+      "bytes": 51488
+    }
+  }
+}

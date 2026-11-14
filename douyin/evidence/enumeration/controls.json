@@ -1,0 +1,30 @@
+[
+  {
+    "arch": "x86_64",
+    "monitor": false,
+    "exit": 0,
+    "stdout": "callback=42 exceptions=0 directory_result=0\nPASS: real directory enumeration and native callback do not trigger the application's Mach crash monitor\n",
+    "stderr": "+load enumeration: 5 entries\nmain enumeration: 5 entries\n"
+  },
+  {
+    "arch": "x86_64",
+    "monitor": true,
+    "exit": 0,
+    "stdout": "callback=42 exceptions=0 directory_result=0\nPASS: real directory enumeration and native callback do not trigger the application's Mach crash monitor\n",
+    "stderr": "+load enumeration: 5 entries\nmain enumeration: 5 entries\n"
+  },
+  {
+    "arch": "arm64",
+    "monitor": false,
+    "exit": 0,
+    "stdout": "callback=42 exceptions=0 directory_result=0\nPASS: real directory enumeration and native callback do not trigger the application's Mach crash monitor\n",
+    "stderr": "[host] $WORKSPACE/tests/enumeration-arm64 is PLATFORM_MACCATALYST \u2014 its dependencies live under /System/iOSSupport and this host's own platform is macOS, so dyld may refuse them; read the dlopen failures and the missing-import list below before anything else\n+load enumeration: 5 entries\n[host] code page 0x100000000 read as data 64 times (rip 0x7ffe2e5a1969): still re-sealing\nmain enumeration: 5 entries\n"
+  },
+  {
+    "arch": "arm64",
+    "monitor": true,
+    "exit": 9,
+    "stdout": "callback=42 exceptions=1 directory_result=0\n",
+    "stderr": "[host] $WORKSPACE/tests/enumeration-arm64 is PLATFORM_MACCATALYST \u2014 its dependencies live under /System/iOSSupport and this host's own platform is macOS, so dyld may refuse them; read the dlopen failures and the missing-import list below before anything else\n+load enumeration: 5 entries\n[host] code page 0x100000000 read as data 64 times (rip 0x7ffe2e5a1969): still re-sealing\nMach monitor received exception message 2405, size 84\nmain enumeration: 5 entries\n"
+  }
+]

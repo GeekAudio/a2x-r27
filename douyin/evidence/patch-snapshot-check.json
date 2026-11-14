@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "patch": "001-gles-closures-and-layout.patch",
+      "exit": 0
+    },
+    {
+      "patch": "002-c-block-boundaries-and-mach-diagnostics.patch",
+      "exit": 0
+    },
+    {
+      "patch": "003-unvalidated-tlv-order-and-directory-trace.patch",
+      "exit": 0
+    }
+  ],
+  "source_matches_workspace": true,
+  "functional_test": false,
+  "format_note": "Regenerated the earlier cumulative diff with explicit no-final-newline markers; source changes are identical."
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-14",
+  "state": "paused_by_user",
+  "reason": "User requested push and pause; no additional runtime tests performed after that request.",
+  "app": "Douyin 40.9.0",
+  "app_ipa_sha256": "e774bee3a8a1878c28152a94fc5e8165c18f996c062a115b6111a5f078e98492",
+  "environment": "Intel x86_64, macOS 27.2, Darwin 27.2.0, build 26B123, Catalyst guest",
+  "last_real_app_result": "PID 91845 exited after 278.81 seconds; no usable window confirmed. Mach monitor recorded raw guest execution and suspended threads; later abort includes _tlv_bootstrap_error during ObjC class/+load registration.",
+  "validated": "C Block metadata bridge: old 16 unintended Mach exceptions, repaired 0; real protected-data fault remains delivered and handled. Earlier GLES/layout/dense-function/closure component tests passed on their recorded older host.",
+  "built_not_validated": "TLS registration moved before +load; latest optional directory-return trace and errno-preserving diagnostic logger compiled into a2xhost-cat-blocks-tlv. It has not been signed/routed or runtime-tested.",
+  "draft_test": "Current enumeration-probe.m adds an uncompiled/unexecuted CoreMedia 11-argument block test; historical enumeration executables/results predate this source extension.",
+  "pending": [
+    "Validate +load TLS initial data, zero-fill, rebased pointer and thread isolation on latest host.",
+    "Compile and run the CoreMedia block-argument-10 regression.",
+    "Re-run actual Douyin and classify remaining raw guest fault at AwemeCore+0x134f8348.",
+    "Confirm actual usable app window; startup not accepted.",
+    "Run related component regressions on final combined host."
+  ],
+  "scope": "Workspace translation sources and candidate app only; no Apple system file, global A2X, EFI or security setting modified in this Douyin work.",
+  "running_douyin_tests_at_pause": false,
+  "provenance": "Developed with Codex AI assistance; private checkpoint, not a release or combined Finder/Xcode runtime."
+}

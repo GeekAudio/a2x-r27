@@ -1,0 +1,6 @@
+sig_table.h: 11300 typed signatures of 13189 sigdb symbols (1898 refused by sigdb as untypeable and named instead, 0 dropped here)
+  read from $WORKSPACE/repaired-source/candidate
+  1093 entries the fixed-shape door gets wrong (routed through the typed door by default), 96 variadic (left to vararg.c), NARROW_RET rules read from arm2x86.py: 19
+rf_table.h: 616 symbols routed through the bridge
+cb_slots.s: 131072 trampolines
+host: $WORKSPACE/candidate/a2xhost-cat-blocks

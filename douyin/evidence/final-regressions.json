@@ -1,0 +1,30 @@
+[
+  {
+    "case": "layout",
+    "exit": 0,
+    "stdout": "PASS: large dependency, zero-fill storage, and second dependency execute correctly\n"
+  },
+  {
+    "case": "dense-startup",
+    "exit": 0,
+    "stdout": "PASS: native qsort executes the guest callback after 4,194,305 function entries\n"
+  },
+  {
+    "case": "dense-late",
+    "exit": 0,
+    "stdout": "PASS: native qsort executes the guest callback after 4,194,305 function entries\n"
+  },
+  {
+    "case": "ARM GLES rendering/video/context/sync",
+    "exit": 0,
+    "stdout": "API 2 renderer ANGLE (NVIDIA, ANGLE Metal Renderer: NVIDIA GeForce RTX 3080 (NVMTL over NVIDIA GeForce RTX 3080 (NVK GA102-A)), Version 27.2 (Build 26B123))\nread pixel 32 127 223 255 expected 32 128 223\nCV IOSurface texture result 0\nread pixel 211 29 13 255 expected 211 29 13\nAPI 3 renderer ANGLE (NVIDIA, ANGLE Metal Renderer: NVIDIA GeForce RTX 3080 (NVMTL over NVIDIA GeForce RTX 3080 (NVK GA102-A)), Version 27.2 (Build 26B123))\nread pixel 32 127 223 255 expected 32 128 223\nCV IOSurface texture result 0\nread pixel 211 29 13 255 expected 211 29 13\nPASS: ES2/ES3 shader rendering, EGL-backed Apple sync, IOSurface video pixels and context sharing\n"
+  },
+  {
+    "case": "GLKView real presentation/resize/MSAA/snapshot pixel-pack state",
+    "result": {
+      "detail": "320x180 left=25,204,64 right=13,25,51",
+      "passed": true,
+      "screenPresent": 1
+    }
+  }
+]

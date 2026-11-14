@@ -1,0 +1,77 @@
+{
+  "status": "exit_3_root_fixed_startup_acceptance_failed",
+  "app": "抖音 40.9.0",
+  "source_baseline": "51e82230",
+  "fixed_root_causes": [
+    {
+      "cause": "Fixed 5 GiB dependency base wasted nearly 1 GiB of the 2 GiB guest reservation. AwemeCore fit, but AudioXAAC was placed at the upper boundary and rejected; scan_deps returned 3.",
+      "fix": "Place dependencies after the actual executable extent with the existing 16 MiB alignment. Keep reservation and overlap checks.",
+      "evidence": [
+        "evidence/baseline-diagnostic/stderr",
+        "evidence/primary-image-layout.json",
+        "evidence/layout-regression.json"
+      ]
+    },
+    {
+      "cause": "Fixed 4194304-entry function-start table dropped 1602547 real entries, including AAAWELoadManager sharedInstance block at 0x42b8. Native dispatch_once jumped to raw ARM code.",
+      "fix": "Retain every decoded entry in dynamically growing storage, with checked counts/allocation failures and immutable late-load snapshots.",
+      "evidence": [
+        "evidence/function-start-counts.json",
+        "evidence/loadmanager-disassembly.txt",
+        "evidence/layout-repaired-diagnostic/stderr",
+        "evidence/dense-regression.json"
+      ]
+    }
+  ],
+  "validation": {
+    "large_dependency_fixture": "baseline exits 3; repaired executes library calls and zero-fill writes, exits 0",
+    "native_callback_beyond_old_capacity": "baseline faults; repaired qsort produces correct sorting in startup and late-load cases",
+    "real_app_function_starts_retained": 5796851,
+    "real_app_observation": {
+      "pid": 19212,
+      "status": "no-confirmed-UI-timeout",
+      "stop_requested": true,
+      "elapsed_seconds": 302.1968222409996
+    },
+    "usable_window_confirmed": false,
+    "test_process_remaining": false
+  },
+  "remaining_findings": [
+    {
+      "finding": "6 dependency framework loads failed (4 strong); 85 imports unresolved, including GLKView, EAGLContext, EAGL constants and Swift APIs.",
+      "evidence": [
+        "evidence/complete-functions-extended/stderr",
+        "evidence/native-graphics-probe.txt"
+      ],
+      "limit": "Native Catalyst control confirms these graphics APIs are absent. No Apple framework was transplanted and no placeholder class was introduced. Full API implementation is outside these loader fixes."
+    },
+    {
+      "finding": "ObjC closure allocator only tracks 64 arenas; actual run exceeds this and reports unrecognised later IMP closures.",
+      "evidence": [
+        "evidence/complete-functions-extended/stderr"
+      ],
+      "status": "Confirmed metadata-capacity defect; not changed in this candidate. It has not been established as the cause of the startup observation timeout."
+    },
+    {
+      "finding": "At timeout the app was registering ObjC classes/categories; samples show active registration rather than the previous fatal dispatch_once call.",
+      "evidence": [
+        "evidence/complete-functions-extended/registration.sample"
+      ],
+      "limit": "No assertion that missing graphics alone caused this timeout."
+    }
+  ],
+  "scope": {
+    "candidate_app": "$WORKSPACE/candidate/Aweme.app",
+    "translation_source": "$WORKSPACE/repaired-source/candidate/interp/host.c",
+    "patch": "$WORKSPACE/translation-repair.patch",
+    "global_runtime_replaced": false,
+    "other_system_files_modified": false,
+    "original_ipa_unchanged": true,
+    "protected_hashes": "evidence/protected-files-check.json"
+  },
+  "artifacts": {
+    "candidate/a2xhost-cat-complete-functions": "11dbb9b772ad6a84a2c049f31f02b56acdd727c722d80bf2b10fc6a5d2a0707e",
+    "translation-repair.patch": "dfaedf2ce91b6a463c332b0c323a2d9f81f96d99dd1d220b18d327d0b1c3b20f",
+    "repaired-source/candidate/interp/host.c": "0f42fbd18813c859dc5e9cc317be0fa9f7ff43446663ebfeaea6723a550205db"
+  }
+}

@@ -1,0 +1,109 @@
+--- a/interp/host.c
++++ b/interp/host.c
+@@ -3144,6 +3144,34 @@
+         fprintf(stderr, "[host] %lu selector reference(s) were not registered (first 8 named above) — "
+                         "class_getInstanceMethod will find nothing for each of them\n", nbadsel);
+ 
++    /* Guest +load methods execute during class registration. Their TLS must
++       already be registered, after rebases have prepared the template. Calling
++       native dyld's bootstrap for an unmapped guest image aborts otherwise. */
++    extern void __arm2x86_tlv_register(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
++    for (unsigned i = first; i < g_nimg; i++) {
++        const struct objc_secs *o = &g_img[i].objc;
++        if (o->ntvars) {
++            /* ⭐ the template is __thread_data followed by __thread_bss; the total size covers both, and
++                  __thread_bss has no file content so only the data part is copied from. */
++            uint64_t lo = o->tdata ? o->tdata : o->tbss;
++            uint64_t hi = o->tbss ? o->tbss + o->tbss_size : o->tdata + o->tdata_size;
++            /* ⛔ __thread_vars WITH NO TEMPLATE: tlv.c then calloc()s a ONE-byte block and
++                  __arm2x86_tlv_get() returns block + 16 + offset out of it — a heap write past the end
++                  on the first access to any thread_local, far from here and with nothing to connect
++                  the two. A descriptor section without its data is not registerable; say so. */
++            if (!lo || hi <= lo) {
++                fprintf(stderr, "[host] %s has %llu thread-local variable(s) but no "
++                                "__thread_data/__thread_bss template — NOT registered\n",
++                        g_img[i].path, (unsigned long long)o->ntvars);
++            } else {
++            stage(ST_TLV, (int)i, 0, g_img[i].path);
++            __arm2x86_tlv_register(o->tvars, o->ntvars, lo, o->tdata_size, hi - lo);
++            if (trace) fprintf(stderr, "[host] thread-locals: %llu variable(s)\n",
++                               (unsigned long long)o->ntvars);
++            }
++        }
++    }
++
+     unsigned long nobjc = 0, nref = 0;
+     for (unsigned i = first; i < g_nimg; i++) {
+         const struct objc_secs *o = &g_img[i].objc;
+@@ -3198,10 +3226,9 @@
+     if (trace) fprintf(stderr, "[host] ObjC: %lu guest class(es), %lu class ref(s), %lu selector(s) registered\n",
+                        nobjc, nref, nsel);
+ 
+-    /* ── Swift metadata and thread-locals, for the same reason: dyld never saw these images ── */
++    /* ── Swift metadata: dyld never saw these images ── */
+     extern void __arm2x86_swift_register(unsigned long, unsigned long, unsigned long, unsigned long,
+                                           unsigned long, unsigned long);
+-    extern void __arm2x86_tlv_register(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
+     for (unsigned i = first; i < g_nimg; i++) {
+         const struct objc_secs *o = &g_img[i].objc;
+         if (o->nsw_proto || o->nsw_types || o->nsw_protos) {
+@@ -3211,26 +3238,6 @@
+             if (trace) fprintf(stderr, "[host] Swift: %llu conformance / %llu type / %llu protocol record(s)\n",
+                                (unsigned long long)(o->nsw_proto / 4), (unsigned long long)(o->nsw_types / 4),
+                                (unsigned long long)(o->nsw_protos / 4));
+-        }
+-        if (o->ntvars) {
+-            /* ⭐ the template is __thread_data followed by __thread_bss; the total size covers both, and
+-                  __thread_bss has no file content so only the data part is copied from. */
+-            uint64_t lo = o->tdata ? o->tdata : o->tbss;
+-            uint64_t hi = o->tbss ? o->tbss + o->tbss_size : o->tdata + o->tdata_size;
+-            /* ⛔ __thread_vars WITH NO TEMPLATE: tlv.c then calloc()s a ONE-byte block and
+-                  __arm2x86_tlv_get() returns block + 16 + offset out of it — a heap write past the end
+-                  on the first access to any thread_local, far from here and with nothing to connect
+-                  the two. A descriptor section without its data is not registerable; say so. */
+-            if (!lo || hi <= lo) {
+-                fprintf(stderr, "[host] %s has %llu thread-local variable(s) but no "
+-                                "__thread_data/__thread_bss template — NOT registered\n",
+-                        g_img[i].path, (unsigned long long)o->ntvars);
+-            } else {
+-            stage(ST_TLV, (int)i, 0, g_img[i].path);
+-            __arm2x86_tlv_register(o->tvars, o->ntvars, lo, o->tdata_size, hi - lo);
+-            if (trace) fprintf(stderr, "[host] thread-locals: %llu variable(s)\n",
+-                               (unsigned long long)o->ntvars);
+-            }
+         }
+     }
+     return 0;
+--- a/interp/objc_bridge.c
++++ b/interp/objc_bridge.c
+@@ -18,6 +18,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <stdint.h>
++#include <errno.h>
+ #include <pthread.h>
+ #include <stdatomic.h>
+ #include <sys/mman.h>
+@@ -1024,8 +1025,22 @@
+ }
+ /* next link of a chain, only through a registered class */
+ static Class a2x_super_of(Class k) { return a2x_cls_registered(k) ? class_getSuperclass(k) : Nil; }
++struct directory_observation { int active; };
++static void observe_directory(const char *phase, unsigned long value) {
++    int saved = errno; char buffer[180];
++    int n = snprintf(buffer, sizeof buffer, "[directory] %s thread=%#x value=%#lx\n", phase, pthread_mach_thread_np(pthread_self()), value);
++    if (n > 0) { ssize_t ignored = write(2, buffer, (size_t)n < sizeof buffer ? (size_t)n : sizeof buffer - 1); (void)ignored; }
++    errno = saved;
++}
++static void directory_return(struct directory_observation *observation) {
++    if (observation->active) observe_directory("returned", RX(0));
++}
+ static void msg_send(int super, struct a2x_plan *direct_plan, unsigned long direct_target) {
+     uint64_t x0 = RX(0); SEL sel = (SEL)RX(1); struct objc_super sup_copy;
++    struct directory_observation observation __attribute__((cleanup(directory_return))) = {0};
++    if (A2X_DBGENV("ARM2X86_TRACE_MACH") && sel && !strcmp(sel_getName(sel), "contentsOfDirectoryAtPath:error:")) {
++        observation.active = 1; observe_directory("entered", RX(2));
++    }
+     Class cls = Nil; Method m = NULL; struct a2x_plan *pl = direct_plan;
+     if (!direct_plan) {
+     { uint64_t r_; if (!super && RX(0) && gpu_as_m4((SEL)RX(1), RX(2), &r_)) { RX(0) = r_; return; } }

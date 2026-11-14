@@ -1,0 +1,194 @@
+--- a/interp/host.c
++++ b/interp/host.c
+@@ -4107,6 +4107,7 @@
+ }
+ static void *a2x_late_wrapper(const char *nm) {
+     if (!nm || A2X_DBGENV("ARM2X86_NO_LATE")) return 0;
++    { extern void *a2x_mach_trace_wrapper(const char *); void *w = a2x_mach_trace_wrapper(nm); if (w) return w; }
+     static const struct { const char *n; void *f; } t[] = {
+         { "_NSGetMachExecuteHeader", (void *)w_NSGetMachExecuteHeader },
+         { "_dyld_get_image_header", (void *)w_dyld_get_image_header },
+--- a/interp/mksigtable.py
++++ b/interp/mksigtable.py
+@@ -245,10 +245,17 @@
+     #    through the typed door by default; everything else keeps today's path unless ARM2X86_SIGDOOR=all.
+     #    ⛔ A float or double in a register is NOT in this set: the untyped door moves the raw low 64 bits of
+     #       vN into xmmN, so a float's bits 0..31 land exactly where x86 reads them. See NOTES.md hole 4.
+-    need = 1 if (spill or nb) else 0
++    block_mask = 0
++    for index in e.get('blk', []):
++        if not isinstance(index, int) or index < 0 or index >= min(e['argc'], 32) or e['args'][index] != 'i' or sizes[index] != 8:
++            sys.exit(f'mksigtable: invalid block argument {index} in {name}; REFUSING')
++        block_mask |= 1 << index
++    # Block invoke/copy/dispose pointers are nested inside the object; they
++    # cannot be found by the integer function-pointer argument heuristic.
++    need = 1 if (spill or nb or block_mask) else 0
+     n_need += need
+     flags = (va and 1) | (need and 2) | (4 if (e.get('fnp') or e.get('blk')) else 0)
+-    rows.append((name.encode(), name, e['args'], szs, RETC[e['ret']], (nb << 1) | ns, flags))
++    rows.append((name.encode(), name, e['args'], szs, RETC[e['ret']], (nb << 1) | ns, flags, block_mask))
+ 
+ # ⛔⛔ 10-30 · PRIVATE BOOL SPI IS NOT IN sigdb, SO IT WAS NEVER NARROWED. sigdb is clang over the public SDK
+ #    headers; os/feature_private.h and os/variant_private.h are not in it, so these imports fell to the fixed
+@@ -277,7 +284,7 @@
+ for name, kinds in PRIVATE_BOOL_SPI.items():
+     if name in have or name in sig:
+         continue
+-    rows.append((name.encode(), name, kinds, '8' * len(kinds), 'SIG_I32', (8 << 1) | 0, 2))
++    rows.append((name.encode(), name, kinds, '8' * len(kinds), 'SIG_I32', (8 << 1) | 0, 2, 0))
+     n_need += 1
+ 
+ # ⛔ a half-generated table is the failure this whole file exists to prevent
+@@ -324,12 +331,13 @@
+     '    const char *kinds;',
+     '    const char *sizes;',
+     '    unsigned char argc, ret, narrow, flags;',
++    '    unsigned int block_mask; // exact Block argument indexes from sigdb',
+     '};',
+     '',
+     'static const struct a64_sig A64_SIG[] = {',
+ ]
+-for _, name, kinds, szs, ret, narrow, flags in rows:
+-    out.append(f'    {{ "{name}", "{kinds}", "{szs}", {len(kinds)}, {ret}, {narrow}, {flags} }},')
++for _, name, kinds, szs, ret, narrow, flags, block_mask in rows:
++    out.append(f'    {{ "{name}", "{kinds}", "{szs}", {len(kinds)}, {ret}, {narrow}, {flags}, 0x{block_mask:x}u }},')
+ out += ['};', f'#define A64_SIG_N {len(rows)}', '']
+ out += [
+     '',
+--- a/interp/sig_door.c
++++ b/interp/sig_door.c
+@@ -44,6 +44,7 @@
+ /* ⭐ an argument that is an exact guest function start is a CALLBACK: native code must receive a
+       native-callable trampoline, never an arm64 address. Identity for everything else (host.c:87). */
+ extern unsigned long __arm2x86_cbarg(unsigned long v);
++extern void *__arm2x86_blk(void *block);
+ 
+ #define SIG_MAXARGS 32
+ #define SIG_PLANS 1024                 /* power of two: the cif cache is masked, not divided */
+@@ -299,7 +300,8 @@
+             }
+             /* ⭐ a guest function start becomes a trampoline wherever it rides, including past x7 — the
+                   untyped door can only wrap x0-x7, and a comparator in the ninth argument went through raw. */
+-            if (sz == 8) v = __arm2x86_cbarg(v);
++            if (s->block_mask & (1u << i)) v = (unsigned long)__arm2x86_blk((void *)v);
++            else if (sz == 8) v = __arm2x86_cbarg(v);
+             val[i].u = v;
+             ni++;
+         } else if (k == 'f') {
+@@ -317,7 +319,21 @@
+         av[i] = &val[i];
+     }
+ 
++    struct sig_plan local_plan;
+     struct sig_plan *p = sig_plan(s);
++    if (!p && s->block_mask) {
++        /* A full optimization cache must not discard the Block boundary.
++           This cif remains alive through ffi_call and any nested callbacks. */
++        memset(&local_plan, 0, sizeof local_plan);
++        local_plan.s = s;
++        for (unsigned i = 0; i < s->argc; i++)
++            local_plan.at[i] = s->kinds[i] == 'i' ? &ffi_type_uint64
++                             : s->kinds[i] == 'f' ? &ffi_type_float : &ffi_type_double;
++        if (ffi_prep_cif(&local_plan.cif, FFI_DEFAULT_ABI, s->argc, sig_rtype(s->ret), local_plan.at) != FFI_OK) {
++            a2x_stop("cannot prepare the Block call boundary", n); abort();
++        }
++        p = &local_plan;
++    }
+     if (!p) {
+         if (sig_trace()) fprintf(a2x_errf(), "[sigdoor] %s: no cif (cache full or ffi_prep_cif refused)\n", n);
+         return 0;
+--- a/interp/mkhost.sh
++++ b/interp/mkhost.sh
+@@ -35,7 +35,7 @@
+   -Wl,-sectcreate,__TEXT,__info_plist,"$D/infoplist_reserve.bin" \
+   -o "$O" \
+   ${A2XPRE:+"$A2XPRE"} \
+-  "$D/host.c" "$D/gles_route.c" "$D/unwfix.c" "$D/machofix.c" "$D/a64_all.c" "$D/a64_eh.c" "$D/vararg.c" \
++  "$D/host.c" "$D/gles_route.c" "$D/mach_trace.c" "$D/unwfix.c" "$D/machofix.c" "$D/a64_all.c" "$D/a64_eh.c" "$D/vararg.c" \
+   "$D/compat_roundeven.c" \
+   "$D/host_doors.c" "$D/cb_host.c" "$D/tlv.c" "$D/sig_door.c" "$D/gss_abi.c" "$D/audit_abi.c" "$D/sig_guest.c" "$D/spawn_arch.c" "$D/ws_quartz.c" "$D/sl_display.c" "$D/swift_xi.c" "$D/ls_gate.c" "$D/guest_sections.c" "$D/guest_infoplist.c" "$D/cb_slots.o" "$D/swift_door.o" "$D/objc_bridge.c" "$D/closure_arena.c" "$D/swift_vlb.c" "$D/cxx_bridge.cpp" \
+   -lffi -lobjc -lc++ -framework Foundation \
+--- /dev/null
++++ b/interp/mach_trace.c
+@@ -0,0 +1,81 @@
++/* Read-only diagnostics around the guest's real Mach calls. No exception is
++   consumed, redirected or suppressed by this module. */
++#include <mach/mach.h>
++#include <mach/i386/thread_status.h>
++#include <stdio.h>
++#include <stdint.h>
++#include <string.h>
++#include <unistd.h>
++#include <errno.h>
++static void emit(const char *kind, mach_port_t port, unsigned long a, unsigned long b, kern_return_t kr) {
++    int saved = errno;
++    char text[240]; int n = snprintf(text, sizeof text, "[mach] %s port=%#x a=%#lx b=%#lx result=%d\n", kind, port, a, b, kr);
++    if (n > 0) { ssize_t ignored = write(2, text, (size_t)n < sizeof text ? (size_t)n : sizeof text - 1); (void)ignored; }
++    errno = saved;
++}
++static void threadState(mach_port_t thread, const char *phase) {
++    x86_thread_state64_t state; mach_msg_type_number_t n = x86_THREAD_STATE64_COUNT;
++    kern_return_t result = thread_get_state(thread, x86_THREAD_STATE64, (thread_state_t)&state, &n);
++    if (result == KERN_SUCCESS) emit(phase, thread, state.__rip, state.__rsp, result);
++    else emit(phase, thread, 0, 0, result);
++}
++static void received(mach_msg_header_t *msg, mach_msg_size_t capacity) {
++    if (!msg || capacity < sizeof *msg || msg->msgh_size > capacity) return;
++    if ((msg->msgh_id == 2405 || msg->msgh_id == 2401) && msg->msgh_size >= 76 && (msg->msgh_bits & MACH_MSGH_BITS_COMPLEX)) {
++        unsigned char *p = (unsigned char *)msg;
++        uint32_t descriptors, thread, exception, count;
++        memcpy(&descriptors, p + 24, 4); if (descriptors != 2) return;
++        memcpy(&thread, p + 28, 4); memcpy(&exception, p + 60, 4); memcpy(&count, p + 64, 4);
++        uint64_t code0 = 0, code1 = 0;
++        if (msg->msgh_id == 2405 && count >= 2 && msg->msgh_size >= 84) {
++            memcpy(&code0, p + 68, 8); memcpy(&code1, p + 76, 8);
++        } else if (msg->msgh_id == 2401 && count >= 2) {
++            uint32_t a, b; memcpy(&a, p + 68, 4); memcpy(&b, p + 72, 4); code0 = a; code1 = b;
++        }
++        emit("exception-type/codes", thread, exception, count, 0);
++        emit("exception-code/address", thread, (unsigned long)code0, (unsigned long)code1, 0);
++        threadState(thread, "exception-thread-rip/rsp");
++    }
++}
++static kern_return_t setTask(task_t task, exception_mask_t mask, mach_port_t port, exception_behavior_t behavior, thread_state_flavor_t flavor) {
++    kern_return_t kr = task_set_exception_ports(task, mask, port, behavior, flavor);
++    emit("task-exception-mask/handler", task, mask, port, kr); emit("task-exception-behavior/flavor", task, behavior, flavor, kr); return kr;
++}
++static kern_return_t setThread(thread_act_t thread, exception_mask_t mask, mach_port_t port, exception_behavior_t behavior, thread_state_flavor_t flavor) {
++    kern_return_t kr = thread_set_exception_ports(thread, mask, port, behavior, flavor);
++    emit("thread-exception-mask/handler", thread, mask, port, kr); emit("thread-exception-behavior/flavor", thread, behavior, flavor, kr); return kr;
++}
++static kern_return_t swapTask(task_t task, exception_mask_t mask, mach_port_t port, exception_behavior_t behavior, thread_state_flavor_t flavor,
++        exception_mask_array_t oldMasks, mach_msg_type_number_t *count, exception_handler_array_t oldPorts, exception_behavior_array_t oldBehavior, exception_flavor_array_t oldFlavor) {
++    kern_return_t kr = task_swap_exception_ports(task, mask, port, behavior, flavor, oldMasks, count, oldPorts, oldBehavior, oldFlavor);
++    emit("task-swap-exception-mask/handler", task, mask, port, kr); emit("task-swap-behavior/flavor", task, behavior, flavor, kr); return kr;
++}
++static kern_return_t suspendThread(thread_act_t thread) {
++    threadState(thread, "thread-suspend-rip/rsp"); kern_return_t kr = thread_suspend(thread);
++    emit("thread-suspend", thread, 0, 0, kr); return kr;
++}
++static kern_return_t suspendTask(task_t task) {
++    emit("task-suspend-request", task, 0, 0, 0); kern_return_t kr = task_suspend(task);
++    emit("task-suspend-result", task, 0, 0, kr); return kr;
++}
++static mach_msg_return_t message(mach_msg_header_t *msg, mach_msg_option_t options, mach_msg_size_t sendSize,
++        mach_msg_size_t receiveSize, mach_port_name_t receiveName, mach_msg_timeout_t timeout, mach_port_name_t notify) {
++    mach_msg_return_t kr = mach_msg(msg, options, sendSize, receiveSize, receiveName, timeout, notify);
++    if (kr == MACH_MSG_SUCCESS && (options & MACH_RCV_MSG)) received(msg, receiveSize); return kr;
++}
++static mach_msg_return_t overwrite(mach_msg_header_t *msg, mach_msg_option_t options, mach_msg_size_t sendSize,
++        mach_msg_size_t receiveSize, mach_port_name_t receiveName, mach_msg_timeout_t timeout, mach_port_name_t notify,
++        mach_msg_header_t *receiveMsg, mach_msg_size_t limit) {
++    mach_msg_return_t kr = mach_msg_overwrite(msg, options, sendSize, receiveSize, receiveName, timeout, notify, receiveMsg, limit);
++    if (kr == MACH_MSG_SUCCESS && (options & MACH_RCV_MSG)) received(receiveMsg ? receiveMsg : msg, receiveSize); return kr;
++}
++void *a2x_mach_trace_wrapper(const char *name) {
++    if (!A2X_DBGENV("ARM2X86_TRACE_MACH")) return NULL;
++    static const struct { const char *name; void *function; } table[] = {
++        {"task_set_exception_ports", setTask}, {"thread_set_exception_ports", setThread},
++        {"task_swap_exception_ports", swapTask}, {"thread_suspend", suspendThread},
++        {"task_suspend", suspendTask}, {"mach_msg", message}, {"mach_msg_overwrite", overwrite}
++    };
++    for (unsigned i = 0; i < sizeof table / sizeof table[0]; i++) if (!strcmp(name, table[i].name)) return table[i].function;
++    return NULL;
++}

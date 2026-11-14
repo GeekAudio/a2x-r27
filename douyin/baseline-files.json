@@ -1,0 +1,11 @@
+{
+  "source_identity": "r27 51e82230",
+  "files": {
+    "interp/host.c": "77a707a7a78c0fc8b029c9e82c11f07b7a3633775edee1ea1a2024fd2de15ba1",
+    "interp/objc_bridge.c": "9f5520218e51a4329a10b24464c80c8b43b6e788aac1d5df15376a6deb0562d6",
+    "interp/mkhost.sh": "779348a2996249435e2623021350fdbe979125582c77959562c543ea0eb5bff6",
+    "interp/mksigtable.py": "6e62c19a23be72f1bfb5e561a579fba9fcbefeafc22b8b8b1597d43a1993ce1c",
+    "interp/sig_door.c": "000fe990e51843085d6e2d54c7e265126e5c21bf3c5f684b091aae9b036ca74a",
+    "sigdb.json": "21f7e583a2767038eaf911b28cc192cec212b4b35948cde9926bfb752ebf9355"
+  }
+}

@@ -1,0 +1,61 @@
+[stage] start                    image -1 index 0 
+[stage] load-executable          image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+[host] $WORKSPACE/tests/tlv-load-arm64 is PLATFORM_MACCATALYST — its dependencies live under /System/iOSSupport and this host's own platform is macOS, so dyld may refuse them; read the dlopen failures and the missing-import list below before anything else
+[stage] scan-dependencies        image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+[stage] dlopen-system-framework  image 0 index 14 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+[stage] dlopen-system-framework  image 0 index 15 /usr/lib/libobjc.A.dylib
+[stage] dlopen-system-framework  image 0 index 16 /usr/lib/libSystem.B.dylib
+[stage] sort-function-starts     image -1 index 3 
+[stage] apply-fixups             image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+[stage] audit-objc-sections      image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+[stage] register-selectors       image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+[stage] register-objc-classes    image 0 index 0 $WORKSPACE/tests/tlv-load-arm64
+FATAL: SIGABRT
+a2x-stop: build a2x r27 51e82230 C ABI Block arguments with Mach diagnostics macos 26B123 pid 95697
+a2x-stop: program $WORKSPACE/tests/tlv-load-arm64
+a2x-stop: signal SIGABRT fault 0x7ff8136447f6
+a2x-stop: guest pc tlv-load-arm64+0x9bc lr tlv-load-arm64+0x9c0
+a2x-stop: frame 0 native libsystem_kernel.dylib+0x77f6 __pthread_kill+0xa
+a2x-stop: frame 1 native libsystem_c.dylib+0x813f8 abort+0x7e
+a2x-stop: frame 2 native libsystem_c.dylib+0x8156d __stack_chk_fail+0x0
+a2x-stop: frame 3 native libdyld.dylib+0x1b1a9 _tlv_bootstrap_error+0x12
+a2x-stop: frame 4 guest 0xdead5a2cbeef
+a2x-stop: end
+
+[host] SIGABRT at guest pc 0x1000009bc (insn 0xd63f0100), faulting address 0x7ff8136447f6 | pid 95697 $WORKSPACE/tests/tlv-load-arm64 | pc in $WORKSPACE/tests/tlv-load-arm64+0x9bc
+[host]   guest lr 0x1000009c0 fp 0x180980ff0 sp 0x180980ff0 x0 0x1000080e8 x1 0x7ff831952bd5 x2 0 x8 0x7ff81356f3d0 x19 0 x20 0 x21 0
+[host]   native rip 00007ff8136447f6 (__pthread_kill in /usr/lib/system/libsystem_kernel.dylib)  rsp 00007ff7bfefac48
+[host]   exc trapno 133 err 0x2000148 faultvaddr 0x0 si_code 0
+[host]   [rsp]=0x7ff813682a9b rip_is_fstart=0 rip_in_text=0
+[host]   frame0 0x7ff813682a9b pthread_kill+0x103 (/usr/lib/system/libsystem_pthread.dylib)
+[host]   frame1 0x7ff81371c3f8 abort+0x7e (/usr/lib/system/libsystem_c.dylib)
+[host]   frame2 0x7ff81371c56d __stack_chk_fail+0x0 (/usr/lib/system/libsystem_c.dylib)
+[host]   frame3 0x7ff8135871a9 _tlv_bootstrap_error+0x12 (/usr/lib/system/libdyld.dylib)
+[host]   frame4 0x40025fd44 __arm2x86_interp_native+0x2c4 ($WORKSPACE/candidate/a2xhost-cat-blocks)
+[host]   rax 0 rbx 6 rbp 7ff7bfefac70 r8 7ff853418510 r9 0 r10 7ff8536e4f80 r11 246 r15 16 rflags 246
+[host]   stack[0] 0x7ff813682a9b pthread_kill+0x103 (/usr/lib/system/libsystem_pthread.dylib)
+[host]   stack[6] 0x7ff81371c3f8 abort+0x7e (/usr/lib/system/libsystem_c.dylib)
+[host]   stack[14] 0x7ff81371c56d __stack_chk_fail+0x0 (/usr/lib/system/libsystem_c.dylib)
+[host]   stack[21] 0x7ffe2e648000 __dso_handle+0x0 (/usr/lib/system/libunwind.dylib)
+[host]   stack[28] 0x7ffe96ec8800 __crashreporter_info__+0x41fcc738 (/usr/lib/libSystem.B.dylib)
+[host]   stack[34] 0x40033af10 a2x_stk_site+0x0 ($WORKSPACE/candidate/a2xhost-cat-blocks)
+[host]   stack[36] 0x400002b58 __arm2x86_stack_args_n+0x68 ($WORKSPACE/candidate/a2xhost-cat-blocks)
+[host]   stack[44] 0x7ff8135871a9 _tlv_bootstrap_error+0x12 (/usr/lib/system/libdyld.dylib)
+[host]   stack[46] 0x40025fd44 __arm2x86_interp_native+0x2c4 ($WORKSPACE/candidate/a2xhost-cat-blocks)
+[host]   stack[76] 0x1000080e8 a2x_rsv+0x80e8 ($WORKSPACE/candidate/a2xhost-cat-blocks)
+[host]   stack[84] 0x7ff81356f3d0 _tlv_bootstrap+0x0 (/usr/lib/system/libdyld.dylib)
+[host]   type report: scanned 600 read 92 named 0
+[host]   bytes@rip 73 08 48 89 c7 e9 b1 9a
+[host]   rdi 0000000000000103 rsi 0000000000000006 rdx 0000000000000000 rcx 00007ff7bfefac48 r12 0000000000000000 r13 0000000000000000 r14 0000000000000103
+[host] load stage: register-objc-classes  image 0  index 0  $WORKSPACE/tests/tlv-load-arm64
+[host]   image 0 is $WORKSPACE/tests/tlv-load-arm64
+[host] faulting thread 0x7ff853414680; the stage was published by thread 0x7ff853414680
+  x0  00000001000080e8  x1  00007ff831952bd5  x2  0000000000000000  x3  0000000000000000
+  x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+  x8  00007ff81356f3d0  x9  0000000000000000  x10 0000000000000000  x11 0000000000000000
+  x12 0000000000000000  x13 0000000000000000  x14 0000000000000000  x15 0000000000000000
+  x16 0000000000000000  x17 0000000000000000  x18 0000000000000000  x19 0000000000000000
+  x20 0000000000000000  x21 0000000000000000  x22 0000000000000000  x23 0000000000000000
+  x24 0000000000000000  x25 0000000000000000  x26 0000000000000000  x27 0000000000000000
+  sp 0000000180980ff0  lr 00000001000009c0
+  lr  -> a2x_rsv

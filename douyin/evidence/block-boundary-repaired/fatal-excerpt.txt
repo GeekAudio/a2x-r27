@@ -1,0 +1,77 @@
+5244: objc[91845]: Class _TtC7LarkSSO20SSOWebViewController is implemented in both ?? (0x13b091da8) and ?? (0x13b091da8). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+5245: [sigdoor] dispatch_queue_attr_make_with_qos_class: sigdb cannot type one of its arguments, so this call goes through the fixed-shape door. A by-value struct or long double there is placed WRONG (a return over 16 bytes wants x8 on arm64 and rdi on x86, which shifts every integer argument by one).
+5246: [mach] task-swap-exception-mask/handler port=0x203 a=0x106e b=0x400b result=0
+5247: [mach] task-swap-behavior/flavor port=0x203 a=0xffffffff80000001 b=0x5 result=0
+5248: [mach] thread-suspend-rip/rsp port=0x5423 a=0x7ff81363db42 b=0x70000e9c86b8 result=0
+5249: [mach] exception-type/codes port=0x103 a=0x1 b=0x2 result=0
+5250: [mach] exception-code/address port=0x103 a=0x2 b=0x1144f8348 result=0
+5251: [mach] exception-thread-rip/rsp port=0x103 a=0x1144f8348 b=0x7ff7bfef3e08 result=0
+5252: [mach] thread-suspend port=0x5423 a=0 b=0 result=0
+5253: [mach] thread-suspend-rip/rsp port=0x103 a=0x1144f8348 b=0x7ff7bfef3e08 result=0
+5254: [mach] thread-suspend port=0x103 a=0 b=0 result=0
+5255: [mach] thread-suspend-rip/rsp port=0x1b03 a=0x7ff81363f2aa b=0x70000e6b8fa8 result=0
+5256: [mach] thread-suspend port=0x1b03 a=0 b=0 result=0
+5257: [mach] thread-suspend-rip/rsp port=0x3f0b a=0x7ff81363f2aa b=0x70000e73bfa8 result=0
+5258: [mach] thread-suspend port=0x3f0b a=0 b=0 result=0
+5259: [mach] thread-suspend-rip/rsp port=0x2f03 a=0x40023d9f6 b=0x70000e7ab420 result=0
+5260: [mach] thread-suspend port=0x2f03 a=0 b=0 result=0
+5261: [mach] thread-suspend-rip/rsp port=0x3303 a=0x7ff81363f2aa b=0x70000e841b18 result=0
+5262: [mach] thread-suspend port=0x3303 a=0 b=0 result=0
+5263: [mach] thread-suspend-rip/rsp port=0x3003 a=0x7ff81363f2aa b=0x70000e8c4b28 result=0
+5264: [mach] thread-suspend port=0x3003 a=0 b=0 result=0
+5265: [mach] task-exception-mask/handler port=0x203 a=0x106e b=0 result=0
+5266: [mach] task-exception-behavior/flavor port=0x203 a=0 b=0 result=0
+5267: [mach] thread-suspend-rip/rsp port=0x5423 a=0x7ff8136405ee b=0x70000e9c9e68 result=0
+5268: [mach] thread-suspend port=0x5423 a=0 b=0 result=0
+5269: objc_bridge: native lookup of Swift class AWEWidgetServiceImpl -> realized on demand (0x13ad67f20)
+5270: FATAL: SIGABRT
+5271: a2x-stop: build a2x r27 51e82230 C ABI Block arguments with Mach diagnostics macos 26B123 pid 91845
+5272: a2x-stop: program $WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme
+5273: a2x-stop: signal SIGABRT fault 0x7ff8136447f6
+5274: a2x-stop: guest pc AwemeCore+0x12c9a65c lr AwemeCore+0x12c9a4a8
+5275: a2x-stop: frame 0 native libsystem_kernel.dylib+0x77f6 __pthread_kill+0xa
+5276: a2x-stop: frame 1 native libsystem_c.dylib+0x813f8 abort+0x7e
+5277: a2x-stop: frame 2 native libsystem_c.dylib+0x8156d __stack_chk_fail+0x0
+5278: a2x-stop: frame 3 native libdyld.dylib+0x1b1a9 _tlv_bootstrap_error+0x12
+5279: a2x-stop: frame 4 guest 0xdead5a2cbeef
+5280: a2x-stop: end
+5281: 
+5282: [host] SIGABRT at guest pc 0x113c9a65c (insn 0xd61f0120), faulting address 0x7ff8136447f6 | pid 91845 $WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme | pc in $WORKSPACE/candidate/Aweme.app/Contents/MacOS/../Frameworks/AwemeCore.framework/AwemeCore+0x12c9a65c
+5283: [host]   guest lr 0x113c9a4a8 fp 0x1c914cf90 sp 0x1c914cf40 x0 0x13c6f4b88 x1 0x40003ad30 x2 0x40003ad30 x8 0x13cd57000 x19 0 x20 0x7f82cfd0c7f0 x21 0x13cd57000
+5284: [host]   native rip 00007ff8136447f6 (__pthread_kill in /usr/lib/system/libsystem_kernel.dylib)  rsp 00007ff7bfef9628
+5285: [host]   exc trapno 133 err 0x2000148 faultvaddr 0x0 si_code 0
+5286: [host]   [rsp]=0x7ff813682a9b rip_is_fstart=0 rip_in_text=0
+5287: [host]   frame0 0x7ff813682a9b pthread_kill+0x103 (/usr/lib/system/libsystem_pthread.dylib)
+5288: [host]   frame1 0x7ff81371c3f8 abort+0x7e (/usr/lib/system/libsystem_c.dylib)
+5289: [host]   frame2 0x7ff81371c56d __stack_chk_fail+0x0 (/usr/lib/system/libsystem_c.dylib)
+5290: [host]   frame3 0x7ff8135871a9 _tlv_bootstrap_error+0x12 (/usr/lib/system/libdyld.dylib)
+5291: [host]   frame4 0x40025fd44 __arm2x86_interp_native+0x2c4 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5292: [host]   rax 0 rbx 6 rbp 7ff7bfef9650 r8 7ff853418510 r9 0 r10 7ff8536e4f80 r11 246 r15 16 rflags 246
+5293: [host]   stack[0] 0x7ff813682a9b pthread_kill+0x103 (/usr/lib/system/libsystem_pthread.dylib)
+5294: [host]   stack[6] 0x7ff81371c3f8 abort+0x7e (/usr/lib/system/libsystem_c.dylib)
+5295: [host]   stack[14] 0x7ff81371c56d __stack_chk_fail+0x0 (/usr/lib/system/libsystem_c.dylib)
+5296: [host]   stack[16] 0x40003ad30 __arm2x86_cb_slots+0x17e0 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5297: [host]   stack[17] 0x40003ad30 __arm2x86_cb_slots+0x17e0 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5298: [host]   stack[34] 0x40033af10 a2x_stk_site+0x0 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5299: [host]   stack[36] 0x400002b58 __arm2x86_stack_args_n+0x68 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5300: [host]   stack[44] 0x7ff8135871a9 _tlv_bootstrap_error+0x12 (/usr/lib/system/libdyld.dylib)
+5301: [host]   stack[46] 0x40025fd44 __arm2x86_interp_native+0x2c4 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5302: [host]   stack[69] 0x40003ad30 __arm2x86_cb_slots+0x17e0 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5303: [host]   stack[72] 0x40003ad30 __arm2x86_cb_slots+0x17e0 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5304: [host]   stack[76] 0x13c6f4b88 a2x_rsv+0x3c6f4b88 ($WORKSPACE/candidate/Aweme.app/Contents/MacOS/Aweme)
+5305: [host]   stack[84] 0x7ff81356f3d0 _tlv_bootstrap+0x0 (/usr/lib/system/libdyld.dylib)
+5306: [host]   type report: scanned 600 read 154 named 0
+5307: [host]   bytes@rip 73 08 48 89 c7 e9 b1 9a
+5308: [host]   rdi 0000000000000103 rsi 0000000000000006 rdx 0000000000000000 rcx 00007ff7bfef9628 r12 0000000000000000 r13 0000000000000000 r14 0000000000000103
+5309: [host] load stage: register-objc-classes  image 1  index 0  $WORKSPACE/candidate/Aweme.app/Contents/MacOS/../Frameworks/AwemeCore.framework/AwemeCore
+5310: [host]   image 1 is $WORKSPACE/candidate/Aweme.app/Contents/MacOS/../Frameworks/AwemeCore.framework/AwemeCore
+5311: [host] faulting thread 0x7ff853414680; the stage was published by thread 0x7ff853414680
+5312:   x0  000000013c6f4b88  x1  000000040003ad30  x2  000000040003ad30  x3  0000000000000100
+5313:   x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  0000000000000000
+5314:   x8  000000013cd57000  x9  00007ff81356f3d0  x10 0000000000000000  x11 0000000000000000
+5315:   x12 0000000000000000  x13 0000000000000000  x14 0000000000000000  x15 0000000000000000
+5316:   x16 0000000000000000  x17 0000000000000000  x18 0000000000000000  x19 0000000000000000
+5317:   x20 00007f82cfd0c7f0  x21 000000013cd57000  x22 0000000000000002  x23 0000000000000000
+5318:   x24 0000000000000000  x25 0000000000000000  x26 0000000000000000  x27 0000000000000000
+5319:   sp 00000001c914cf40  lr 0000000113c9a4a8
+5320:   lr  -> a2x_rsv

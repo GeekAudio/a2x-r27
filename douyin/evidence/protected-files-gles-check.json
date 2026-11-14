@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/usr/libexec/a2x/a2xhost-cat",
+    "baseline": "9684c8d66fc047d2d9a7f897800a47be65f4a17ba78827097457d2e2d1f82d6c",
+    "current": "9684c8d66fc047d2d9a7f897800a47be65f4a17ba78827097457d2e2d1f82d6c",
+    "unchanged": true
+  },
+  {
+    "path": "/usr/libexec/a2x/a2xhost-cat.unsigned",
+    "baseline": "5dc4cc09de59cbfa19ef283199727a8909fea39cd00710615fffab1cad2f6d7e",
+    "current": "5dc4cc09de59cbfa19ef283199727a8909fea39cd00710615fffab1cad2f6d7e",
+    "unchanged": true
+  },
+  {
+    "path": "/usr/libexec/a2x/a2xhost-mac",
+    "baseline": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "current": "078582a619b7c6da16da9d95e08ae3261a507e174042ed652baa31d05dabd8e4",
+    "unchanged": true
+  },
+  {
+    "path": "/usr/libexec/a2x/a2xpre.dylib",
+    "baseline": "611061a0a833c86a5a6b22c3c6326a277cc354f6d76f11f7d33425b9328b1f57",
+    "current": "611061a0a833c86a5a6b22c3c6326a277cc354f6d76f11f7d33425b9328b1f57",
+    "unchanged": true
+  },
+  {
+    "path": "/System/Library/LaunchAgents/com.apple.uikitsystemapp.plist",
+    "baseline": "4fd1d723077f85f3b808acd22ecf7ec3fdc68d5de3de4f567d941a79645883a8",
+    "current": "4fd1d723077f85f3b808acd22ecf7ec3fdc68d5de3de4f567d941a79645883a8",
+    "unchanged": true
+  },
+  {
+    "path": "/System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem",
+    "baseline": "a4e08b9bf165b642d5d1fa334780b61dbda3e505b94c0f510f30eba64be80909",
+    "current": "a4e08b9bf165b642d5d1fa334780b61dbda3e505b94c0f510f30eba64be80909",
+    "unchanged": true
+  },
+  {
+    "path": "/System/Library/CoreServices/UIKitSystem.app/Contents/Info.plist",
+    "baseline": "bb6b4ba6fa2df36020849d7db54dd674ee2ffb916539011a313feaa4f6ee0e71",
+    "current": "bb6b4ba6fa2df36020849d7db54dd674ee2ffb916539011a313feaa4f6ee0e71",
+    "unchanged": true
+  },
+  {
+    "path": "$DOWNLOADS/抖音-40.9.0.ipa",
+    "baseline": "e774bee3a8a1878c28152a94fc5e8165c18f996c062a115b6111a5f078e98492",
+    "current": "e774bee3a8a1878c28152a94fc5e8165c18f996c062a115b6111a5f078e98492",
+    "unchanged": true
+  }
+]

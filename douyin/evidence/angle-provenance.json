@@ -1,0 +1,27 @@
+{
+  "headers_commit": "9239c7503e1d12bd9f9d43dd9ccc5eeabcfb90bb",
+  "header_files": [
+    "LICENSE",
+    "include/EGL/egl.h",
+    "include/EGL/eglplatform.h",
+    "include/EGL/eglext.h",
+    "include/EGL/eglext_angle.h",
+    "include/KHR/khrplatform.h",
+    "include/GLES2/gl2.h",
+    "include/GLES2/gl2ext.h",
+    "include/GLES2/gl2platform.h",
+    "include/GLES3/gl3.h",
+    "include/GLES3/gl3platform.h"
+  ],
+  "backend_source": "/Applications/Discord.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries",
+  "binaries": [
+    {
+      "file": "libEGL.dylib",
+      "sha256": "a2183f993894511fdf57a2057774e21348ece7eaa1381816dccae02db72b0b18"
+    },
+    {
+      "file": "libGLESv2.dylib",
+      "sha256": "77e106d709eb6a8ecd16f4d8ac21c9622ba07881cbeb3d6f2bafe6ba124f35e7"
+    }
+  ]
+}
