@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-11-14T09:35:28.175195+00:00",
+  "pid": 40142,
+  "samples": 20,
+  "first_sample_utc": "2026-11-14T09:19:25.673880+00:00",
+  "last_sample_utc": "2026-11-14T09:34:44.413913+00:00",
+  "observation_seconds": 918.74,
+  "all_task_id_token_counts_zero": true,
+  "port_min_including_startup": 156,
+  "port_max": 331,
+  "last_ports": 306,
+  "post_startup_warning_free_min": 280,
+  "post_startup_warning_free_max": 331,
+  "samples_with_enumeration_warnings": 6,
+  "ci_exception_or_port_space_log_matches": 0,
+  "log_query_lookback_seconds": 1100,
+  "same_process_running_after_window": true,
+  "runtime_host_sha256_matches_packaging": true,
+  "acceptance": "Fresh Finder search and scope switching accepted by owner; no sustained port growth in this bounded observation window.",
+  "limits": [
+    "Live lsmp enumeration is not an exact quiescent inventory; warning counts are retained.",
+    "One-launch runtime selection, not persistent deployment.",
+    "Native mdfind query still returns zero.",
+    "No claim of all-day soak, reboot/logout stability or all Finder paths."
+  ]
+}

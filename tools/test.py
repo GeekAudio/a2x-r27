@@ -10,6 +10,12 @@ p.add_argument('--previous-search-host',type=pathlib.Path,help='six-patch v5 hos
 p.add_argument('--previous-boundary-host',type=pathlib.Path,help='seven-patch v6 negative controls for blocks and literals')
 p.add_argument('--source',type=pathlib.Path,help='patched candidate source for mixed-page unit test')
 p.add_argument('--previous-private-host',type=pathlib.Path,help='v7 negative controls for private Spotlight block imports')
+p.add_argument('--previous-cf-host',type=pathlib.Path,help='v9 negative control for nested CF callback records')
+p.add_argument('--previous-oid-host',type=pathlib.Path,help='v10 negative control for private MDStore array block')
+p.add_argument('--previous-remaining-host',type=pathlib.Path,help='v11 negative control for token blocks and bag/heap callback records')
+p.add_argument('--previous-runtime-host',type=pathlib.Path,help='v12 negative control for CF runtime class callbacks')
+p.add_argument('--previous-deallocator-host',type=pathlib.Path,help='v13 negative control for MetadataUtilities deallocator blocks')
+p.add_argument('--previous-dispatch-host',type=pathlib.Path,help='v14 negative controls for general/mapping blocks and MIG dispatch callbacks')
 p.add_argument('--repeat',type=int,default=10)
 a=p.parse_args(); out=a.output.resolve()
 if out.exists(): p.error('output must not exist')
@@ -46,10 +52,16 @@ for name in ['block-boundary','literal-boundary']:
         compile(cc+['-arch',arch,'-O1','-fblocks',tests/(name+'.c'),'-Wl,-undefined,dynamic_lookup','-o',out/(name+'-'+arch)])
 if a.source:
     compile(cc+['-arch','x86_64','-O2','-I',a.source/'interp',tests/'literal-pages.c','-o',out/'literal-pages'])
-for source,define,library in [('mds-private-blocks','NATIVE_MDS_MOCK','mds-mock'),('mds-block-boundary','NATIVE_MDS_PROBE','mds-probe')]:
+for source,define,library in [('mds-private-blocks','NATIVE_MDS_MOCK','mds-mock'),('mds-block-boundary','NATIVE_MDS_PROBE','mds-probe'),('mdstore-array-block','NATIVE_MDS_OID','mdstore-mock'),('token-blocks','NATIVE_TOKEN_MOCK','token-mock'),('md-deallocator-blocks','NATIVE_MD_DEALLOC_MOCK','md-dealloc-mock'),('mdstore-deallocator','NATIVE_MDSTORE_PROBE','mdstore-probe'),('general-mapping-blocks','NATIVE_GENERAL_MOCK','general-mock'),('mig-dispatch','NATIVE_MIG_PROBE','mig-probe')]:
     compile(cc+['-arch','x86_64','-O1','-fblocks','-dynamiclib','-D'+define,tests/(source+'.c'),'-o',out/(library+'.dylib')])
     for arch in ['x86_64','arm64']:
-        compile(cc+['-arch',arch,'-O1','-fblocks',tests/(source+'.c'),'-Wl,-undefined,dynamic_lookup','-o',out/(source+'-'+arch)])
+        compile(cc+['-arch',arch,'-O1','-fblocks',tests/(source+'.c'),*(['-framework','CoreFoundation'] if source=='mdstore-deallocator' else []),'-Wl,-undefined,dynamic_lookup','-o',out/(source+'-'+arch)])
+for arch in ['x86_64','arm64']:
+    compile(cc+['-arch',arch,'-O1',tests/'cf-callback-records.c','-framework','CoreFoundation','-Wl,-undefined,dynamic_lookup','-o',out/('cf-callbacks-'+arch)])
+for arch in ['x86_64','arm64']:
+    compile(cc+['-arch',arch,'-O1',tests/'cf-bag-heap.c','-framework','CoreFoundation','-Wl,-undefined,dynamic_lookup','-o',out/('cf-bag-heap-'+arch)])
+for arch in ['x86_64','arm64']:
+    compile(cc+['-arch',arch,'-O1',tests/'cf-runtime-class.c','-framework','CoreFoundation','-Wl,-undefined,dynamic_lookup','-o',out/('cf-runtime-class-'+arch)])
 swift=tests/'swift-async'
 for arch in ['x86_64','arm64']:
     obj=out/('ProbeNode.'+arch+'.o')
@@ -90,6 +102,37 @@ for source,library in [('mds-private-blocks','mds-mock'),('mds-block-boundary','
         run('previous-'+source,out/(source+'-arm64'),a.previous_private_host,expected=1,extra=extra,signature=b'faults==0')
     run('patched-'+source,out/(source+'-arm64'),a.host,extra=extra)
 
+oid_env={'DYLD_INSERT_LIBRARIES':str(out/'mdstore-mock.dylib')}
+run('native-mdstore-array-block',out/'mdstore-array-block-x86_64',extra=oid_env)
+if a.previous_oid_host:
+    run('previous-mdstore-array-block',out/'mdstore-array-block-arm64',a.previous_oid_host,expected=1,extra=oid_env,signature=b'faults==0')
+run('patched-mdstore-array-block',out/'mdstore-array-block-arm64',a.host,extra=oid_env)
+for name,lib in [('token-blocks','token-mock'),('cf-bag-heap','block-fault-probe')]:
+    extra={'DYLD_INSERT_LIBRARIES':str(out/(lib+'.dylib'))}
+    run('native-'+name,out/(name+'-x86_64'),extra=extra)
+    if a.previous_remaining_host:
+        run('previous-'+name,out/(name+'-arm64'),a.previous_remaining_host,expected=1,extra=extra,signature=b'faults==0')
+    run('patched-'+name,out/(name+'-arm64'),a.host,extra=extra)
+run('native-cf-runtime-class',out/'cf-runtime-class-x86_64',extra=boundary_env)
+if a.previous_runtime_host:
+    run('previous-cf-runtime-class',out/'cf-runtime-class-arm64',a.previous_runtime_host,expected=1,extra=boundary_env,signature=b'faults==0')
+run('patched-cf-runtime-class',out/'cf-runtime-class-arm64',a.host,extra=boundary_env)
+for name,lib in [('md-deallocator-blocks','md-dealloc-mock'),('mdstore-deallocator','mdstore-probe')]:
+    extra={'DYLD_INSERT_LIBRARIES':str(out/(lib+'.dylib'))}
+    run('native-'+name,out/(name+'-x86_64'),extra=extra)
+    if a.previous_deallocator_host:
+        run('previous-'+name,out/(name+'-arm64'),a.previous_deallocator_host,expected=1,extra=extra,signature=b'faults==0')
+    run('patched-'+name,out/(name+'-arm64'),a.host,extra=extra)
+for name,lib in [('general-mapping-blocks','general-mock'),('mig-dispatch','mig-probe')]:
+    extra={'DYLD_INSERT_LIBRARIES':str(out/(lib+'.dylib'))}
+    run('native-'+name,out/(name+'-x86_64'),extra=extra)
+    if a.previous_dispatch_host:
+        run('previous-'+name,out/(name+'-arm64'),a.previous_dispatch_host,expected=1,extra=extra,signature=b'faults==0')
+    run('patched-'+name,out/(name+'-arm64'),a.host,extra=extra)
+run('native-cf-callbacks',out/'cf-callbacks-x86_64',extra=boundary_env)
+if a.previous_cf_host:
+    run('previous-cf-callbacks',out/'cf-callbacks-arm64',a.previous_cf_host,expected=1,extra=boundary_env,signature=b'faults==0')
+run('patched-cf-callbacks',out/'cf-callbacks-arm64',a.host,extra=boundary_env)
 semantic_env={'DYLD_INSERT_LIBRARIES':str(out/'semantic-native.dylib')}
 path_filter_env={'DYLD_INSERT_LIBRARIES':str(out/'path-filter-native.dylib')}
 if a.previous_search_host:

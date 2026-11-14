@@ -1,0 +1,2 @@
+General/mapping blocks: general=40 mappings=80 recoverable_faults=0
+PASS: general and mapping block boundaries, full-width arguments, signed result and deferred ownership

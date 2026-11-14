@@ -1,0 +1,2 @@
+Metadata deallocators: releases=160 recoverable_faults=0
+PASS: four deallocator imports, count widths, pointer results and deferred lifetimes

@@ -1,0 +1,21 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -211,6 +211,18 @@
+ sig.setdefault('token_after', dict(argc=3, args='iii', sizes=[8]*3,
+     ret='void', cret='void', ctypes=['long long','void *','void *'],
+     va=0, fnp=[], blk=[2]))
++
++# MetadataUtilities stores these deallocator blocks for later native release.
++# The three byte/OID entry points truncate the count through EDX; the container
++# entry preserves RDX's full width. All return the created object pointer.
++for name, width in [
++    ('_MDPlistBytesCreateTrustedWithDeallocator', 4),
++    ('_MDPlistBytesCreateWithDeallocator', 4),
++    ('_MDStoreOIDArrayCreateWithDeallocator', 4),
++    ('_MDPlistContainerCreateWithBytesAndDeallocator', 8),
++]:
++    sig.setdefault(name, dict(argc=4, args='iiii', sizes=[8,8,width,8],
++        ret='i64', cret='void *', ctypes=['void *']*4, va=0, fnp=[], blk=[3]))
+ 
+ # ⛔ EVERY FIELD THE DOOR READS IS CHECKED BY NAME. sigdb.py could rename one and this would otherwise emit a
+ #    table of zeros: argc 0, no sizes, every entry "typed" and every argument read from the wrong place.

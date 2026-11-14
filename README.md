@@ -1,27 +1,44 @@
 # A2X r27 Finder fixes — private maintainer review
 
-Ten focused source patches for the private devkit interpreter whose ordered
+Eighteen focused source patches for the private devkit interpreter whose ordered
 source identity is **r27 51e82230**, tested on **macOS 27.2, 26B123, Intel**.
 They fix observed ABI/lifetime failures while running the original Apple arm64e
 Finder and Spotlight mds guests. No Apple executable or framework is included or changed by this
 package. The devkit, compiler, SDK, entitlements and generated hosts are excluded.
 
+This Finder handoff is at the repository root; its files are covered by the
+root `SHA256SUMS`. The parallel [Xcode handoff](xcode/README.md) has its own
+build, acceptance status and `xcode/SHA256SUMS`. This Finder regression run
+does not validate a combined Finder/Xcode runtime.
+
 **Provenance:** these changes, tests and notes were developed with Codex AI
 assistance. The owner performed the Time Machine Cancel test. This is a private
 review handoff, not an assertion of maintainer acceptance or a public PR.
 
-**Current review status, 2026-11-14:** the owner confirmed Finder search is
-working after the ten-patch v9 build. Accessibility inspection independently
-observed the owner's `qq` search in Downloads with two actual file results.
-The full source suite passed **40 expected outcomes**, including 6,000 Swift
-async checks and specific failing controls for the new callback boundaries.
+**Current acceptance, 2026-11-14:** the eighteen-patch v15 build
+passed **67 expected outcomes**, including 6,000 Swift async checks and
+specific failing controls for the repaired callback boundaries. The owner
+confirmed fresh Finder searches and scope switching returned actual files
+without crashing on v15; accessibility also observed two real file results.
+The same production v15 mds process completed a **15 minute 19 second**
+observation window: **20 samples, zero TASK_ID_TOKEN ports throughout**, and
+no matching native callback-exception records. Total ports fluctuated rather
+than continuously increasing (last sample 306). See
+[current acceptance](evidence/search-status.md) and
+[callback evidence](evidence/callback-boundaries.md). Earlier v9-v13 port
+failures are retained as historical evidence, not presented as passing runs.
 
-**Known critical open issue:** mds identity-token ports still grow: 1,640 at
-08:10:59 UTC, 124,286 one minute later, and 131,991 at 08:13:01. This is a
-maintainer-review candidate, **not a stable release**. Native CLI queries also
-still returned zero in this trial. No index reset, Apple Finder/system-file
-change or security-setting change was made. See [current acceptance](evidence/search-status.md)
-and [callback evidence](evidence/callback-boundaries.md).
+This is a bounded maintainer-review acceptance, not an all-day/reboot soak.
+The mds candidate was selected for one launch, not persistently installed.
+The separate native mdfind query still returned zero; that discrepancy remains
+open and is not described as solved by the successful Finder UI test.
+
+The repository contains only patches, test/build sources, input hashes and
+sanitized evidence. **Do not upload the base devkit.** The maintainer supplies
+their original r27 51e82230 devkit, native compiler and SDK locally. The build
+helper rejects mismatched source inputs. No generated host, Apple binary,
+framework dump, SDK, entitlement file or personal diagnostic capture is needed
+in Git. The author can apply the numbered patches to their own source tree.
 
 ## Patch series
 
@@ -37,6 +54,14 @@ and [callback evidence](evidence/callback-boundaries.md).
 | 0008 | Carry declared C block parameter indices into the generated signature table and prepare their invoke/copy/dispose callbacks before native calls. |
 | 0009 | Read sealed-code literals through their current alias, selecting each page separately while preserving real store destinations. |
 | 0010 | Add measured block declarations for 15 private Spotlight queue/timer imports, including both timer callbacks, the seventh stack argument and pointer results. |
+| 0011 | Bridge nested CFAllocator/Array/Set/Dictionary callback records while preserving native copy and ownership semantics. |
+| 0012 | Declare the fourth-argument MDStoreOIDArrayApplyBlock visitor and its five callback arguments. |
+| 0013 | Prepare blocks for eleven token queue imports, preserving distinct argument widths and status/void results. |
+| 0014 | Bridge CFBag and CFBinaryHeap callback/context records with native value ownership and ordering unchanged. |
+| 0015 | Prepare callbacks in retained CF runtime class records, preserving record identity and optional versioned fields. |
+| 0016 | Declare four MetadataUtilities deallocator block imports so delayed native destruction calls the guest through a bridge. |
+| 0017 | Prepare mdsObjectGeneralBlock and both fakelink mapping visitor blocks before native entry. |
+| 0018 | Prepare registered MIG server/stub callbacks and declared function-pointer results; preserve native message dispatch policy and table identity. |
 
 The standalone launcher packaging helper separately preserves the existing
 Finder Info.plist dictionary and A2X route identity. This corrects our experimental
@@ -86,15 +111,21 @@ python3 tools/build.py \
   --ld-dir /Library/Developer/CommandLineTools/usr/bin
 ```
 
-Build the negative control into a different fresh directory with `--baseline`.
+Build the unchanged negative control into a different fresh directory with
+`--baseline`. To reproduce a historical prefix, add `--through-patch N` (for
+example, 16 reproduces v14 before the general/mapping and MIG repairs). This
+uses the same verified input and builds a complete host; it does not require
+checking in old binaries or the devkit.
 This host is the **macOS** flavor; Catalyst builds have not been validated.
 
 Measured toolchain: native Clang 21 from the official Swift 6.4.2 release,
 LLVM llc 22.1.8, macOS 27.2 SDK and CLT linker. The full unchanged source build
 reproduces the original failures. This is not a byte-identical reconstruction
-of the shipped compiler-22 host. Rebuilding the patched source independently
+of the shipped compiler-22 host. An earlier independent five-patch reconstruction
 produced identical contents in every file-backed Mach-O section; overall signed
-file hashes differ with the executable/signing identity.
+file hashes differed with executable/signing identity. v15 has its own recorded
+build and complete regression results; the prefix-16 reconstruction separately
+validates the new historical-control build option.
 
 ## Run the regression suite
 
@@ -106,6 +137,12 @@ python3 tools/test.py \
   --previous-search-host /path/to/six-patch-v5/a2xhost-mac \
   --previous-boundary-host /path/to/seven-patch-v6/a2xhost-mac \
   --previous-private-host /path/to/nine-patch-v7/a2xhost-mac \
+  --previous-cf-host /path/to/ten-patch-v9/a2xhost-mac \
+  --previous-oid-host /path/to/eleven-patch-v10/a2xhost-mac \
+  --previous-remaining-host /path/to/twelve-patch-v11/a2xhost-mac \
+  --previous-runtime-host /path/to/fourteen-patch-v12/a2xhost-mac \
+  --previous-deallocator-host /path/to/fifteen-patch-v13/a2xhost-mac \
+  --previous-dispatch-host /path/to/sixteen-patch-v14/a2xhost-mac \
   --source /path/to/fresh-build/source/src/interpreter/candidate \
   --clang /path/to/native-tools/clang \
   --swiftc /path/to/official-swift-6.4.2/usr/bin/swiftc \
@@ -114,10 +151,14 @@ python3 tools/test.py \
   --output /path/to/fresh-test-output --repeat 10
 ```
 
-The suite builds its own guests and three native mock callees. It runs native Swift
-as a control, requires the specific baseline failures, and checks the repaired
-host. These mocks isolate the query and path-filter ABIs; actual Time Machine behavior is a
-separate Finder acceptance check. Output and exit codes are saved individually.
+The suite builds its own guests, ABI mocks and real-framework controls. It
+requires native success, specific failures on the supplied older hosts, and
+success on the repaired host. All `--previous-*` options and `--baseline-host`
+are optional, but supplying them reproduces the full 67-outcome run. Their
+patch counts are shown in the example; use `--through-patch` to rebuild each.
+The MIG test calls the real native dispatcher on local test buffers and sends
+no Mach messages. Actual Finder and Time Machine behavior remain separate
+acceptance checks. Output and exit codes are saved individually.
 
 `--previous-host` is optional and specifically verifies that the five-patch v4
 candidate still fails the new semantic-query regression. The semantic mock
@@ -129,6 +170,30 @@ control for the path-filter callback. That mock checks 200 guest callbacks,
 two contexts, all result fields, destination guards, native callback passthrough,
 and 201 retain/release lifetimes. It does not claim to test index policy.
 
+Eighteen-patch v15: **67 expected outcomes passed**, including all prior
+controls, real CF collections/runtime class ownership, real MetadataUtilities
+deallocators, general/mapping blocks, and the real native MIG dispatcher.
+The newest v14 negative controls recover 360/250 faults respectively; v15
+recovers zero with identical callback results. See `evidence/search-v15/`.
+These tests establish the repaired boundaries; live port measurements are
+reported separately and are not inferred from test success.
+
+For a deployed test process, `tools/observe-ports.py` collects a bounded,
+read-only series using Apple's `lsmp`. Run it with a native Python and the
+inspection privileges needed for that PID (root for mds). It never restarts,
+installs or modifies the target:
+
+```sh
+sudo /path/to/native/python3 tools/observe-ports.py \
+  --pid MDS_PID --samples 13 --interval 60 --output /path/to/new-port-series.json
+```
+
+Submit fresh Finder queries and change scope during the same process lifetime.
+Check both total ports and TASK_ID_TOKEN ports; a process exit invalidates the
+run. Startup connection growth is distinct from sustained token accumulation.
+Transient enumeration warnings are recorded, not silently discarded. The
+local output includes the command path, so sanitize it before sharing.
+
 Ten-patch v9 rerun: **40 expected outcomes passed**, including public block
 and literal controls, 528 mixed-page checks, 340 private mock callback lifetimes,
 a direct real Spotlight mds_execute_block control, and all prior tests. The
@@ -137,7 +202,7 @@ callback completeness. Results are in `evidence/search-v9/`.
 
 Seven-patch v6 rerun: **27 expected outcomes passed**, including the new native
 control, baseline/v5 callback failures, repaired callback test and 6,000 Swift
-async checks. See `evidence/search-v6/`. Live search acceptance remains open.
+async checks. See `evidence/search-v6/`. Live acceptance was still open at that stage.
 
 Six-patch v5 rerun: **23 expected outcomes passed**, including the native
 semantic control, specific failures on both baseline and v4, 200 repaired
@@ -152,6 +217,10 @@ and zero metadata-layout/identity mismatches. An independently rebuilt host also
 passed the 600-check async test. See `evidence/` for sanitized records.
 
 ## Original Finder acceptance
+
+The following is the earlier five-patch Finder-host trial. The v15 backend
+trial and its retained Finder launcher are described separately in the current
+acceptance record; these are not claimed to be the same process or deployment.
 
 The source-built host ran the verified original arm64e guest from the existing
 Golden Gate backup. Guest SHA-256:

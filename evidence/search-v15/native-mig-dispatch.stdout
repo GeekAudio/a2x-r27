@@ -1,0 +1,2 @@
+MIG dispatch: direct=50 fallback=50 server=150 recoverable_faults=0
+PASS: native MIG dispatcher, direct and returned callbacks, NULL/native results, unchanged table policy and identity

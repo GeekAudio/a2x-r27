@@ -1,0 +1,85 @@
+{
+  "pid": 40142,
+  "process_identity": "Sat Nov 14 01:19:00 2026     <WORKSPACE>/finder-malloc-r27/search-source-v15/a2xhost-mds /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+  "interval_seconds": 60,
+  "samples": [
+    {
+      "utc": "2026-11-14T09:19:25.673880+00:00",
+      "ports": 156,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:20:25.775681+00:00",
+      "ports": 303,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:21:25.901398+00:00",
+      "ports": 312,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:22:25.998588+00:00",
+      "ports": 324,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 6
+    },
+    {
+      "utc": "2026-11-14T09:23:26.091498+00:00",
+      "ports": 331,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:24:26.236228+00:00",
+      "ports": 313,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:25:26.324286+00:00",
+      "ports": 320,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:26:26.418464+00:00",
+      "ports": 319,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:27:26.504087+00:00",
+      "ports": 324,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:28:26.602435+00:00",
+      "ports": 311,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:29:26.715661+00:00",
+      "ports": 258,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 69
+    },
+    {
+      "utc": "2026-11-14T09:30:27.158819+00:00",
+      "ports": 253,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 57
+    },
+    {
+      "utc": "2026-11-14T09:31:27.434447+00:00",
+      "ports": 281,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    }
+  ]
+}

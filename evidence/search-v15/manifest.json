@@ -1,0 +1,19 @@
+{
+  "host_sha256": "22de5cbc8bc15d0454b7f8b2efe4bb6d1d7168e6979fb7ee2b6ad34624fa6f59",
+  "swift_async_checks": 6000,
+  "runs": 67,
+  "all_passed": true,
+  "generated_guests": {
+    "function-return": "af8335b2e8bc8774b0760814ba28a1b907c70b26e6881f43882f3c1c9a912d25",
+    "semantic-query": "5f315b1bb83709abb396ec65145aba95eec3097ac1e95f8ad10c5e1de03ebd60",
+    "taskgroup-x86_64": "3fd3499b781fe9e23c0684db75721b2031689b527ab82894d84eb6fa23e6afdd",
+    "function-lifetime": "56d612f4fbcffa4865b51b180c68c56af6577e16d19a83fa795d95ea100957bd",
+    "metadata-layout": "0e55d47edc5695194dd0a3eff8eb23d184f01f4e7f926d232d2ada599284552d",
+    "destructor-lifetime": "a514acc3a914a2934d3bb572c9f772610097fba7b9f73363563fd3b0420f3424",
+    "taskgroup-arm64": "c900194b114db1bae93ff62184876eb4a8d99a79ed452118bba02478d4a9541e",
+    "node-query": "36765205dd55099ec17e6ac5609e86a6483f37e001fe36ebdf6dd88f5f26bcdc",
+    "path-filter": "04bd881c89bac6f54c3a8c2bddd3ccfde2fa09bae1465f3b4612f43cadaa6c08",
+    "semantic-query-native": "4d934076b00632d23aa679dac5bc2768bdee8362af5e4422fdef95ba57fc5d17",
+    "path-filter-native": "dabd313d2fbd8f915a15801b10915d3fa5357bad56bd488d1c8d88d2b533fef6"
+  }
+}

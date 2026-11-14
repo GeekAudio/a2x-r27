@@ -1,8 +1,72 @@
-# Finder search: fixed caller boundary, unresolved backend
+# Finder search and mds callback acceptance
 
 Measured on macOS 27.2 / 26B123, Intel, r27 source identity 51e82230.
 
-## Latest live trial: v9, November 14
+## Latest source build: v15, November 14
+
+All eighteen patches rebuilt from verified r27 51e82230 source. The complete
+suite passed 67 expected outcomes, including 6,000 Swift async checks. Native
+controls pass, designated older hosts fail at the expected boundary, and v15
+passes with zero recovered faults in each callback fixture. The new
+`--through-patch 16` build option was also exercised from fresh inputs; it
+reproduced 360 general/mapping faults and 250 MIG dispatch faults independently
+of the previously saved v14 executable. Sanitized records are in `search-v15/`.
+
+The owner explicitly confirmed fresh search results without a crash on v10
+and v13. At 09:19:00 UTC the production v15 mds host (no diagnostic
+instrumentation) replaced the bounded diagnostic host for one controlled
+launch. PID 40142 uses the original Apple mds guest, the same 19 entitlement
+keys, and no diagnostic DYLD insertion or alternate libc++. The owner then
+confirmed a different known-existing filename and a scope switch returned
+actual files without a crash. Accessibility observed the current Downloads
+search with two real files. See `search-v15/finder-acceptance.json`.
+
+**Bounded port acceptance passed:** 20 inventories for the same PID from
+09:19:25.674 to 09:34:44.414 UTC (918.740 seconds). All reported zero
+TASK_ID_TOKEN ports. After startup, warning-free counts fluctuated between
+280 and 331, ending at 306; there was no sustained accumulation. Selected
+warning-free samples are shown below; all 20, including six enumerations with
+warnings, are preserved in `search-v15/port-observations.json` and
+`search-v15/port-observations-extended.json`.
+
+| UTC time | Ports | TASK_ID_TOKEN ports |
+|---|---:|---:|
+| 09:19:25 | 156 | 0 |
+| 09:20:25 | 303 | 0 |
+| 09:23:26 | 331 | 0 |
+| 09:28:26 | 311 | 0 |
+| 09:31:27 | 281 | 0 |
+| 09:34:44 | 306 | 0 |
+
+A native log query covering the full runtime window returned zero matching
+CI exception or OS_REASON_PORT_SPACE records. A separate early unfiltered
+read observed over 13,000 records from this PID, so the process was actively
+logging rather than simply absent from the log store. The same process was
+still running at 09:35:28 UTC, beyond the earlier roughly 15-minute failure
+window. Runtime host hash still matched the packaged candidate built from the
+regression-tested host.
+Live enumeration can race port changes, so these counts are not an exact
+quiescent inventory. This evidence is a finite observation, not a promise of
+all-day, logout/reboot or other-build stability. Summary:
+`search-v15/live-acceptance.json`.
+
+The original Apple Finder guest and the other chat's existing Finder identity
+launcher were retained. This v15 trial updates the mds backend; it must not be
+misread as a new deployment of the common v15 host into that separate Finder
+launcher. The existing Finder launcher retains the semantic-query search fix.
+
+The selected runtime is a one-launch diagnostic program override, **not a
+persistent installation**. A subsequent daemon launch uses the installed
+route unless the maintainer integrates and deploys these source patches.
+No Apple executable, launch plist, framework, index cache or security setting
+was edited. Original guest and system-route file hashes still match the
+previous baseline; see `search-v15/system-integrity.json`.
+
+Native mdfind still returned zero for the existing QQ filename query during
+v15. That client-path discrepancy remains open and is not described as fixed
+by Finder UI acceptance. No index reset or fabricated result was used.
+
+## Historical trial: v9, November 14
 
 The ten-patch host was selected for one launch of the original mds guest via
 launchctl's diagnostic program override. PID 16483 actually ran the workspace
@@ -120,7 +184,7 @@ native callback passthrough, and 201 matching retain/release lifetimes. The
 full source build passed 27 expected outcomes, including 6,000 Swift async
 checks. This proves the callback boundary repair, not end-to-end search.
 
-## Live backend acceptance is still open
+## Historical v6 backend acceptance failure
 
 The original mds guest SHA-256 was unchanged:
 `a6cac3c5bf7330d7f300084b3e582b554985493694fad36fe988b44d0b8f2c66`.
@@ -156,7 +220,7 @@ list empty, and index files were being updated. A disposable workspace fixture
 also did not appear. These observations do not prove an index corruption or
 permission cause, so no index reset, privacy-setting change or fabricated
 search result was applied. **Search functionality and long-term mds stability
-are not accepted yet.**
+were not accepted at that stage.**
 
 During this investigation another task changed the current Finder launcher to
 a process-identity candidate that retains patch 0006. Historical PID 83308

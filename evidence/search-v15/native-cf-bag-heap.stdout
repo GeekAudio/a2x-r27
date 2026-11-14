@@ -1,0 +1,2 @@
+CF bag/heap: retains=180 releases=180 info=0/0 comparisons=30 faults=0
+PASS: bag multiplicity, heap ordering, context identity and unchanged callback records

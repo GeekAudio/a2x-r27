@@ -1,0 +1,20 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -223,6 +223,17 @@
+ ]:
+     sig.setdefault(name, dict(argc=4, args='iiii', sizes=[8,8,width,8],
+         ret='i64', cret='void *', ctypes=['void *']*4, va=0, fnp=[], blk=[3]))
++
++# Additional live-measured block boundaries: the general MDS callback and
++# fakelink's two-string mapping visitor. The latter returns a 32-bit status.
++sig.setdefault('mdsObjectGeneralBlock', dict(argc=1, args='i', sizes=[8],
++    ret='void', cret='void', ctypes=['void *'], va=0, fnp=[], blk=[0]))
++for name,sizes,block in [
++    ('fakelink_group_iterate_mappings',[8,8],1),
++    ('fakelink_group_iterate_mappings_with_filter',[8,8,8],2),
++]:
++    sig.setdefault(name, dict(argc=len(sizes), args='i'*len(sizes), sizes=sizes,
++        ret='i32', cret='int', ctypes=['void *']*len(sizes), va=0, fnp=[], blk=[block]))
+ 
+ # ⛔ EVERY FIELD THE DOOR READS IS CHECKED BY NAME. sigdb.py could rename one and this would otherwise emit a
+ #    table of zeros: argc 0, no sizes, every entry "typed" and every argument read from the wrong place.

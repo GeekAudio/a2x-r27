@@ -1,0 +1,2 @@
+Real MDStore deallocator: releases=40 recoverable_faults=0
+PASS: real MetadataUtilities ownership and 40 deferred deallocator lifetimes

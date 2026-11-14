@@ -1,0 +1,1 @@
+CF runtime class: init=100 finalize=100 equal=50 hash=50 describe=50 faults=350

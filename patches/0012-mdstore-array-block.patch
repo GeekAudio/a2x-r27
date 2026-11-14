@@ -1,0 +1,17 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -180,6 +180,14 @@
+     sig.setdefault(name, dict(argc=len(sizes), args='i'*len(sizes), sizes=sizes,
+         ret='i64', cret='void *', ctypes=['void *']*len(sizes), va=0,
+         fnp=[], blk=blocks))
++
++# macOS 26B123 MetadataUtilities: MDStoreOIDArrayApplyBlock(array, start,
++# end, block). ARM mds callers pass the block in x3; native code holds RCX
++# and calls its invoke field with five scalar/pointer callback parameters.
++# This private declaration is absent from the SDK-derived sigdb.
++sig.setdefault('MDStoreOIDArrayApplyBlock', dict(argc=4, args='iiii',
++    sizes=[8]*4, ret='void', cret='void',
++    ctypes=['void *', 'long', 'long', 'void *'], va=0, fnp=[], blk=[3]))
+ 
+ # ⛔ EVERY FIELD THE DOOR READS IS CHECKED BY NAME. sigdb.py could rename one and this would otherwise emit a
+ #    table of zeros: argc 0, no sizes, every entry "typed" and every argument read from the wrong place.

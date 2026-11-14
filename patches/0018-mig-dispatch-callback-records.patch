@@ -1,0 +1,106 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -554,7 +554,7 @@
+ struct a2x_block_door { unsigned long invoke, door; char *signature; struct a2x_block_door *next; };
+ static struct a2x_block_door *a2x_block_doors;
+ static pthread_mutex_t a2x_block_doorm = PTHREAD_MUTEX_INITIALIZER;
+-static unsigned long a2x_block_door(unsigned long invoke, const char *signature) {
++static unsigned long a2x_typed_callback_door(unsigned long invoke, const char *signature) {
+     pthread_mutex_lock(&a2x_block_doorm);
+     for (struct a2x_block_door *p = a2x_block_doors; p; p = p->next)
+         if (p->invoke == invoke && !strcmp(p->signature, signature)) {
+@@ -579,7 +579,7 @@
+       if (tr) fprintf(a2x_errf(), "[blk] wrap block=%p invoke=0x%lx flags=0x%x\n", b0, b->invoke, b->flags); }
+     make_writable(&b->invoke, 8);
+     const char *signature = a2x_block_typed_signature(b);
+-    unsigned long wrapped = signature ? a2x_block_door(invoke, signature)
++    unsigned long wrapped = signature ? a2x_typed_callback_door(invoke, signature)
+                                       : __arm2x86_cb(invoke);
+     /* A competing caller may already have wrapped this same block. Never wrap its native closure. */
+     __atomic_compare_exchange_n(&b->invoke, &invoke, wrapped, 0,
+@@ -2028,7 +2028,15 @@
+                 memcpy(ret, &RX(0), rt->size > 8 ? 8 : rt->size);
+                 if (rt->size > 8) memcpy((unsigned char *)ret + 8, &RX(1), rt->size - 8);
+             }
+-        } else { ffi_arg v = (ffi_arg)RX(0); memcpy(ret, &v, sizeof v); }   /* libffi wants integer returns as ffi_arg */
++        } else {
++            ffi_arg v = (ffi_arg)RX(0);
++            const char *encoding=skipq(c->types);
++            /* A declared function-pointer result crosses the callback boundary
++             * too (e.g. a MIG server routine selecting its stub). */
++            if (rt->type==FFI_TYPE_POINTER && encoding[0]=='^' && encoding[1]=='?')
++                v=(ffi_arg)__arm2x86_cb((unsigned long)v);
++            memcpy(ret,&v,sizeof v); /* libffi's scalar result representation */
++        }
+     }
+     memcpy(__arm2x86_rf, saved, sizeof saved);
+ }
+@@ -3684,7 +3692,7 @@
+     native_fn f=(native_fn)a2x_need("SIPathFilterCreate");
+     unsigned long filter=A2X_RX(4);
+     if (in_text(filter))
+-        filter=a2x_block_door(filter,"{?=QQSSSSSS}16^v0r*8");
++        filter=a2x_typed_callback_door(filter,"{?=QQSSSSSS}16^v0r*8");
+     A2X_RX(0)=f(A2X_RX(0),A2X_RX(1),__arm2x86_cb(A2X_RX(2)),
+                 __arm2x86_cb(A2X_RX(3)),filter);
+     A2X_RX(1)=0;
+@@ -3774,3 +3782,49 @@
+     typedef uint64_t(*fn)(const void*);
+     A2X_RX(0)=((fn)a2x_need("_CFRuntimeRegisterClass"))(record);A2X_RX(1)=0;
+ }
++
++/* Metadata's dispatch chain owns no subsystem copy. Its init computes cached
++ * reply sizes; native dispatch later reads the public MIG routine array.
++ * Preserve chain/table identity and policy, adapting only callback slots. */
++/* mach/mig.h's LP64 layout, kept local because the generated ABI file
++ * already declares audit_token_t. No message contents or server policy change. */
++struct a2x_mig_routine {
++    unsigned long impl_routine, stub_routine;
++    uint32_t argc, descr_count;
++    unsigned long arg_descr;
++    uint32_t max_reply_msg;
++};
++struct a2x_mig_subsystem {
++    unsigned long server;
++    int32_t start, end;
++    uint32_t maxsize;
++    unsigned long reserved;
++    struct a2x_mig_routine routine[1];
++};
++_Static_assert(sizeof(struct a2x_mig_routine)==40, "MIG routine ABI");
++_Static_assert(__builtin_offsetof(struct a2x_mig_subsystem,routine)==32, "MIG subsystem ABI");
++struct a2x_mig_chain {
++    struct a2x_mig_subsystem *subsystem;
++    uint32_t maxsize, padding;
++    struct a2x_mig_chain *next;
++};
++static void a2x_mig_callback_slot(unsigned long *slot,int server) {
++    unsigned long old=__atomic_load_n(slot,__ATOMIC_ACQUIRE);
++    if (!in_text(old)) return;
++    unsigned long door=server ? a2x_typed_callback_door(old,"^?8^v0") : __arm2x86_cb(old);
++    make_writable(slot,sizeof *slot);
++    __atomic_compare_exchange_n(slot,&old,door,0,__ATOMIC_RELEASE,__ATOMIC_ACQUIRE);
++}
++void __arm2x86_abi_mach_msg_dispatch_chain_init(void) {
++    struct a2x_mig_chain *chain=(void*)A2X_RX(0);
++    for(struct a2x_mig_chain *p=chain;p;p=p->next) {
++        struct a2x_mig_subsystem *s=p->subsystem;
++        if (!s) continue;
++        a2x_mig_callback_slot(&s->server,1);
++        int64_t count=(int64_t)s->end-(int64_t)s->start;
++        for(int64_t i=0;i<count;i++)
++            a2x_mig_callback_slot(&s->routine[i].stub_routine,0);
++    }
++    typedef uint32_t(*fn)(void*);
++    A2X_RX(0)=((fn)a2x_need("mach_msg_dispatch_chain_init"))(chain);A2X_RX(1)=0;
++}
+--- a/src/interpreter/candidate/interp/mkrftable.py
++++ b/src/interpreter/candidate/interp/mkrftable.py
+@@ -46,6 +46,7 @@
+ for name in ['CFAllocatorCreate','CFArrayCreate','CFArrayCreateMutable','CFSetCreate','CFSetCreateMutable','CFDictionaryCreate','CFDictionaryCreateMutable','CFBagCreate','CFBagCreateMutable','CFBinaryHeapCreate']:
+     pairs['_'+name]='__arm2x86_abi_'+name
+ pairs['__CFRuntimeRegisterClass']='__arm2x86_abi_CFRuntimeRegisterClass'
++pairs['_mach_msg_dispatch_chain_init']='__arm2x86_abi_mach_msg_dispatch_chain_init'
+ pairs['_class_getMethodImplementation'] = '__arm2x86_rf_class_getMethodImplementation'
+ pairs['_method_getImplementation'] = '__arm2x86_rf_method_getImplementation'
+ pairs['_imp_implementationWithBlock'] = '__arm2x86_rf_imp_implementationWithBlock'

@@ -1,0 +1,32 @@
+--- a/src/interpreter/candidate/interp/mksigtable.py
++++ b/src/interpreter/candidate/interp/mksigtable.py
+@@ -188,6 +188,29 @@
+ sig.setdefault('MDStoreOIDArrayApplyBlock', dict(argc=4, args='iiii',
+     sizes=[8]*4, ret='void', cret='void',
+     ctypes=['void *', 'long', 'long', 'void *'], va=0, fnp=[], blk=[3]))
++
++# Token queue APIs are distinct native entry points; routing mds_* alone
++# cannot reach calls made between native system libraries. On 26B123 the ten
++# immediate variants return a 32-bit status (0 or 15); token_after returns void.
++TOKEN_BLOCK_SIGNATURES = {
++    'token_async': ([8,8], [1]),
++    'token_async_with_cancel_call': ([8,8], [1]),
++    'token_propagating_async': ([8,8], [1]),
++    'token_propagating_async_with_cancel_call': ([8,8], [1]),
++    'token_sync': ([8,8], [1]),
++    'token_sync2': ([8,8], [1]),
++    'token_group_async': ([8,8,8], [2]),
++    'token_group_async_with_cancel_call': ([8,8,8], [2]),
++    'token_qos_async': ([8,4,8], [2]),
++    'token_qos_async_with_cancel_call': ([8,4,8], [2]),
++}
++for name, (sizes, blocks) in TOKEN_BLOCK_SIGNATURES.items():
++    sig.setdefault(name, dict(argc=len(sizes), args='i'*len(sizes), sizes=sizes,
++        ret='i32', cret='int', ctypes=['void *']*len(sizes), va=0,
++        fnp=[], blk=blocks))
++sig.setdefault('token_after', dict(argc=3, args='iii', sizes=[8]*3,
++    ret='void', cret='void', ctypes=['long long','void *','void *'],
++    va=0, fnp=[], blk=[2]))
+ 
+ # ⛔ EVERY FIELD THE DOOR READS IS CHECKED BY NAME. sigdb.py could rename one and this would otherwise emit a
+ #    table of zeros: argc 0, no sizes, every entry "typed" and every argument read from the wrong place.

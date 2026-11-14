@@ -1,0 +1,2 @@
+Token blocks: calls=220 recoverable_faults=0
+PASS: 11 token entry points, status results and 220 callback lifetimes

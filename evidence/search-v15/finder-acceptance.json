@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-11-14T09:23:57.011818+00:00",
+  "backend_pid": 40142,
+  "backend_build": "r27 51e82230 finder-fixes-v15",
+  "owner_prompt": "Search a different known-existing filename and change the search scope.",
+  "owner_response": "Actual files returned, no crash.",
+  "accessibility_observation": {
+    "query": "qq",
+    "scope": "Downloads",
+    "results": 2,
+    "one_visible_result": "QQ_7.0.3_261103_01.dmg",
+    "other_result": "a Markdown document"
+  },
+  "finder_launcher": "Existing identity launcher retaining semantic-query patch; not replaced by this backend trial.",
+  "guest": "Original Apple Finder guest with unchanged verified SHA-256."
+}

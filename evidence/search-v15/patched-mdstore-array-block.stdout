@@ -1,0 +1,2 @@
+MDStore array block: total=820 recoverable_faults=0
+PASS: fourth-argument block, five callback parameters, 40 copy/invoke/dispose lifetimes

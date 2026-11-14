@@ -1,0 +1,14 @@
+[
+  {
+    "test": "general-mapping-blocks",
+    "exit_code": 139,
+    "expected_failure": true,
+    "stdout": "General/mapping blocks: general=40 mappings=80 recoverable_faults=360\n"
+  },
+  {
+    "test": "mig-dispatch",
+    "exit_code": 139,
+    "expected_failure": true,
+    "stdout": "MIG dispatch: direct=50 fallback=50 server=150 recoverable_faults=250\n"
+  }
+]

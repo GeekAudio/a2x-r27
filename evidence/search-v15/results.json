@@ -1,0 +1,404 @@
+[
+  {
+    "test": "native-taskgroup",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-semantic",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-path-filter",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-block-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-block-boundary",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-block-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-literal-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-literal-boundary",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-literal-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "mixed-literal-pages",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-mds-private-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-mds-private-blocks",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-mds-private-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-mds-block-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-mds-block-boundary",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-mds-block-boundary",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-mdstore-array-block",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-mdstore-array-block",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-mdstore-array-block",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-token-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-token-blocks",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-token-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-cf-bag-heap",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-cf-bag-heap",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-cf-bag-heap",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-cf-runtime-class",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-cf-runtime-class",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-cf-runtime-class",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-md-deallocator-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-md-deallocator-blocks",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-md-deallocator-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-mdstore-deallocator",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-mdstore-deallocator",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-mdstore-deallocator",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-general-mapping-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-general-mapping-blocks",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-general-mapping-blocks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-mig-dispatch",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-mig-dispatch",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-mig-dispatch",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "native-cf-callbacks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-cf-callbacks",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-cf-callbacks",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "previous-path-filter",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "previous-semantic",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-taskgroup",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-destructors",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-node",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-semantic",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "baseline-path-filter",
+    "exit_code": 139,
+    "expected_success": false,
+    "passed": true
+  },
+  {
+    "test": "patched-function-lifetime",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-function-return",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-destructor-lifetime",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-metadata-layout",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-node",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-semantic",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-path-filter",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-1",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-2",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-3",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-4",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-5",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-6",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-7",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-8",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-9",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  },
+  {
+    "test": "patched-taskgroup-10",
+    "exit_code": 0,
+    "expected_success": true,
+    "passed": true
+  }
+]

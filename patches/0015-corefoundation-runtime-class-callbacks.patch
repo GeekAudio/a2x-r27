@@ -1,0 +1,40 @@
+--- a/src/interpreter/candidate/interp/objc_bridge.c
++++ b/src/interpreter/candidate/interp/objc_bridge.c
+@@ -3750,3 +3750,27 @@
+     const void *x=a2x_cf_callback_record(context,(const void*)A2X_RX(3),5,2);
+     A2X_RX(0)=((fn)a2x_need("CFBinaryHeapCreate"))(A2X_RX(0),A2X_RX(1),c,x);A2X_RX(1)=0;
+ }
++
++/* CFRuntime retains the class-record pointer, unlike CF collection callbacks.
++ * Keep its identity/lifetime and bridge only declared guest function slots in
++ * place, as for block descriptors. Optional slots are gated by version flags;
++ * className and requiredAlignment are data, never callback addresses.
++ * Layout: Apple CFRuntime.h, verified against the 26B123 native provider. */
++void __arm2x86_abi_CFRuntimeRegisterClass(void) {
++    unsigned long *record=(void*)A2X_RX(0);
++    if (record) {
++        unsigned long version=record[0];
++        for(unsigned i=2;i<=10;i++) {
++            if (i==9 && !(version & (1UL<<2))) continue;
++            if (i==10 && !(version & (1UL<<3))) continue;
++            unsigned long old=__atomic_load_n(&record[i],__ATOMIC_ACQUIRE);
++            if (!in_text(old)) continue;
++            make_writable(&record[i],sizeof record[i]);
++            unsigned long door=__arm2x86_cb(old);
++            __atomic_compare_exchange_n(&record[i],&old,door,0,
++                                        __ATOMIC_RELEASE,__ATOMIC_ACQUIRE);
++        }
++    }
++    typedef uint64_t(*fn)(const void*);
++    A2X_RX(0)=((fn)a2x_need("_CFRuntimeRegisterClass"))(record);A2X_RX(1)=0;
++}
+--- a/src/interpreter/candidate/interp/mkrftable.py
++++ b/src/interpreter/candidate/interp/mkrftable.py
+@@ -45,6 +45,7 @@
+ pairs['_SIPathFilterCreate'] = '__arm2x86_abi_SIPathFilterCreate'
+ for name in ['CFAllocatorCreate','CFArrayCreate','CFArrayCreateMutable','CFSetCreate','CFSetCreateMutable','CFDictionaryCreate','CFDictionaryCreateMutable','CFBagCreate','CFBagCreateMutable','CFBinaryHeapCreate']:
+     pairs['_'+name]='__arm2x86_abi_'+name
++pairs['__CFRuntimeRegisterClass']='__arm2x86_abi_CFRuntimeRegisterClass'
+ pairs['_class_getMethodImplementation'] = '__arm2x86_rf_class_getMethodImplementation'
+ pairs['_method_getImplementation'] = '__arm2x86_rf_method_getImplementation'
+ pairs['_imp_implementationWithBlock'] = '__arm2x86_rf_imp_implementationWithBlock'

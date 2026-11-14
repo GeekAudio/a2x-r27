@@ -1,0 +1,8 @@
+{
+  "source_host_sha256": "22de5cbc8bc15d0454b7f8b2efe4bb6d1d7168e6979fb7ee2b6ad34624fa6f59",
+  "mds_host_sha256": "6039ace95249b554676875fd4aaee5dec6779e7b0384d497b0307929b0f73356",
+  "entitlement_keys": 19,
+  "unchanged_entitlements": true,
+  "diagnostic_instrumentation": false,
+  "system_install_performed": false
+}

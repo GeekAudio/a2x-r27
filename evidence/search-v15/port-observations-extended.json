@@ -1,0 +1,49 @@
+{
+  "pid": 40142,
+  "process_identity": "Sat Nov 14 01:19:00 2026     <WORKSPACE>/finder-malloc-r27/search-source-v15/a2xhost-mds /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds",
+  "interval_seconds": 60,
+  "samples": [
+    {
+      "utc": "2026-11-14T09:28:43.555797+00:00",
+      "ports": 326,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:29:43.707442+00:00",
+      "ports": 262,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 57
+    },
+    {
+      "utc": "2026-11-14T09:30:43.871196+00:00",
+      "ports": 306,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 60
+    },
+    {
+      "utc": "2026-11-14T09:31:44.071413+00:00",
+      "ports": 280,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 3
+    },
+    {
+      "utc": "2026-11-14T09:32:44.186358+00:00",
+      "ports": 290,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:33:44.297279+00:00",
+      "ports": 280,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    },
+    {
+      "utc": "2026-11-14T09:34:44.413913+00:00",
+      "ports": 306,
+      "task_id_tokens": 0,
+      "enumeration_warning_lines": 0
+    }
+  ]
+}
