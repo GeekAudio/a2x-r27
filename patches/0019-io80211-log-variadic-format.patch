@@ -1,0 +1,24 @@
+--- a/src/interpreter/candidate/interp/vararg.c
++++ b/src/interpreter/candidate/interp/vararg.c
+@@ -53,6 +53,21 @@
+     {"NSAppendPrintF", 1}, {"NSAppendPrintF_safe", 1}, {"NSPrintF", 0}, {"NSPrintF_safe", 0}, {"CFAppendPrintF", 1},
+     {"AppendPrintF", 1}, {"ASPrintF", 1}, {"SNPrintF", 2}, {"SNPrintF_Add", 2}, {"MemPrintF", 2}, {"CPrintF", 2},
+     {"FPrintF", 1}, {"FPrintF_safe", 1}, {"LogPrintF", 3}, {"LogPrintF_safe", 3},
++    /* ⛔ 11-17 · IO80211's logging entry point, IO8Log2(uint32_t level, const char *fmt, ...). airportd writes
++          "<%s[%d]> BACKGROUND SCAN SCHEDULED on interface %@ in %.1fs with SSID list %@, remaining SSID list %@\n"
++          for every background scan. IO8Log2 is private, so the SDK table never had it: the generic arm-stack tail
++          moved EVERY slot into the integer sequence, the %.1f slot landed in r9, and the %@ after it read those
++          8 bytes as an object. Measured on the shipped r27 cd14be8c: SIGSEGV fault 0x0 in
++          __CFCopyFormattingDescription+0x1f ← __CFStringAppendFormatCore+0x3017 ← _logv ← IO8Log2, every 10 s;
++          a minimal native IO8Log2 with a 0.0 double (a NULL slot) survives, any other bit pattern stops it.
++       ⭐ The format is fixed argument 1 and it is a C string (kinds "ii", sizes "48" in sig_table.h).
++       ⭐ The SAME file calls the two siblings airportd uses for the same job, and both take their tail on the
++          arm stack too: IO8Log(fmt, ...) with the format in x0 and ASL_LOG(level, fmt, ...) with it in x1.
++          Measured call sites in /usr/libexec/airportd (arm64e): +0x40290 IO8Log "<%s[%d]> WARNING: %@ (%ld) is
++          not entitled for %@ …" (5 arm-stack slots) and +0x3ffb0 ASL_LOG(3, "WARNING: %@ (%ld) is not entitled
++          for %@ …"). Same private family, same float-blind tail, same crash when a %@ follows anything the
++          generic path misplaces. */
++    {"IO8Log2", 1}, {"IO8Log", 0}, {"ASL_LOG", 1},
+     {0, 0}
+ };
+ 

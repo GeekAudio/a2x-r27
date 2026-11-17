@@ -1,9 +1,9 @@
 # A2X r27 Finder fixes — private maintainer review
 
-Eighteen focused source patches for the private devkit interpreter whose ordered
+Nineteen focused source patches for the private devkit interpreter whose ordered
 source identity is **r27 51e82230**, tested on **macOS 27.2, 26B123, Intel**.
 They fix observed ABI/lifetime failures while running the original Apple arm64e
-Finder and Spotlight mds guests. No Apple executable or framework is included or changed by this
+Finder and Spotlight mds guests, plus one Wi-Fi daemon failure (0019). No Apple executable or framework is included or changed by this
 package. The devkit, compiler, SDK, entitlements and generated hosts are excluded.
 
 This Finder handoff is at the repository root; its files are covered by the
@@ -71,6 +71,7 @@ in Git. The author can apply the numbered patches to their own source tree.
 | 0016 | Declare four MetadataUtilities deallocator block imports so delayed native destruction calls the guest through a bridge. |
 | 0017 | Prepare mdsObjectGeneralBlock and both fakelink mapping visitor blocks before native entry. |
 | 0018 | Prepare registered MIG server/stub callbacks and declared function-pointer results; preserve native message dispatch policy and table identity. |
+| 0019 | Type the private IO80211 logging variadics (`IO8Log2`, `IO8Log`, `ASL_LOG`) from their own format strings. Without the row, the float-blind generic arm-stack tail put a `%.1f` double into the integer sequence and the `%@` that followed read its bits as an object, stopping airportd in CoreFoundation every ~10 s (SIGSEGV fault 0x0, `__CFCopyFormattingDescription+0x1f`). Proven on the shipped r27 cd14be8c host, a user-mode minimal reproduction of the same call, and the real IO80211 framework through the interpreter; after the row the same call formats and airportd stays up. |
 
 The standalone launcher packaging helper separately preserves the existing
 Finder Info.plist dictionary and A2X route identity. This corrects our experimental
