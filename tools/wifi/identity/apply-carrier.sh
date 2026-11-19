@@ -1,5 +1,5 @@
 #!/bin/bash
-# Write the carrier into the live x86_64 cache and re-sign it. Must run as root.
+# Write the carrier into the live x86_64 cache and re-sign it with 4 KiB pages. Must run as root.
 set -euo pipefail
 HAO_PATCHER=${1:?usage: apply-carrier.sh HAO_PATCHER ARTIFACTS CACHE_DIR}
 ARTIFACTS=${2:?}

@@ -11,6 +11,21 @@ root `SHA256SUMS`. The parallel [Xcode handoff](xcode/README.md) has its own
 build, acceptance status and `xcode/SHA256SUMS`. This Finder regression run
 does not validate a combined Finder/Xcode runtime.
 
+## Wi-Fi on 26B123
+
+The Wi-Fi work is grouped by function under [`docs/wifi/`](docs/wifi/README.md) with matching tools under
+[`tools/wifi/`](tools/wifi/README.md):
+
+- [`docs/wifi/identity-carrier.md`](docs/wifi/identity-carrier.md) — code identity carrier: a routed `airportd`
+  fails the keychain ACL `identifier "com.apple.airport.airportd" and anchor apple` (`securityd -67050`,
+  `-25308`); the carrier in the x86_64 shared cache supplies the Apple original's verdict. Tools:
+  `tools/wifi/identity/`.
+- [`docs/wifi/airportd-variadics.md`](docs/wifi/airportd-variadics.md) — `IO8Log2`/`IO8Log`/`ASL_LOG` are private
+  variadics whose `%.1f`/`%@` tail was misclassified (exit 139 every ~10 s); patch `0019`. Tools:
+  `tools/wifi/airportd/`.
+- [`docs/wifi/configd-eapol.md`](docs/wifi/configd-eapol.md) — 27's `EAPOLController.bundle` is arm64e-only, so
+  `configd` must be routed for association not to block ~120 s. Tools: `tools/wifi/configd/`.
+
 **Provenance:** these changes, tests and notes were developed with Codex AI
 assistance. The owner performed the Time Machine Cancel test. This is a private
 review handoff, not an assertion of maintainer acceptance or a public PR.
