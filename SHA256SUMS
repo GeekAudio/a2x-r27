@@ -58,6 +58,7 @@ b457543e24c65cc0b5fd82dc36d2340af7da52decbd5197accf60d74f0d22713  ./douyin/tools
 0414d5160a8c5b58997cbd1100201ef763d1cc1fe9ed918408e2956bdfe3f978  ./douyin/tools/make_route.py
 c64c7a885f267185392f6093cdff6c7092487f697b3831bc4df9ff20ef1f6c83  ./douyin/tools/run_candidate.py
 975eea282fda306e5be0b4e7e83b0cc13abf860d17328551860ecdfdd874f00e  ./evidence/acceptance-summary.json
+110d7db6a98c0fb8f89feee30b7f15d478b959bccf34220f3abfb6a2533aa3ac  ./evidence/airdrop-ids-boundary-20261119.md
 80424c67db89a9810f5fe96c68f0aa2e469f89a7e302b8c67251663b74e3f097  ./evidence/baseline-destructors.stderr
 98b0128d4263c34a12b9259978286f686bf4ca652a54bd940d6e1d0c6ad86082  ./evidence/baseline-node.stderr
 a6adb521b8e12c46d465ac7bf539fcb08b21368148143f6e192b515549ffa4b3  ./evidence/baseline-taskgroup.stderr
