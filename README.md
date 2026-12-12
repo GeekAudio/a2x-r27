@@ -11,6 +11,13 @@ root `SHA256SUMS`. The parallel [Xcode handoff](xcode/README.md) has its own
 build, acceptance status and `xcode/SHA256SUMS`. This Finder regression run
 does not validate a combined Finder/Xcode runtime.
 
+## System Settings links on 26B123
+
+If About This Mac > More Info reports that no application can open the URL,
+run [the registration check](tools/system-settings.sh) from the affected account.
+The [repair and verification steps](evidence/system-settings-26B123.md) cover the
+stale A2X registration and the native and translated URL lookups.
+
 ## Wi-Fi on 26B123
 
 The Wi-Fi work is grouped by function under [`docs/wifi/`](docs/wifi/README.md) with matching tools under

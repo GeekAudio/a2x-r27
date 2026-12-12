@@ -1,6 +1,6 @@
 b93f382f9881bd4e26d37a0c31e14920d3ff113974431862209d4cd7a226422f  ./.gitattributes
 59bed8f184474425aaee35d161ae8a5ddffb963cb06e0340c59627daa77cde02  ./.gitignore
-7b5f0e2e082e34f0d386021dc5a403c49024bacce5a5578dc3af04a4dd59920b  ./README.md
+c2c40980a7022054f585cc45a437cdafaba2750f8eaa267ae7f8dcd3fca8f828  ./README.md
 2a54eedec99d0adf3946902adf1379b3fb48cfcb6cfb7e45bb49731c9bbf299c  ./baseline-files.json
 0b85d153a1c2ed61d9e11332e985a47dfe00baf2cdec0c328cf569c230f01a8c  ./docs/commit-standards-zh.md
 6d884827fdccedbe9cb74419b0dccc67c2f4d29b8f5be803d75f6d355afacf8e  ./docs/mds-route-packaging.md
@@ -146,6 +146,7 @@ a0d788572637cd14ef7fef7f635db50d2164ca9fc11a4bcb8bfa845c67827e41  ./evidence/sea
 5e64a4600ae2b184b05416f579854575ef4efc5b56dca0c68c263c179c105329  ./evidence/search-v9/previous-mds-block-boundary.stdout
 01562e76b2ab9607aa7db78b46ebcf4a37194a705cc80b2519308afc3c4c7bc8  ./evidence/search-v9/previous-mds-private-blocks.stdout
 ca9da81b6c90aac4d6b453874f6618bac65cd6e5667da7900ff10fa5d4bd6d93  ./evidence/search-v9/results.json
+c16da161c13c061e2c7827d51672153417df20cbf5db59e917cc83ed16609467  ./evidence/system-settings-26B123.md
 032ec6ec42bee216f812df3337e40a052a8830b41aec8ed25884174b5d7c2407  ./evidence/wifi-a2x-20261118.md
 04748d89792b12b23c7076af774528f6368869a75c3206748c7960c2d8e5dd3d  ./patches/0001-objc-nontrivial-function-arguments.patch
 e9a8fb2ad58cbdee259db77dca2e4b94e884e83c95529be1c440bf02a651514a  ./patches/0002-objc-indirect-result-storage.patch
@@ -190,11 +191,13 @@ fb54f34a5b11ef80ba86f1159f03d04136f4b6612442423ce02a07e6632b83ad  ./tests/swift-
 490523006b852cf51383a387b67506897608d33122d988f3ad45246a0975a749  ./tests/swift-async/TaskGroupOptional.swift
 aa048648e40a0832fbeb6475d5a06b0e764de0e2d2bcf291d03d9d1ce306b289  ./tests/swift-async/module.modulemap
 f65c5c3ae7f22002035f43a3d4ae5c436ff2a1fff1da8a1ddacde6089935d3a9  ./tests/swift-optional-layout.c
+679396b6c837eac522384acc712addfad5b9470eb08d69a7683288a917694644  ./tests/system-settings-urls.c
 4f646972be996d664bd80623d7264bd4ade44e69079897e2a220ebce13241899  ./tests/token-blocks.c
 66ee8517477909fc3b237236b354ee54d12d99a6dc9e05bfa288e1edf277cad5  ./tools/build.py
 7fed79bb8aaad987fb64299844b600a8ffe0cd1c2242d2943bd43dfb66fecac0  ./tools/observe-ports.py
 5e083c25b80b15cafaa1256429a2660cbcd17a8f8206d0819978a3fc091861e3  ./tools/package-launcher.py
 8370b609d1c9ace9ee1cb01f2d6323915af39f29ab069c164befc6ae5314f1f3  ./tools/package-mds-route.py
+03aa97e77b9c6fdf4967fcfb988d181642dc514a10b5675339249d3743da0d5b  ./tools/system-settings.sh
 5d26728266ce9472a932cbf14ea58ca7d221ec8461f1bbf433cbe97a9778510a  ./tools/test.py
 8004eae953649f369481e7aa45cf71b2bf6c0188b3372ecdb563c464774712c6  ./tools/wifi/README.md
 b7929053e0c566c8eeee6621f2cf164c484724a204db4c2629896801c410194b  ./tools/wifi/airportd/README.md
